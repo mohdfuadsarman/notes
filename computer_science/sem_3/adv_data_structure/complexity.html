@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Complexity Analysis · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Complexity</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>⏱️ Algorithm Complexity Analysis</h1>
+  <div class="meta"><span class="chip">⏱ 15 min</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
+
+  <div class="box tldr"><span class="t">TL;DR</span>
+    <ul>
+      <li>We measure how the <b>number of steps grows</b> as the input size <b>n</b> grows. We don’t measure seconds.</li>
+      <li>Recipe: <b>count steps per line → add them up → keep the biggest term → drop the constant</b>. Example: 2 + 3n becomes O(n).</li>
+      <li>Ladder: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b></li>
+      <li><b>O</b> = upper bound (at most), <b>Ω</b> = lower bound (at least), <b>Θ</b> = both (exactly this rate).</li>
+      <li><b>Amortized</b> = average cost per operation over a whole sequence, when a few operations are expensive.</li>
+    </ul>
+  </div>
+
+  <div class="toc"><b>On this page</b><ol>
+    <li><a href="#cases">Best, average and worst case</a></li>
+    <li><a href="#ladder">The Big-O ladder</a></li>
+    <li><a href="#simplify">Simplifying expressions</a></li>
+    <li><a href="#count">Counting steps (the exam method)</a></li>
+    <li><a href="#examples">Worked examples</a></li>
+    <li><a href="#notation">O, Ω, Θ definitions</a></li>
+    <li><a href="#amortized">Amortized complexity</a></li>
+    <li><a href="#extra">NP and recurrences (brief)</a></li>
+  </ol></div>
+
+  <h2 id="cases">Best, average and worst case</h2>
+  <p>Example: <b>sequential search</b>, which looks through n items one by one.</p>
+  <div class="tbl"><table>
+    <tr><th>Case</th><th>When it happens</th><th>Comparisons</th><th>Big-O</th></tr>
+    <tr><td><b>Best</b></td><td>Target is the <b>first</b> item</td><td>1</td><td>O(1)</td></tr>
+    <tr><td><b>Average</b></td><td>Target is somewhere in the <b>middle</b> on average</td><td>≈ n/2</td><td>O(n)</td></tr>
+    <tr><td><b>Worst</b></td><td>Target is <b>last</b> or <b>not there</b></td><td>n</td><td>O(n)</td></tr>
+  </table></div>
+  <div class="box mem"><span class="t">🧠 Remember</span>We usually report the <b>worst case</b>: it is a <b>guarantee</b>, the most time the algorithm will ever take for size n.</div>
+  <p>Algorithm analysis should <b>not</b> depend on the programming language, the computer (CPU, OS) or the data type. It <b>should</b> depend on the <b>input size n</b>.</p>
+
+  <h2 id="ladder">The Big-O ladder</h2>
+  <div class="rule">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ)</div>
+  <div class="tbl"><table>
+    <tr><th>Big-O</th><th>Name</th><th>Typical code shape</th><th>If n doubles, time becomes…</th></tr>
+    <tr><td><b>O(1)</b></td><td>Constant</td><td>No loop, e.g. get the first element</td><td>the same</td></tr>
+    <tr><td><b>O(log n)</b></td><td>Logarithmic</td><td>Loop variable <b>× 2</b> (or ÷ 2) each time; binary search</td><td>+1 step</td></tr>
+    <tr><td><b>O(n)</b></td><td>Linear</td><td>One loop over n</td><td>×2</td></tr>
+    <tr><td><b>O(n log n)</b></td><td>Log-linear</td><td>Loop n × loop that doubles; mergesort</td><td>a bit more than ×2</td></tr>
+    <tr><td><b>O(n²)</b></td><td>Quadratic</td><td>Two nested loops over n</td><td>×4</td></tr>
+    <tr><td><b>O(n³)</b></td><td>Cubic</td><td>Three nested loops</td><td>×8</td></tr>
+    <tr><td><b>O(2ⁿ)</b></td><td>Exponential</td><td>All subsets of n items</td><td>squared (unusable)</td></tr>
+  </table></div>
+  <p>Numbers from the lecture:</p>
+  <div class="tbl"><table>
+    <tr><th></th><th class="c">n = 8</th><th class="c">n = 16</th><th class="c">n = 32</th></tr>
+    <tr><td>log₂n</td><td class="c">3</td><td class="c">4</td><td class="c">5</td></tr>
+    <tr><td>n</td><td class="c">8</td><td class="c">16</td><td class="c">32</td></tr>
+    <tr><td>n log₂n</td><td class="c">24</td><td class="c">64</td><td class="c">160</td></tr>
+    <tr><td>n²</td><td class="c">64</td><td class="c">256</td><td class="c">1,024</td></tr>
+    <tr><td>n³</td><td class="c">512</td><td class="c">4,096</td><td class="c">32,768</td></tr>
+    <tr><td>2ⁿ</td><td class="c">256</td><td class="c">65,536</td><td class="c">4,294,967,296</td></tr>
+  </table></div>
+
+  <h2 id="simplify">Simplifying an expression to Big-O</h2>
+  <ol class="steps">
+    <li><b>Combine like terms first.</b> Watch for terms that cancel!</li>
+    <li><b>Keep only the fastest-growing term</b> (use the ladder).</li>
+    <li><b>Drop its coefficient.</b> 4n log n becomes n log n.</li>
+    <li><b>The log base doesn’t matter:</b> log₃n = log₂n / log₂3 = log₂n / 1.58, which is just a constant times log₂n.</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>Expression</th><th>Biggest term</th><th>Big-O</th></tr>
+    <tr><td>12 + log₂n + 10n</td><td>10n</td><td><b>O(n)</b></td></tr>
+    <tr><td>log n + 5n − 10n + 5n + 10</td><td>5n − 10n + 5n = <b>0</b>! Only log n + 10 is left</td><td><b>O(log n)</b></td></tr>
+    <tr><td>2 + 2n log n</td><td>2n log n</td><td><b>O(n log n)</b></td></tr>
+    <tr><td>7n² + 3 log 3n</td><td>7n²</td><td><b>O(n²)</b></td></tr>
+  </table></div>
+  <div class="box trap"><span class="t">⚠️ Trap (it was in the past year!)</span>In <code>log n + 5n − 10n + 5n + 10</code> the n-terms <b>cancel to zero</b>. It is <b>O(log n)</b>, not O(n). Always add like terms before choosing the biggest one.</div>
+
+  <h2 id="count">Counting steps: the exam method</h2>
+  <p>You fill a table: <b>one row per line of code → number of steps → total → Big-O</b>. These are the rules your lecture uses:</p>
+  <div class="tbl"><table>
+    <tr><th>Line of code</th><th>Steps</th></tr>
+    <tr><td>Simple statement (declare, assign, <code>cout</code>, <code>x++</code>), not in a loop</td><td><b>1</b></td></tr>
+    <tr><td><code>{</code> <code>}</code> or function header <code>void f() {</code></td><td><b>0</b></td></tr>
+    <tr><td><code>for (i = a; i &lt;= b; i++)</code></td><td><b>b − a + 1</b> &nbsp; e.g. <code>i=1; i&lt;=n</code> → n · <code>i=2; i&lt;=n</code> → n − 1</td></tr>
+    <tr><td><code>for (i = 0; i &lt; n; i++)</code></td><td><b>n</b></td></tr>
+    <tr><td><code>while (i &lt;= n)</code> with <code>i = i * 2</code> (i starts at 1)</td><td><b>1 + log₂n</b> &nbsp; (× 3 → 1 + log₃n, × 4 → 1 + log₄n)</td></tr>
+    <tr><td>Anything <b>inside</b> a loop</td><td>(times the loop runs) × (its own steps)</td></tr>
+    <tr><td>Inner loop header inside an outer loop</td><td>outer count × inner count</td></tr>
+    <tr><td>Inner loop that <b>depends on i</b>: <code>for (j=1; j&lt;i; j++)</code></td><td>0 + 1 + … + (n−1) = <b>n(n−1)/2</b></td></tr>
+    <tr><td>Inner loop that depends on i: <code>for (j=1; j&lt;=i; j++)</code></td><td>1 + 2 + … + n = <b>n(n+1)/2</b></td></tr>
+  </table></div>
+  <div class="box mem"><span class="t">🧠 The one formula to memorise</span>1 + 2 + 3 + … + n = <b>n(n+1)/2</b>. Check with n = 4: 1+2+3+4 = 10 = 4·5/2 ✔</div>
+
+  <h2 id="examples">Worked examples</h2>
+
+  <h3>Example 1: a single loop → O(n)</h3>
+  <div class="tbl"><table>
+    <tr><th>Statement</th><th>Steps</th></tr>
+    <tr><td><code>int counter = 1;</code></td><td>1</td></tr>
+    <tr><td><code>int i = 0;</code></td><td>1</td></tr>
+    <tr><td><code>for (i = 1; i &lt;= n; i++) {</code></td><td>n</td></tr>
+    <tr><td><code>&nbsp;&nbsp;cout &lt;&lt; counter;</code></td><td>n · 1 = n</td></tr>
+    <tr><td><code>&nbsp;&nbsp;counter++;</code></td><td>n · 1 = n</td></tr>
+    <tr><td><code>}</code></td><td>0</td></tr>
+    <tr class="total"><td>Total</td><td>2 + 3n → <b>O(n)</b></td></tr>
+  </table></div>
+
+  <h3>Example 2: loop that doubles → O(log n)</h3>
+  <div class="tbl"><table>
+    <tr><th>Statement</th><th>Steps</th></tr>
+    <tr><td><code>int n, x, i = 1;</code></td><td>1</td></tr>
+    <tr><td><code>while (i &lt;= n) {</code></td><td>1 + log₂n</td></tr>
+    <tr><td><code>&nbsp;&nbsp;x++;</code></td><td>1 + log₂n</td></tr>
+    <tr><td><code>&nbsp;&nbsp;i = i * 2;</code></td><td>1 + log₂n</td></tr>
+    <tr><td><code>}</code></td><td>0</td></tr>
+    <tr class="total"><td>Total</td><td>1 + 3(1 + log₂n) → <b>O(log n)</b></td></tr>
+  </table></div>
+  <p>Why 1 + log₂n? With n = 8, i goes 1, 2, 4, 8: that’s <b>4 = 1 + log₂8</b> runs.</p>
+
+  <h3>Example 3: two full nested loops → O(n²)</h3>
+  <div class="tbl"><table>
+    <tr><th>Statement</th><th>Steps</th></tr>
+    <tr><td><code>for (a = 1; a &lt;= n; a++)</code></td><td>n</td></tr>
+    <tr><td><code>&nbsp;&nbsp;for (b = 1; b &lt;= n; b++)</code></td><td>n · n = n²</td></tr>
+    <tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "x";</code></td><td>n · n · 1 = n²</td></tr>
+    <tr class="total"><td>Total</td><td>n + 2n² → <b>O(n²)</b></td></tr>
+  </table></div>
+
+  <h3>Example 4 (past year Q2b-i): inner loop depends on i → O(n²)</h3>
+<pre><code>1  int i, j = 0;
+2  for (i = 1; i &lt;= n; i++) {
+3    for (j = 1; j &lt; i; j++) {
+4      cout &lt;&lt; " ";
+5    }
+6    cout &lt;&lt; "";
+7  }</code></pre>
+  <div class="tbl"><table>
+    <tr><th>Line</th><th>Steps</th><th>Why</th></tr>
+    <tr><td>1</td><td>1</td><td>one declaration</td></tr>
+    <tr><td>2</td><td>n</td><td>i = 1 … n</td></tr>
+    <tr><td>3</td><td>n(n−1)/2</td><td>for i = 1, 2, …, n the inner loop runs 0, 1, …, n−1 times</td></tr>
+    <tr><td>4</td><td>n(n−1)/2</td><td>same count as its loop</td></tr>
+    <tr><td>5</td><td>0</td><td>brace</td></tr>
+    <tr><td>6</td><td>n</td><td>inside the outer loop only</td></tr>
+    <tr><td>7</td><td>0</td><td>brace</td></tr>
+    <tr class="total"><td>Total</td><td colspan="2">1 + n + n(n−1)/2 + n(n−1)/2 + n = 1 + 2n + n(n−1) = <b>n² + n + 1 → O(n²)</b></td></tr>
+  </table></div>
+
+  <h3>Example 5 (past year Q2b-iii): a doubling loop and a full loop inside → O(n²)</h3>
+<pre><code>1  for (i = 0; i &lt; n; i++) {
+2    for (j = 1; j &lt;= n; j = j * 2)
+3      cout &lt;&lt; "***";
+4    for (j = 0; j &lt; n; j++)
+5      cout &lt;&lt; "***";
+6  }</code></pre>
+  <div class="tbl"><table>
+    <tr><th>Line</th><th>Steps</th></tr>
+    <tr><td>1</td><td>n</td></tr>
+    <tr><td>2</td><td>n(1 + log₂n)</td></tr>
+    <tr><td>3</td><td>n(1 + log₂n)</td></tr>
+    <tr><td>4</td><td>n · n = n²</td></tr>
+    <tr><td>5</td><td>n²</td></tr>
+    <tr><td>6</td><td>0</td></tr>
+    <tr class="total"><td>Total</td><td>n + 2n(1 + log₂n) + 2n² = <b>2n² + 2n log₂n + 3n → O(n²)</b></td></tr>
+  </table></div>
+  <p>The two inner loops run <b>one after the other</b> (not nested in each other), so you <b>add</b> them. n² beats n log n.</p>
+
+  <h3>Example 6 (lecture): log₃ loop with a while inside → O(n log n)</h3>
+<pre><code>int counter = 1; int i = 0; int j = 1;
+for (i = 3; i &lt;= n; i = i * 3) {
+  while (j &lt;= n) {
+    cout &lt;&lt; counter; counter++; j++;
+  }
+}</code></pre>
+  <div class="tbl"><table>
+    <tr><th>Statement</th><th>Steps</th></tr>
+    <tr><td>3 declarations</td><td>3</td></tr>
+    <tr><td><code>for (i = 3; i &lt;= n; i = i*3)</code></td><td>log₃n</td></tr>
+    <tr><td><code>while (j &lt;= n)</code></td><td>n · log₃n</td></tr>
+    <tr><td>3 statements inside</td><td>3 · n log₃n</td></tr>
+    <tr class="total"><td>Total</td><td>3 + log₃n + 4n log₃n → <b>O(n log n)</b> (log base dropped)</td></tr>
+  </table></div>
+  <details><summary>Nerd note (you can skip this)</summary><div class="body"><p>Strictly, <code>j</code> is never reset, so the <code>while</code> loop only really runs during the first outer pass. The lecture still counts it as n per outer pass and gives O(n log n). In the exam, follow the lecture’s method.</p></div></details>
+
+  <div class="box exam"><span class="t">🎯 Exam tip</span>Draw the table even when they only ask for Big-O. Line-by-line steps are usually worth most of the marks (5 marks), and the Big-O is just 1 mark.</div>
+
+  <h2 id="notation">O, Ω and Θ: the definitions</h2>
+  <div class="three">
+    <div class="panel"><h4>Big-O: upper bound ⬆</h4><p>f(n) is O(g(n)) if there exist c &gt; 0 and N such that<br><b>f(n) ≤ c·g(n)</b> for all n ≥ N.</p><p>“f grows <b>no faster</b> than g.” A ceiling.</p></div>
+    <div class="panel"><h4>Big-Omega Ω: lower bound ⬇</h4><p>f(n) is Ω(g(n)) if there exist c &gt; 0 and N such that<br><b>f(n) ≥ c·g(n)</b> for all n ≥ N.</p><p>“f grows <b>at least</b> as fast as g.” A floor.</p></div>
+    <div class="panel"><h4>Big-Theta Θ: tight bound ↕</h4><p>f(n) is Θ(g(n)) if there exist c₁, c₂ &gt; 0 and N such that<br><b>c₁·g(n) ≤ f(n) ≤ c₂·g(n)</b> for all n ≥ N.</p><p>“Exactly this rate.” Both O and Ω.</p></div>
+  </div>
+  <h3>Mini proof (how to show it)</h3>
+  <p><b>Claim:</b> f(n) = 3n + 2 is O(n).<br>Pick <b>c = 4, N = 2</b>: 3n + 2 ≤ 4n ⇔ 2 ≤ n, which is true for all n ≥ 2. ✔<br>It is also Ω(n) with c = 3, N = 1 (since 3n + 2 ≥ 3n). So it is <b>Θ(n)</b>.</p>
+  <div class="two">
+    <div class="panel"><h4>Ω example</h4><p>Linear search for “Aiman” in 1,000 contacts. If Aiman is first, it takes 1 comparison. Nothing can be faster, so it is <b>Ω(1)</b>.</p></div>
+    <div class="panel"><h4>Θ example</h4><p>A lecturer marking all n exam papers must touch every paper, so the best and worst cases are both proportional to n: <b>Θ(n)</b>.</p></div>
+  </div>
+
+  <h2 id="amortized">Amortized complexity</h2>
+  <div class="rule">Amortized cost = total cost of a sequence of operations ÷ number of operations</div>
+  <p><b>Why?</b> Sometimes one operation is <b>very expensive</b> but happens <b>rarely</b>. Multiplying n × (worst case) gives a bound that is too pessimistic. Amortized analysis gives a <b>tighter</b> upper bound for the <b>whole sequence</b>.</p>
+  <p>Rule: the sum of the amortized costs must be <b>≥</b> the sum of the actual costs (so it is still a safe upper bound).</p>
+  <p>Used for: <b>dynamic arrays</b>, <b>hash tables</b>, <b>disjoint sets</b> and <b><a href="splay.html">splay trees</a></b>.</p>
+
+  <h3>The 3 methods</h3>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>Idea in one line</th></tr>
+    <tr><td><b>1. Aggregate</b></td><td>Find the total cost of n operations, then divide by n.</td></tr>
+    <tr><td><b>2. Accounting</b></td><td><b>Guess</b> a fixed charge per operation. Cheap operations “save credit” that pays for expensive ones. Show the savings never go negative.</td></tr>
+    <tr><td><b>3. Potential</b></td><td>Define a potential function P (the stored-up savings). amortized(i) = actual(i) + P(i) − P(i−1), and you need P(n) − P(0) ≥ 0.</td></tr>
+  </table></div>
+
+  <h3>Lecture example: car maintenance contract</h3>
+  <p>$50 most months, $100 in March, June and September, $200 in December.</p>
+  <ul>
+    <li><b>Worst-case method:</b> the most you pay in any month is $200, so the bound is <b>$200n</b>. Correct, but loose.</li>
+    <li><b>Aggregate:</b> one year = 8×50 + 3×100 + 200 = <b>$900</b>, and 900 ÷ 12 = <b>$75 per month</b>, so the bound is <b>$75n</b> (much tighter).</li>
+    <li><b>Accounting:</b> charge $75 a month. The savings P(n) = 75n − actual never drop below 0 ✔. Try $70: by month 12 you have paid 840 &lt; 900 ✘, so it’s invalid. $80 also works, but it is looser.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Month</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th><th class="c">9</th><th class="c">10</th><th class="c">11</th><th class="c">12</th></tr>
+    <tr><td>Actual</td><td class="c">50</td><td class="c">50</td><td class="c">100</td><td class="c">50</td><td class="c">50</td><td class="c">100</td><td class="c">50</td><td class="c">50</td><td class="c">100</td><td class="c">50</td><td class="c">50</td><td class="c">200</td></tr>
+    <tr><td>Charged</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td><td class="c">75</td></tr>
+    <tr><td>Savings P(n)</td><td class="c">25</td><td class="c">50</td><td class="c">25</td><td class="c">50</td><td class="c">75</td><td class="c">50</td><td class="c">75</td><td class="c">100</td><td class="c">75</td><td class="c">100</td><td class="c">125</td><td class="c"><b>0</b></td></tr>
+  </table></div>
+
+  <h3>Classic example: a dynamic array that doubles when full</h3>
+  <ul>
+    <li>A normal insert costs 1. When the array is full: allocate a <b>2× bigger</b> array, copy everything over, and free the old one. That one insert costs O(n).</li>
+    <li>Naive bound: n inserts × O(n) = O(n²). ✘ Too pessimistic.</li>
+    <li>Aggregate: the copies cost 1 + 2 + 4 + … &lt; 2n in total, so n inserts cost &lt; 3n altogether. That is <b>O(1) amortized per insert</b>. ✔</li>
+  </ul>
+
+  <h2 id="extra">Also in the slides (brief)</h2>
+  <details><summary>NP, NP-complete, NP-hard</summary><div class="body">
+    <ul>
+      <li><b>P</b>: solvable in polynomial time.</li>
+      <li><b>NP</b>: a guessed answer can be <b>checked</b> in polynomial time (it is solvable in polynomial time on a “non-deterministic” machine that guesses).</li>
+      <li><b>NP-hard</b>: every NP problem can be reduced to it in polynomial time (it is at least as hard as anything in NP).</li>
+      <li><b>NP-complete</b>: in NP <b>and</b> NP-hard. If anyone solves one of these in polynomial time, every NP problem becomes polynomial.</li>
+      <li>Example: <b>Travelling Salesman</b> (decision version: “is there a tour of length ≤ K?”).</li>
+    </ul></div></details>
+  <details><summary>Recurrence equations (for recursive algorithms)</summary><div class="body">
+    <p>Binary search: t(n) = t(n/2) + c. Solve by <b>substitution</b> (assume n is a power of 2):</p>
+    <p>t(n) = t(n/2) + c = t(n/4) + 2c = … = t(1) + c·log₂n → <b>O(log n)</b>.</p>
+    <p>Mergesort: t(n) = 2t(n/2) + cn → <b>O(n log n)</b>.</p></div></details>
+
+  <h2>Quick check</h2>
+  <details><summary>Order these from smallest to largest: n log n, 2ⁿ, log n, n², n</summary><div class="body"><p><span class="ans">log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ</span></p></div></details>
+  <details><summary>How many steps does the header <code>for (int a = 2; a &lt;= n; a++)</code> take?</summary><div class="body"><p><span class="ans">n − 2 + 1 = n − 1</span> (rule: b − a + 1).</p></div></details>
+  <details><summary>Big-O of <code>while (i &lt;= n) { x++; i = i * 4; }</code> with i starting at 1?</summary><div class="body"><p><span class="ans">O(log n)</span>. Each line runs 1 + log₄n times, and the log base doesn’t matter.</p></div></details>
+  <details><summary>Name two other ways (besides Big-O) to describe asymptotic complexity.</summary><div class="body"><p><span class="ans">Big-Omega (Ω), the lower bound, and Big-Theta (Θ), the tight bound.</span> See <a href="#notation">the definitions</a> for the formulas and examples.</p></div></details>
+
+  <div class="pager"><a href="basic-ds.html"><small>← Previous</small>1 · Basic Data Structures</a><a class="next" href="bst.html"><small>Next →</small>3 · Binary Search Tree</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>

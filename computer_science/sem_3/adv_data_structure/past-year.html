@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past-year midsem, worked · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/trees.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Past year</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>📝 Past-year midsem, worked</h1>
+  <p class="lead">Try each question on paper first, then open the answer. The tree answers have animations you can step through.</p>
+  <div class="box exam"><span class="t">🎯 How to practise</span>Set a timer for <b>2 hours</b> and do all 4 questions (100 marks) without peeking. Then check. Redo anything you got wrong the next day.</div>
+
+  <h2 id="q1">Question 1: Basic data structures (25 marks)</h2>
+  <details class="q"><summary>(a)(i) A task-management app restructured its data handling for task history, <b>undo/redo</b> and navigation. Which data structure? Justify. <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">Stack</span> (two stacks: an <b>undo stack</b> and a <b>redo stack</b>).</p>
+    <ul>
+      <li>Every user action is <b>pushed</b> onto the undo stack. The most recent action is always on top (LIFO).</li>
+      <li><b>Undo</b> = pop from the undo stack, reverse the action, and push it onto the redo stack.</li>
+      <li><b>Redo</b> = pop from the redo stack, reapply it, and push it back onto the undo stack. A new action clears the redo stack.</li>
+      <li>push and pop are <b>O(1)</b>, and the history order is kept automatically.</li>
+    </ul></div></details>
+  <details class="q"><summary>(a)(ii) An HR system needs flexible traversal of employee profiles, with frequent <b>updates, additions and deletions</b>. Which data structure? Justify. <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">(Doubly) linked list.</span></p>
+    <ul>
+      <li>Each employee record is a <b>node</b> (ID, name, position, …) with <code>next</code> and <code>prev</code> pointers.</li>
+      <li>It is <b>dynamic</b>: it grows and shrinks one node at a time, with no fixed size like an array.</li>
+      <li><b>Insert and delete</b> only change a few pointers (O(1) at a known position), with no shifting of records.</li>
+      <li>Two-way pointers allow <b>traversal in both directions</b> through the profiles.</li>
+    </ul></div></details>
+  <details class="q"><summary>(b) Give one situation where a linked list is better than an array, with a case study. <span class="marks">5 marks</span></summary><div class="body">
+    <p><b>Situation:</b> data is inserted and deleted often, especially in the middle, and the size keeps changing.</p>
+    <p><b>Case study: a music playlist.</b> Users “Play next”, remove and reorder songs while music plays. In an array, inserting at position 3 of a 1,000-song list shifts 997 elements (O(n)), and the array must be resized when full. In a doubly linked list each song is a node, so inserting or deleting changes a few pointers (O(1)) and memory grows one node at a time. Playback just follows <code>next</code> and <code>prev</code>, so random access isn’t needed.</p></div></details>
+  <details class="q"><summary>(c) Give another application of the (a)(ii) data structure, and show how it solves the problem. <span class="marks">5 marks</span></summary><div class="body">
+    <p><b>Browser back and forward navigation</b> with a doubly linked list. Each visited page is a node, and a <code>current</code> pointer marks the page on screen.</p>
+    <ul><li><b>Back:</b> <code>current = current-&gt;prev</code>, O(1).</li><li><b>Forward:</b> <code>current = current-&gt;next</code>, O(1).</li><li><b>New page:</b> drop the nodes after <code>current</code>, then link the new node after it. Nothing is shifted, and there is no size limit.</li></ul></div></details>
+  <details class="q"><summary>(d) Discuss two differences between an array and a linked list as linear lists. Illustrate. <span class="marks">5 marks</span></summary><div class="body">
+    <p><b>1. Memory allocation.</b> An array is one <b>contiguous, fixed-size</b> block. A linked list is made of separate nodes anywhere in memory, joined by pointers, and it grows and shrinks at runtime.</p>
+    <div class="ds"><span class="lbl">Array</span><div class="cell">10</div><div class="cell">20</div><div class="cell">30</div><div class="cell">40</div></div>
+    <div class="ds"><span class="lbl">Linked list</span><div class="lnode"><span>10</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>20</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>30</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>40</span><span>NULL</span></div></div>
+    <p><b>2. Accessing data.</b> An array has <b>random access</b>: <code>A[2]</code> is reached in O(1) by computing its address. A linked list has <b>sequential access</b>: reaching 30 means walking from the head through 10 and 20, which is O(n). So arrays suit lookup-heavy tasks and linked lists suit frequent inserts and deletes.</p></div></details>
+
+  <h2 id="q2">Question 2: Complexity (25 marks)</h2>
+  <details class="q"><summary>(a) Give the Big-O of each expression and order them: i. 12 + log₂n + 10n · ii. log n + 5n − 10n + 5n + 10 · iii. 2 + 2n log n · iv. 7n² + 3 log 3n <span class="marks">3 marks</span></summary><div class="body">
+    <div class="tbl"><table><tr><th></th><th>Big-O</th></tr>
+      <tr><td>i</td><td>O(n)</td></tr><tr><td>ii</td><td><b>O(log n)</b>. 5n − 10n + 5n = 0!</td></tr><tr><td>iii</td><td>O(n log n)</td></tr><tr><td>iv</td><td>O(n²)</td></tr></table></div>
+    <p><b>Smallest → largest:</b> <span class="ans">ii &lt; i &lt; iii &lt; iv</span> &nbsp; (largest → smallest: iv, iii, i, ii)</p></div></details>
+  <details class="q"><summary>(b)(i)–(ii) Count the steps per line and give the Big-O: the nested loop with <code>j &lt; i</code> <span class="marks">5 + 1 marks</span></summary><div class="body">
+<pre><code>1  int i, j = 0;
+2  for (i = 1; i &lt;= n; i++) {
+3    for (j = 1; j &lt; i; j++) {
+4      cout &lt;&lt; " ";
+5    }
+6    cout &lt;&lt; "";
+7  }</code></pre>
+    <div class="tbl"><table><tr><th>Line</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>Steps</td><td>1</td><td>n</td><td>n(n−1)/2</td><td>n(n−1)/2</td><td>0</td><td>n</td><td>0</td></tr></table></div>
+    <p>Total = 1 + 2n + n(n−1) = <b>n² + n + 1</b> → <span class="ans">O(n²)</span></p></div></details>
+  <details class="q"><summary>(b)(iii)–(iv) Count the steps per line and give the Big-O: outer loop with a <code>j*2</code> loop and a <code>j++</code> loop inside <span class="marks">5 + 1 marks</span></summary><div class="body">
+<pre><code>1  for (i = 0; i &lt; n; i++) {
+2    for (j = 1; j &lt;= n; j = j * 2)
+3      cout &lt;&lt; "***";
+4    for (j = 0; j &lt; n; j++)
+5      cout &lt;&lt; "***";
+6  }</code></pre>
+    <div class="tbl"><table><tr><th>Line</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+      <tr><td>Steps</td><td>n</td><td>n(1 + log₂n)</td><td>n(1 + log₂n)</td><td>n²</td><td>n²</td><td>0</td></tr></table></div>
+    <p>Total = <b>2n² + 2n log₂n + 3n</b> → <span class="ans">O(n²)</span></p></div></details>
+  <details class="q"><summary>(b) Using sequential search, explain the best, average and worst cases. <span class="marks">6 marks</span></summary><div class="body">
+    <ul>
+      <li><b>Best:</b> the target is the first element, so it takes 1 comparison: <b>O(1)</b>. This is the minimum time for size n.</li>
+      <li><b>Average:</b> the target is equally likely to be anywhere, so it takes about (n+1)/2 comparisons: <b>O(n)</b>.</li>
+      <li><b>Worst:</b> the target is last or not present, so it takes n comparisons: <b>O(n)</b>. This is the maximum, used as the guaranteed upper bound.</li>
+    </ul></div></details>
+  <details class="q"><summary>(c) Other than Big-O, name TWO ways to describe asymptotic complexity, and discuss them. <span class="marks">4 marks</span></summary><div class="body">
+    <p><b>1. Big-Omega Ω (lower bound):</b> f(n) is Ω(g(n)) if f(n) ≥ c·g(n) for all n ≥ N. It gives the minimum growth. For example, linear search is Ω(1).</p>
+    <p><b>2. Big-Theta Θ (tight bound):</b> f(n) is Θ(g(n)) if c₁·g(n) ≤ f(n) ≤ c₂·g(n) for all n ≥ N, meaning it is both O and Ω. For example, n² + n + 1 is Θ(n²).</p></div></details>
+  <p>This chapter also includes <b>amortized complexity</b>, which wasn’t in this past paper but is listed for Q2. Revise it <a href="complexity.html#amortized">here</a>.</p>
+
+  <h2 id="q3">Question 3: BST and AVL (25 marks)</h2>
+  <details class="q"><summary>(a) Discuss the problem of lack of balance in a BST, with an example. <span class="marks">4 marks</span></summary><div class="body">
+    <p>A BST’s shape depends on the insertion order. If keys arrive <b>sorted</b>, every key goes to the same side and the tree turns into a chain (a linked list). Its height becomes n, so search, insert and delete become <b>O(n)</b> instead of <b>O(log n)</b>.</p>
+    <p>Example: insert 10, 20, 30, 40. Searching for 40 visits all 4 nodes.</p>
+    <div class="tree" data-bin="10(-,20(-,30(-,40)))"></div></div></details>
+  <details class="q"><summary>(b) Describe two approaches to the lack-of-balance problem: “pretty good balance” and “adjust on access”. <span class="marks">2 marks</span></summary><div class="body">
+    <p><b>Pretty good balance (the AVL tree):</b> the left and right subtree heights may differ by at most 1 at every node. Rotations after an insert or delete restore this.</p>
+    <p><b>Adjust on access (the splay tree):</b> after every access, rotate the accessed node to the root, so recently used items become quick to reach.</p></div></details>
+  <details class="q"><summary>(c)(i) Discuss the differences between AVL and Splay. <span class="marks">3 marks</span></summary><div class="body">
+    <ol><li><b>Balance rule:</b> AVL is strictly height-balanced (BF ∈ {−1, 0, +1}) and stores heights. A splay tree keeps no balance info.</li>
+    <li><b>When it restructures:</b> AVL rotates (LL, RR, LR, RL) only when an insert or delete breaks the balance. A splay tree splays (zig, zig-zig, zig-zag) on <b>every</b> access, including searches.</li>
+    <li><b>Guarantee:</b> AVL is O(log n) <b>worst case</b>. A splay tree is O(log n) <b>amortized</b>: a single operation can be O(n), but frequently used items stay near the root.</li></ol>
+    <p>The full comparison table is on the <a href="splay.html">Splay page</a>.</p></div></details>
+  <details class="q"><summary>(d) For the AVL tree 78(61(54, 62), 89), answer each part from this starting tree: (i) insert 68, (ii) delete 78. <span class="marks">2 + 2 marks</span></summary><div class="body">
+    <div class="tree" data-bin="78(61(54,62),89)" data-bf></div>
+    <p class="player-title">(i) Insert 68 → LR case at 78 → double rotation → 62 becomes the root</p>
+    <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="insert 68"></div>
+    <p class="player-title">(ii) Delete 78 → successor 89 replaces it → 89 has BF +2, LL case → single right rotation</p>
+    <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="delete 78"></div></div></details>
+
+  <h2 id="q4">Question 4: Splay and B-tree (25 marks)</h2>
+  <details class="q"><summary>Splay: for the tree C(B(A), I(G, J(–, K))), answer each part from this starting tree: (i) insert H, (ii) access A, (iii) delete J. <span class="marks">3 × 3 marks</span></summary><div class="body">
+    <div class="tree" data-bin="C(B(A,-),I(G,J(-,K)))"></div>
+    <p class="player-title">(i) Insert H: zig-zag (H, G, I), then zig</p>
+    <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="insert H"></div>
+    <p class="player-title">(ii) Access A: zig-zig (A, B, C)</p>
+    <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="search A"></div>
+    <p class="player-title">(iii) Delete J: K replaces J, then splay the parent I (zig)</p>
+    <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="delete J"></div></div></details>
+  <details class="q"><summary>(a) Start with an empty B-tree. Draw the B-tree of order 3 made by inserting 1 to 15. <span class="marks">7 marks</span></summary><div class="body">
+    <div class="tree" data-btree="[8]([4]([2]([1],[3]),[6]([5],[7])),[12]([10]([9],[11]),[14]([13],[15])))" data-order="3"></div>
+    <p class="player-title">Step by step:</p>
+    <div data-player data-type="btree" data-order="3" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div></div></details>
+  <details class="q"><summary>(b) Start with an empty B-tree. Draw the B-tree of order 5 made by inserting 1 to 15. <span class="marks">5 marks</span></summary><div class="body">
+    <div class="tree" data-btree="[3 6 9 12]([1 2],[4 5],[7 8],[10 11],[13 14 15])"></div>
+    <div data-player data-type="btree" data-order="5" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div></div></details>
+  <details class="q"><summary>(c) Remove 12 from the tree in (a). <span class="marks">4 marks</span></summary><div class="body">
+    <div class="tree" data-btree="[4 8]([2]([1],[3]),[6]([5],[7]),[11 14]([9 10],[13],[15]))" data-order="3"></div>
+    <div data-player data-type="btree" data-order="3" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 12"></div></div></details>
+  <details class="q"><summary>(d) Remove 4 from the tree in (b). <span class="marks">3 marks</span></summary><div class="body">
+    <div class="tree" data-btree="[6 9 12]([1 2 3 5],[7 8],[10 11],[13 14 15])"></div>
+    <div data-player data-type="btree" data-order="5" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 4"></div></div></details>
+  <details class="q"><summary>(e) Discuss the maximum number of items in a B-tree using its order and height. Show it is m<sup>h+1</sup> − 1, using the trees from (a) and (b). <span class="marks">6 marks</span></summary><div class="body">
+    <p>At maximum, every node holds m − 1 keys and has m children. Level i has mⁱ nodes, so:</p>
+    <p>(m−1)(1 + m + m² + … + mʰ) = (m−1) · (m<sup>h+1</sup> − 1)/(m − 1) = <b>m<sup>h+1</sup> − 1</b></p>
+    <ul><li><b>Tree (a):</b> m = 3, h = 3 (4 levels), so the max is 3⁴ − 1 = <b>80</b>. It holds 15, because every node has only 1 key, the minimum for order 3.</li>
+    <li><b>Tree (b):</b> m = 5, h = 1 (2 levels), so the max is 5² − 1 = <b>24</b>. It holds 15.</li>
+    <li>A higher order gives a far shorter tree for the same data, which means fewer disk accesses.</li></ul></div></details>
+
+  <div class="pager"><a href="btree.html"><small>← Previous</small>6 · B-Tree</a><a class="next" href="cheatsheet.html"><small>Next →</small>⚡ Cheat sheet</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>

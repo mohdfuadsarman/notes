@@ -1,0 +1,5 @@
+# Course source material (lecture slides, past-year exports): kept locally, not published
+computer_science/**/notes/
+computer_science/**/past_year/
+*.pdf
+.DS_Store

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Binary Search Tree · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/trees.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>BST</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>🌳 Binary Search Tree (BST)</h1>
+  <div class="meta"><span class="chip">⏱ 8 min</span><span class="chip exam">Exam Q3</span></div>
+
+  <div class="box tldr"><span class="t">TL;DR</span>
+    <ul>
+      <li>Rule at <b>every</b> node: <b>smaller keys go left, bigger keys go right</b>.</li>
+      <li><b>Search and insert:</b> start at the root and go left or right until you find the key or an empty spot. A new key always becomes a <b>leaf</b>.</li>
+      <li><b>Delete</b> has 3 cases: <b>leaf</b> (just remove it) · <b>1 child</b> (the parent adopts the child) · <b>2 children</b> (replace it with the inorder successor).</li>
+      <li>All operations cost <b>O(height)</b>: <b>O(log n)</b> if the tree is bushy, but <b>O(n)</b> if it has become a straight line.</li>
+      <li><b>Inorder traversal</b> (left, node, right) prints the keys in <b>sorted order</b>.</li>
+    </ul>
+  </div>
+
+  <h2>The rule</h2>
+  <div class="rule">left subtree &nbsp;&lt;&nbsp; node &nbsp;&lt;&nbsp; right subtree &nbsp;&nbsp;(at every node)</div>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="15(6(3(2,4),7(-,13(9,-))),18(17,20))"></div><figcaption>✔ A BST. Inorder: 2 3 4 6 7 9 13 15 17 18 20 (sorted!)</figcaption></figure>
+    <figure><div class="tree" data-bin="6(2(1,8),9)" data-hl="8"></div><figcaption>✘ Not a BST: 8 is in 6’s <b>left</b> subtree but 8 &gt; 6.</figcaption></figure>
+  </div>
+  <div class="box trap"><span class="t">⚠️ Trap</span>Check the rule against the <b>whole subtree</b>, not just the direct parent. 8 sits on the right of 2, which is fine for its parent, but it is inside 6’s <b>left</b> subtree, so it breaks the rule for its grandparent.</div>
+
+  <h2>Search</h2>
+  <p>Compare with the current node: equal means found, smaller means go left, bigger means go right. Reaching an empty spot means not found.</p>
+  <p class="player-title">▶ Search for 9 <small>(click Next)</small></p>
+  <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="search 9"></div>
+
+  <h2>Insert</h2>
+  <ol class="steps">
+    <li>Search for the key as usual.</li>
+    <li>When you fall off the tree (reach an empty spot), put the new node <b>there</b>, as a <b>leaf</b>.</li>
+  </ol>
+  <p class="player-title">▶ Insert 5, 10, 8, 3, 4, 15 into an empty tree</p>
+  <div data-player data-type="bst" data-ops="insert 5 10 8 3 4 15"></div>
+
+  <h2>Delete: the 3 cases</h2>
+  <div class="three">
+    <div class="panel"><h4>① Leaf</h4><p>Just remove it (set the parent’s pointer to NULL).</p></div>
+    <div class="panel"><h4>② One child</h4><p>The parent <b>adopts</b> the child: bypass the node.</p></div>
+    <div class="panel"><h4>③ Two children</h4><p>Copy in the <b>inorder successor</b> (the <b>leftmost</b> node of the <b>right</b> subtree), then delete that successor. It has at most one child, so that is case ① or ②.</p></div>
+  </div>
+  <p class="player-title">▶ Case ①: delete leaf 4</p>
+  <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 4"></div>
+  <p class="player-title">▶ Case ②: delete 7 (it has one child, 13)</p>
+  <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 7"></div>
+  <p class="player-title">▶ Case ③: delete 6 (two children → successor 7)</p>
+  <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 6"></div>
+  <div class="box mem"><span class="t">🧠 Successor vs predecessor</span><b>Successor</b> = smallest key in the right subtree (go right once, then all the way left). <b>Predecessor</b> = biggest key in the left subtree (go left once, then all the way right). Either keeps the BST valid; these notes use the <b>successor</b>.</div>
+
+  <h2>Why BSTs can be slow: lack of balance</h2>
+  <p>The <b>shape depends on the insertion order</b>. The same keys can give a bushy tree or a straight line:</p>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="8(4(3,5),10(-,15))"></div><figcaption>Insert 8, 4, 10, 3, 5, 15: height 3, search ≈ <b>log n</b></figcaption></figure>
+    <figure><div class="tree" data-bin="3(-,4(-,5(-,8(-,10(-,15)))))"></div><figcaption>Insert 3, 4, 5, 8, 10, 15 (sorted!): a “linked list”, search = <b>n</b></figcaption></figure>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Operation</th><th>Average (random order)</th><th>Worst (sorted order)</th></tr>
+    <tr><td>Search / Insert / Delete</td><td>O(log n)</td><td>O(n)</td></tr>
+    <tr><td>Traversal (visit all)</td><td>O(n)</td><td>O(n)</td></tr>
+  </table></div>
+  <p>The height of a BST with n nodes ranges from <b>⌈log₂(n+1)⌉</b> (perfectly bushy) up to <b>n</b> (a chain).</p>
+
+  <h3>4 approaches to the balance problem</h3>
+  <div class="tbl"><table>
+    <tr><th>Approach</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>Don’t balance</td><td>Hope for random input; some nodes may end up very deep</td><td>Plain BST</td></tr>
+    <tr><td>Strict (perfect) balance</td><td>Rebuild a complete tree after every change. Too expensive.</td><td>n/a</td></tr>
+    <tr><td><b>Pretty good balance</b></td><td>Allow a <b>little</b> imbalance (height difference ≤ 1)</td><td><a href="avl.html"><b>AVL tree</b></a></td></tr>
+    <tr><td><b>Adjust on access</b></td><td>Self-adjusting: move whatever you used to the top</td><td><a href="splay.html"><b>Splay tree</b></a></td></tr>
+  </table></div>
+  <p>A third family, <b>multiway trees</b> like the <a href="btree.html">B-tree</a>, stays balanced by keeping every leaf on the same level.</p>
+
+  <h2>C++ node and insert (from the slides)</h2>
+<pre><code>struct TreeNode {
+  ItemType info;
+  TreeNode* left;
+  TreeNode* right;
+};
+
+void Insert(TreeNode*&amp; tree, ItemType item) {
+  if (tree == NULL) {            // empty spot found → new leaf
+    tree = new TreeNode;
+    tree-&gt;left = tree-&gt;right = NULL;
+    tree-&gt;info = item;
+  }
+  else if (item &lt; tree-&gt;info) Insert(tree-&gt;left, item);
+  else                         Insert(tree-&gt;right, item);
+}</code></pre>
+
+  <h2>🧪 Playground</h2>
+  <p>Build any BST and watch every step. Use it to check your hand drawings.</p>
+  <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
+
+  <h2>Quick check</h2>
+  <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span>. 30 has two children, and its inorder successor (the smallest key in its right subtree) is 40.</p></div></details>
+  <details><summary>Why is inserting already-sorted data into a BST bad?</summary><div class="body"><p><span class="ans">Every new key goes to the right</span>, so the tree becomes a chain of height n and every operation is O(n) instead of O(log n).</p></div></details>
+
+  <div class="pager"><a href="complexity.html"><small>← Previous</small>2 · Complexity</a><a class="next" href="avl.html"><small>Next →</small>4 · AVL Tree</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>

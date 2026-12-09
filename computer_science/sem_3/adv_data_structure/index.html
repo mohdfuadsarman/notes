@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Data Structures (MECS1023) · Notes</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / Sem 3 / <b>Advanced Data Structures</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main class="wide">
+  <h1>Advanced Data Structures &amp; Algorithms</h1>
+  <p class="lead">MECS1023 · Semester 3 · Midsem revision notes. Short, visual, and built around what the exam actually asks.</p>
+
+  <div class="countdown" data-when="2026-12-16T21:00:00+08:00">
+    <div class="big">…</div>
+    <div><b>until the midsem</b><div class="small">Wed 16 Dec 2026 · 9:00–11:00 PM (online, Webex). Join by 8:45 PM.</div></div>
+  </div>
+
+  <h2>How to use these notes</h2>
+  <div class="three">
+    <div class="panel"><h4>1 · Read the blue box</h4><p>Every page starts with a <b>TL;DR</b>. If you read only one thing, read that.</p></div>
+    <div class="panel"><h4>2 · Press ▶ Next</h4><p>Tree pages have <b>step-by-step animations</b>. Click through them instead of reading paragraphs.</p></div>
+    <div class="panel"><h4>3 · Test yourself</h4><p>Try the <b>past-year</b> questions, then open “Show answer”. Use the <b>playground</b> to check your own drawings.</p></div>
+  </div>
+
+  <h2>Topics</h2>
+  <div class="grid">
+    <a class="card" href="basic-ds.html"><div class="ic">🧱</div><h3>1 · Basic Data Structures</h3><p>Array vs linked list, stack, queue, tree, graph, and which one to pick.</p><span class="q">Exam Q1</span></a>
+    <a class="card" href="complexity.html"><div class="ic">⏱️</div><h3>2 · Complexity Analysis</h3><p>Counting steps, Big-O / Ω / Θ, best, average and worst case, amortized cost.</p><span class="q">Exam Q2</span></a>
+    <a class="card" href="bst.html"><div class="ic">🌳</div><h3>3 · Binary Search Tree</h3><p>Search, insert, the 3 delete cases, and why an unbalanced BST is slow.</p><span class="q">Exam Q3</span></a>
+    <a class="card" href="avl.html"><div class="ic">⚖️</div><h3>4 · AVL Tree</h3><p>Balance factors and the 4 rotation cases (LL, RR, LR, RL).</p><span class="q">Exam Q3</span></a>
+    <a class="card" href="splay.html"><div class="ic">🔝</div><h3>5 · Splay Tree</h3><p>Zig, zig-zig, zig-zag. Whatever you touch moves to the root.</p><span class="q">Exam Q4</span></a>
+    <a class="card" href="btree.html"><div class="ic">📦</div><h3>6 · B-Tree</h3><p>Fat nodes for disks. Split on overflow; borrow or merge on underflow.</p><span class="q">Exam Q4</span></a>
+  </div>
+  <div class="grid">
+    <a class="card" href="past-year.html"><div class="ic">📝</div><h3>Past-year paper, worked</h3><p>Every question from the past midsem, with model answers and animations.</p></a>
+    <a class="card" href="cheatsheet.html"><div class="ic">⚡</div><h3>One-page cheat sheet</h3><p>All the rules and formulas on one page. Read it the night before.</p></a>
+  </div>
+
+  <h2>What the midsem looks like</h2>
+  <p>4 questions × 25 marks. This is the lecturer’s own map of the questions to the chapters:</p>
+  <div class="tbl"><table>
+    <tr><th>Question</th><th>Topic</th><th>Typical tasks</th></tr>
+    <tr><td><b>Q1</b></td><td><a href="basic-ds.html">Basic data structures</a></td><td>Pick a data structure for a case study and justify it · array vs linked list</td></tr>
+    <tr><td><b>Q2</b></td><td><a href="complexity.html">Complexity</a> + amortized</td><td>Order Big-O expressions · count steps line by line · best, average and worst case · Ω and Θ</td></tr>
+    <tr><td><b>Q3</b></td><td><a href="bst.html">BST</a>, <a href="avl.html">AVL</a></td><td>Lack of balance · AVL vs Splay · AVL insert or delete with rotations</td></tr>
+    <tr><td><b>Q4</b></td><td><a href="splay.html">Splay</a>, <a href="btree.html">B-Tree</a></td><td>Splay steps for insert, access and delete · build a B-tree (order 3 or 5) · delete from it · the m<sup>h+1</sup>−1 formula</td></tr>
+  </table></div>
+
+  <h2>Suggested 6-day plan</h2>
+  <div class="tbl"><table>
+    <tr><th>Day</th><th>Do this</th><th>Time</th></tr>
+    <tr><td>Thu 10</td><td><a href="basic-ds.html">Basic DS</a> + <a href="past-year.html#q1">past-year Q1</a></td><td>~45 min</td></tr>
+    <tr><td>Fri 11</td><td><a href="complexity.html">Complexity</a>: practise the step-count tables until they feel automatic</td><td>~1.5 h</td></tr>
+    <tr><td>Sat 12</td><td><a href="bst.html">BST</a> + <a href="avl.html">AVL</a>: draw the 4 rotation cases from memory</td><td>~1.5 h</td></tr>
+    <tr><td>Sun 13</td><td><a href="splay.html">Splay</a>: trace zig-zig and zig-zag by hand, check yourself with the playground</td><td>~1 h</td></tr>
+    <tr><td>Mon 14</td><td><a href="btree.html">B-Tree</a>: build order 3 and 5 trees, then delete from them</td><td>~1.5 h</td></tr>
+    <tr><td>Tue 15</td><td>Full <a href="past-year.html">past-year paper</a> under time, then the <a href="cheatsheet.html">cheat sheet</a></td><td>~2 h</td></tr>
+  </table></div>
+
+  <div class="box trap"><span class="t">⚠️ Conventions these notes follow (they match your lecture slides)</span>
+    <ul>
+      <li><b>Height:</b> a leaf has height <b>1</b> and an empty subtree has height <b>0</b>. Balance factor = height(left) − height(right).</li>
+      <li><b>BST/AVL delete with 2 children:</b> replace the node with its <b>inorder successor</b> (smallest key in the right subtree). The past-year answer does this. Using the predecessor is also valid, but <i>say which one</i> you use.</li>
+      <li><b>B-tree of order m:</b> at most <b>m−1</b> keys per node, and at least <b>⌈m/2⌉−1</b> keys (except the root).</li>
+    </ul>
+  </div>
+</main>
+<footer>Personal study notes · made from MECS1023 lecture slides · not official course material.</footer>
+</body>
+</html>

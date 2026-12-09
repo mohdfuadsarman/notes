@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+<style>
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sheet .panel ul { margin: 6px 0 0; font-size: 15px; }
+  .sheet .panel h4 { font-size: 16px; }
+  @media (max-width: 760px) { .sheet { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Cheat sheet</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main class="wide">
+  <h1>⚡ Midsem cheat sheet</h1>
+  <p class="lead">Everything on one page. It prints on about 2 sheets (Ctrl/Cmd + P).</p>
+
+  <div class="sheet">
+    <div class="panel"><h4>🧱 Data structures</h4><ul>
+      <li><b>Stack</b> = LIFO → undo/redo, back button, function calls</li>
+      <li><b>Queue</b> = FIFO → waiting lines, printer jobs, scheduling</li>
+      <li><b>Linked list</b> → frequent insert and delete, size changes</li>
+      <li><b>Array</b> → fixed size, O(1) access by index</li>
+      <li><b>Tree</b> → hierarchy · <b>Graph</b> → network</li>
+      <li>Array vs linked list: <b>contiguous and fixed</b> vs <b>scattered and dynamic</b>; <b>O(1) random</b> vs <b>O(n) sequential</b> access</li>
+      <li>Algorithm: finite, clear, input, output, effective</li>
+    </ul></div>
+
+    <div class="panel"><h4>⏱️ Big-O</h4><ul>
+      <li><b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b></li>
+      <li>Combine terms (check for cancelling!) → keep the biggest → drop the coefficient. The log base doesn’t matter.</li>
+      <li><b>O</b>: f ≤ c·g (upper) · <b>Ω</b>: f ≥ c·g (lower) · <b>Θ</b>: c₁g ≤ f ≤ c₂g (tight), all for n ≥ N</li>
+      <li>Sequential search: best 1 = O(1), average ≈ n/2 = O(n), worst n = O(n)</li>
+    </ul></div>
+
+    <div class="panel"><h4>🔢 Step counting</h4><ul>
+      <li>Simple statement = 1 · <code>}</code> = 0</li>
+      <li><code>for (i=a; i&lt;=b; i++)</code> = b − a + 1 · <code>i=0; i&lt;n</code> = n</li>
+      <li><code>i = i*2</code> until n = 1 + log₂n</li>
+      <li>Inside a loop: multiply by the loop count</li>
+      <li><code>j &lt; i</code> inner loop: n(n−1)/2 · <code>j &lt;= i</code>: n(n+1)/2</li>
+      <li>1 + 2 + … + n = <b>n(n+1)/2</b></li>
+    </ul></div>
+
+    <div class="panel"><h4>💰 Amortized</h4><ul>
+      <li>Total cost of a sequence ÷ number of operations. It gives a tighter bound when expensive operations are rare.</li>
+      <li><b>Aggregate</b>: total ÷ n · <b>Accounting</b>: guess a fixed charge, and the savings must stay ≥ 0 · <b>Potential</b>: P(n) − P(0) ≥ 0</li>
+      <li>Contract: $900 a year ÷ 12 = <b>$75n</b> (vs the worst-case $200n)</li>
+      <li>Doubling array: <b>O(1)</b> amortized insert · Splay: <b>O(log n)</b> amortized</li>
+    </ul></div>
+
+    <div class="panel"><h4>🌳 BST</h4><ul>
+      <li>Left &lt; node &lt; right, at <b>every</b> node. Inorder traversal gives sorted output.</li>
+      <li>Insert → always becomes a <b>leaf</b></li>
+      <li>Delete: leaf → remove · 1 child → the parent adopts it · 2 children → <b>inorder successor</b> (leftmost node of the right subtree)</li>
+      <li>O(height): <b>O(log n)</b> on average, <b>O(n)</b> if sorted input makes a chain</li>
+      <li>Balancing approaches: none · strict · <b>pretty good (AVL)</b> · <b>adjust on access (Splay)</b></li>
+    </ul></div>
+
+    <div class="panel"><h4>⚖️ AVL</h4><ul>
+      <li>Leaf height = 1, empty = 0 · <b>BF = h(L) − h(R)</b> ∈ {−1, 0, +1}</li>
+      <li>Find the deepest node with BF ±2, then take 2 steps toward the new node:</li>
+      <li><b>LL</b> → right-rotate · <b>RR</b> → left-rotate</li>
+      <li><b>LR</b> → left-rotate the child, then right-rotate the node · <b>RL</b> → right-rotate the child, then left-rotate the node</li>
+      <li>Shortcut: the middle value of the 3 nodes becomes the parent</li>
+      <li>Insert: 1 rotation is enough · Delete: keep checking <b>up to the root</b>; heavy child BF 0 → single rotation</li>
+      <li>h &lt; 1.44 log₂n → everything is <b>O(log n) worst case</b></li>
+    </ul></div>
+
+    <div class="panel"><h4>🔝 Splay</h4><ul>
+      <li>Move the accessed node to the <b>root</b></li>
+      <li><b>Zig</b>: parent is the root → 1 rotation</li>
+      <li><b>Zig-zig</b> (straight line): rotate the <b>grandparent first</b>, then the parent</li>
+      <li><b>Zig-zag</b> (bend): rotate the <b>parent first</b>, then the grandparent</li>
+      <li>Splay: found node · last node visited (if not found) · new node (insert) · <b>parent of the removed node</b> (delete)</li>
+      <li>No balance info · <b>O(log n) amortized</b>, but one operation can be O(n)</li>
+    </ul></div>
+
+    <div class="panel"><h4>📦 B-Tree (order m)</h4><ul>
+      <li>Max keys <b>m − 1</b> · min keys <b>⌈m/2⌉ − 1</b> (not the root) · all leaves on the same level</li>
+      <li>Order 3: 1–2 keys · Order 5: 2–4 keys</li>
+      <li>Insert into a leaf → if it has m keys, <b>split</b> and push the <b>middle</b> key up (repeat; a root split makes a new root)</li>
+      <li>Delete from an internal node → swap with the predecessor or successor first</li>
+      <li>Underflow → <b>borrow</b> through the parent if a sibling has a spare key, otherwise <b>merge</b> (the parent key comes down, repeat upward)</li>
+      <li>Max keys = <b>m<sup>h+1</sup> − 1</b> (root at level 0)</li>
+    </ul></div>
+  </div>
+
+  <div class="box trap" style="margin-top:20px"><span class="t">⚠️ Top 5 traps</span><ol style="margin:0">
+    <li>Terms that cancel in Big-O expressions (5n − 10n + 5n = 0).</li>
+    <li>Using leaf height 0 instead of <b>1</b> for AVL balance factors.</li>
+    <li>Rotating the parent first in a <b>zig-zig</b>.</li>
+    <li>In AVL deletion, stopping after the first rotation. Keep going up!</li>
+    <li>In a B-tree split, pushing up the wrong key: it is the <b>middle</b> one of the m keys.</li>
+  </ol></div>
+
+  <div class="pager"><a href="past-year.html"><small>← Previous</small>📝 Past-year paper</a><a class="next" href="index.html"><small>Back to</small>Course home</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>
