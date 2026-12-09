@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4 · AVL Tree · Advanced Data Structures</title>
+<title>6 · AVL Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
@@ -11,7 +11,7 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>AVL</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
@@ -98,8 +98,14 @@
   <ul>
     <li>Let N(h) be the <b>fewest</b> nodes an AVL tree of height h can have. Then <b>N(h) = N(h−1) + N(h−2) + 1</b>: a root, one subtree of height h−1 and one of height h−2 (Fibonacci-like).</li>
     <li>That grows exponentially (N(h) &gt; φʰ, with φ ≈ 1.62), so <b>h &lt; 1.44 log₂n</b>.</li>
+    <li>The slides also write this with Fibonacci numbers. If height is counted in <b>edges</b> (one node = height 0), call the minimum S<sub>H</sub>: S₀ = 1, S₁ = 2, S<sub>H</sub> = S<sub>H−1</sub> + S<sub>H−2</sub> + 1, which works out to <b>S<sub>H</sub> = F<sub>H+3</sub> − 1</b> (with F₁ = F₂ = 1).</li>
     <li>So in the worst case an AVL tree is at most about <b>44% taller</b> than a perfect tree, which is still O(log n).</li>
   </ul>
+  <div class="tbl"><table>
+    <tr><th>Height H (edges)</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
+    <tr><td>Fewest nodes S<sub>H</sub> = F<sub>H+3</sub> − 1</td><td class="c">1</td><td class="c">2</td><td class="c">4</td><td class="c">7</td><td class="c">12</td><td class="c">20</td></tr>
+  </table></div>
+  <p class="ds-caption">Check: S₃ = S₂ + S₁ + 1 = 4 + 2 + 1 = 7 = F₆ − 1 = 8 − 1 ✔</p>
   <div class="tbl"><table>
     <tr><th>Operation</th><th>AVL worst case</th></tr>
     <tr><td>Search</td><td>O(log n)</td></tr>
@@ -116,7 +122,7 @@
   <details><summary>Insert 30, 10, 20. Which case?</summary><div class="body"><p><span class="ans">LR (zig-zag)</span>: double rotation. Left-rotate at 10, then right-rotate at 30. 20 becomes the root.</p></div></details>
   <details><summary>After an insertion, can you need rotations at two different nodes?</summary><div class="body"><p><span class="ans">No.</span> After an insertion, one (single or double) rotation at the deepest unbalanced node restores the whole tree. After a <b>deletion</b>, you may need more than one.</p></div></details>
 
-  <div class="pager"><a href="bst.html"><small>← Previous</small>3 · BST</a><a class="next" href="splay.html"><small>Next →</small>5 · Splay Tree</a></div>
+  <div class="pager"><a href="bst.html"><small>← Previous</small>5 · BST</a><a class="next" href="splay.html"><small>Next →</small>7 · Splay Tree</a></div>
 </main>
 <footer>Personal study notes · MECS1023</footer>
 </body>

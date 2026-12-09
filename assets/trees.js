@@ -48,6 +48,18 @@
     return n.key + '(' + binToString(n.left) + ',' + binToString(n.right) + ')';
   }
 
+  // ---------- general trees (any number of children), static only ----------
+  function parseGeneral(s) {
+    var i = 0; s = s.replace(/\s+/g, '');
+    function node() {
+      var st = i; while (i < s.length && '(),'.indexOf(s[i]) < 0) i++;
+      var n = { key: s.slice(st, i), ch: [] };
+      if (s[i] === '(') { i++; for (;;) { n.ch.push(node()); if (s[i] === ',') { i++; continue; } i++; break; } }
+      return n;
+    }
+    return node();
+  }
+
   // ---------- base binary tree with step recording ----------
   function BinTree(root) { this.root = root || null; this.steps = []; this.showBF = false; this.delMode = 'successor'; }
   BinTree.prototype.snap = function (msg, hl, extra) {
@@ -86,6 +98,27 @@
     this.snap((found ? 'Search ' + k + ': found. ' : 'Search ' + k + ': not found. ') + this.pathText(k, p) + (found ? '' : ' → empty spot.'), p.map(function (x) { return x.key; }));
     return { found: found, path: p };
   };
+  // preorder / inorder / postorder, one step per visit
+  BinTree.prototype.traverse = function (kind) {
+    var self = this, out = [];
+    var name = { preorder: 'Preorder (Node → Left → Right)', inorder: 'Inorder (Left → Node → Right)', postorder: 'Postorder (Left → Right → Node)' }[kind];
+    if (!this.root) { this.snap('Empty tree → nothing to visit.', []); return; }
+    this.snap(name + ': start at the root ' + this.root.key + '.', [], { cur: this.root.key });
+    function visit(n) {
+      out.push(n.key);
+      self.snap('Visit ' + n.key + ' → output so far: ' + out.join(' '), out.slice(), { cur: n.key });
+    }
+    (function walk(n) {
+      if (!n) return;
+      if (kind === 'preorder') visit(n);
+      walk(n.left);
+      if (kind === 'inorder') visit(n);
+      walk(n.right);
+      if (kind === 'postorder') visit(n);
+    })(this.root);
+    this.snap(name + ' result: ' + out.join(' '), out.slice(), { result: true });
+  };
+
   // physical BST delete. Returns {parentOfRemoved, path(nodes from root to parent)} or null.
   BinTree.prototype.bstDelete = function (k, opts) {
     opts = opts || {};
@@ -421,6 +454,7 @@
       var op = tok[0].toLowerCase();
       if (op === 'access' || op === 'find') op = 'search';
       if (op === 'del' || op === 'remove') op = 'delete';
+      if (op === 'preorder' || op === 'inorder' || op === 'postorder') { out.push({ op: op }); return; }
       tok.slice(1).forEach(function (k) { out.push({ op: op, key: parseKey(k) }); });
     });
     return out;
@@ -429,6 +463,7 @@
     if (op.op === 'insert') t.insert(op.key);
     else if (op.op === 'delete') t.remove(op.key);
     else if (op.op === 'search') t.search(op.key);
+    else if (t.traverse) t.traverse(op.op);
   }
 
   // ---------- SVG rendering ----------
@@ -441,7 +476,7 @@
   }
   function renderBinary(root, opts) {
     opts = opts || {};
-    var hl = (opts.hl || []).map(String), bad = opts.bad != null ? String(opts.bad) : null;
+    var hl = (opts.hl || []).map(String), bad = opts.bad != null ? String(opts.bad) : null, cur = opts.cur != null ? String(opts.cur) : null;
     var GX = 46, GY = 62, R = 18, PAD = 28;
     var nodes = [], idx = 0, maxD = 0;
     (function walk(n, d) {
@@ -462,7 +497,7 @@
     });
     nodes.forEach(function (n) {
       var k = String(n.key);
-      var cls = 'node' + (k === bad ? ' bad' : hl.indexOf(k) >= 0 ? ' hl' : '');
+      var cls = 'node' + (k === bad ? ' bad' : hl.indexOf(k) >= 0 ? ' hl' : '') + (k === cur ? ' cur' : '');
       var g = el('g', { class: cls });
       g.appendChild(el('circle', { cx: X(n), cy: Y(n), r: R }));
       g.appendChild(el('text', { x: X(n), y: Y(n) + 5, 'text-anchor': 'middle' }, k));
@@ -533,7 +568,7 @@
   function renderStep(step) {
     return step.kind === 'btree'
       ? renderBTree(step.root, { hl: step.hl, m: step.m })
-      : renderBinary(step.root, { hl: step.hl, showBF: step.showBF, bad: step.extra && step.extra.bad });
+      : renderBinary(step.root, { hl: step.hl, showBF: step.showBF, bad: step.extra && step.extra.bad, cur: step.extra && step.extra.cur });
   }
 
   // ---------- Player UI ----------
@@ -560,7 +595,7 @@
     this.tree.snap(ops ? 'Start. Press ▶ Next to go step by step.' : (this.interactive ? 'Type keys below and press a button.' : 'Start.'), []);
     var list = parseOps(ops), t = this.tree;
     list.forEach(function (o) { run(t, o); });
-    if (list.length) t.snap('Done ✔ — final tree.', []);
+    if (list.length && !list.every(function (o) { return !o.key && o.key !== 0; })) t.snap('Done ✔ — final tree.', []);
     this.i = 0; this.show();
   };
   Player.prototype.build = function () {
@@ -611,6 +646,15 @@
       var clr = document.createElement('button'); clr.type = 'button'; clr.textContent = 'Clear'; clr.className = 'ghost';
       clr.addEventListener('click', function () { self.initStr = ''; self.preOps = ''; self.reset(''); });
       form.appendChild(clr);
+      if (this.type !== 'btree') {
+        ['preorder', 'inorder', 'postorder'].forEach(function (k) {
+          var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ghost';
+          tb.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+          tb.title = 'Animate a ' + k + ' traversal of the current tree';
+          tb.addEventListener('click', function () { self.apply(k); });
+          form.appendChild(tb);
+        });
+      }
       var rnd = document.createElement('button'); rnd.type = 'button'; rnd.textContent = '🎲 Random'; rnd.className = 'ghost';
       rnd.addEventListener('click', function () {
         var s = {}, a = []; while (a.length < 7) { var v = 1 + Math.floor(Math.random() * 99); if (!s[v]) { s[v] = 1; a.push(v); } }
@@ -630,7 +674,8 @@
     if (last && /^Done ✔/.test(last.msg)) t.steps.pop();
     startLen = t.steps.length;
     parseOps(ops).forEach(function (o) { run(t, o); });
-    if (t.steps.length > startLen + 1) t.snap('Done ✔ — final tree.', []);
+    var hasKeys = parseOps(ops).some(function (o) { return o.key != null; });
+    if (hasKeys && t.steps.length > startLen + 1) t.snap('Done ✔ — final tree.', []);
     this.go(startLen);
   };
   Player.prototype.go = function (i) {
@@ -653,7 +698,7 @@
     var st = this.steps()[this.i];
     this.stage.innerHTML = '';
     this.stage.appendChild(renderStep(st));
-    var cls = 'caption' + (st.extra && st.extra.over ? ' warn' : '') + (st.extra && st.extra.under ? ' warn' : '') + (st.extra && st.extra.bad != null ? ' warn' : '') + (/^Done/.test(st.msg) ? ' ok' : '');
+    var cls = 'caption' + (st.extra && st.extra.over ? ' warn' : '') + (st.extra && st.extra.under ? ' warn' : '') + (st.extra && st.extra.bad != null ? ' warn' : '') + (/^Done/.test(st.msg) || (st.extra && st.extra.result) ? ' ok' : '');
     this.cap.className = cls;
     this.cap.textContent = st.msg;
     var n = this.steps().length;
@@ -662,11 +707,37 @@
     this.bNext.disabled = this.bLast.disabled = this.i >= n - 1;
   };
 
+  function renderGeneral(root, opts) {
+    opts = opts || {};
+    var hl = (opts.hl || []).map(String);
+    var GX = 50, GY = 66, R = 18, PAD = 28, leaf = 0, maxD = 0, all = [];
+    (function lay(n, d) {
+      n._d = d; if (d > maxD) maxD = d; all.push(n);
+      if (!n.ch.length) { n._x = leaf++; return; }
+      n.ch.forEach(function (c) { lay(c, d + 1); });
+      n._x = (n.ch[0]._x + n.ch[n.ch.length - 1]._x) / 2;
+    })(root, 0);
+    var W = leaf * GX + PAD, H = (maxD + 1) * GY + PAD;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'tree-svg', role: 'img' });
+    svg.style.maxWidth = W * 1.15 + 'px';
+    function X(n) { return PAD / 2 + n._x * GX + GX / 2; }
+    function Y(n) { return PAD / 2 + n._d * GY + R + 4; }
+    all.forEach(function (n) { n.ch.forEach(function (c) { svg.appendChild(el('line', { x1: X(n), y1: Y(n), x2: X(c), y2: Y(c), class: 'edge' })); }); });
+    all.forEach(function (n) {
+      var g = el('g', { class: 'node' + (hl.indexOf(n.key) >= 0 ? ' hl' : '') });
+      g.appendChild(el('circle', { cx: X(n), cy: Y(n), r: R }));
+      g.appendChild(el('text', { x: X(n), y: Y(n) + 5, 'text-anchor': 'middle' }, n.key));
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
   // static diagrams: <div class="tree" data-bin="..."> or data-btree="..." [data-hl] [data-bf] [data-order]
   function renderStatic(host) {
     var d = host.dataset, hl = d.hl ? d.hl.split(',').map(function (s) { return s.trim(); }) : [];
     var svg;
-    if (d.btree != null) svg = renderBTree(parseBTree(d.btree), { hl: hl, m: Number(d.order || 5) });
+    if (d.gen != null) svg = renderGeneral(parseGeneral(d.gen), { hl: hl });
+    else if (d.btree != null) svg = renderBTree(parseBTree(d.btree), { hl: hl, m: Number(d.order || 5) });
     else svg = renderBinary(parseBinary(d.bin), { hl: hl, showBF: 'bf' in d, bad: d.bad });
     host.innerHTML = '';
     host.appendChild(svg);
@@ -674,7 +745,7 @@
 
   function initAll(doc) {
     doc = doc || document;
-    Array.prototype.forEach.call(doc.querySelectorAll('.tree[data-bin], .tree[data-btree]'), renderStatic);
+    Array.prototype.forEach.call(doc.querySelectorAll('.tree[data-bin], .tree[data-btree], .tree[data-gen]'), renderStatic);
     Array.prototype.forEach.call(doc.querySelectorAll('[data-player]'), function (h) { h._player = new Player(h); });
   }
 

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Tree Basics &amp; Traversals · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/trees.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Tree basics</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>🌲 Tree Basics &amp; Traversals</h1>
+  <div class="meta"><span class="chip">⏱ 10 min</span><span class="chip exam">Foundation for Q3 &amp; Q4</span></div>
+
+  <div class="box tldr"><span class="t">TL;DR</span>
+    <ul>
+      <li>A <b>tree</b> is a non-linear structure: nodes connected by edges in a <b>hierarchy</b>. There is exactly <b>one path</b> between any two nodes.</li>
+      <li>Key words: <b>root</b>, <b>parent</b>, <b>child</b>, <b>leaf</b>, <b>sibling</b>, <b>ancestor</b>, <b>descendant</b>, <b>depth</b>, <b>level</b>, <b>height</b>.</li>
+      <li>A <b>binary tree</b> gives each node at most 2 children. Shapes: <b>full</b>, <b>complete</b>, <b>balanced</b>, <b>skewed</b>.</li>
+      <li>3 traversals: <b>Pre</b>order = <b>N</b>LR · <b>In</b>order = L<b>N</b>R · <b>Post</b>order = LR<b>N</b>. The name tells you <b>when the Node is visited</b>.</li>
+      <li>On an <b>expression tree</b> they give <b>prefix</b>, <b>infix</b> and <b>postfix</b> notation.</li>
+    </ul>
+  </div>
+
+  <h2>What is a tree?</h2>
+  <ul>
+    <li>A collection of <b>nodes</b> and <b>edges</b>. It can be empty. Otherwise it has a <b>root</b> plus zero or more subtrees.</li>
+    <li>There is exactly <b>one path</b> between any two nodes. If there are two, it’s a graph, not a tree.</li>
+    <li>Uses: organisation charts, family trees, folders, algebraic formulas like (1+2)*3, AI decision-making.</li>
+  </ul>
+
+  <h2>Terminology on one picture</h2>
+  <div class="tree" data-gen="14(17(9(13,53)),11(4(19,7)),20)"></div>
+  <p class="ds-caption" style="text-align:center">The general tree from the lecture. The root has 3 children, so it is not binary.</p>
+  <div class="tbl"><table>
+    <tr><th>Term</th><th>Meaning</th><th>In this tree</th></tr>
+    <tr><td><b>Root</b></td><td>The only node with no parent</td><td>14</td></tr>
+    <tr><td><b>Parent / Child</b></td><td>The node directly above / directly below</td><td>14 is the parent of 17, 11 and 20</td></tr>
+    <tr><td><b>Leaf</b></td><td>A node with no children</td><td>13, 53, 19, 7, 20</td></tr>
+    <tr><td><b>Sibling</b></td><td>Nodes with the same parent</td><td>17, 11, 20 · 19 and 7</td></tr>
+    <tr><td><b>Ancestor</b></td><td>Any node on the path from the root down to it</td><td>Ancestors of 13: 9, 17, 14</td></tr>
+    <tr><td><b>Descendant</b></td><td>Any node below it</td><td>Descendants of 11: 4, 19, 7</td></tr>
+    <tr><td><b>Subtree</b></td><td>A node plus all its descendants</td><td>11 → 4 → 19, 7</td></tr>
+    <tr><td><b>Path</b></td><td>A sequence of connected nodes</td><td>Root to 13: 14, 17, 9, 13</td></tr>
+    <tr><td><b>Length</b></td><td>The number of <b>edges</b> on a path</td><td>14 → 13 has length 3</td></tr>
+    <tr><td><b>Depth</b> of a node</td><td>Edges from the root to that node</td><td>Depth of 4 = 2 · Depth of the tree = 3</td></tr>
+    <tr><td><b>Level</b></td><td>Same as depth: the root is at <b>level 0</b></td><td>13 is at level 3</td></tr>
+    <tr><td><b>Height</b> of the tree</td><td>The number of <b>nodes</b> on the longest root-to-leaf path. An empty tree has height 0.</td><td>4</td></tr>
+  </table></div>
+  <div class="box trap"><span class="t">⚠️ Depth counts edges, height counts nodes</span>This tree has <b>depth 3</b> (edges) but <b>height 4</b> (nodes). It’s the same convention as AVL, where a leaf has height 1. If a question is ambiguous, write down which one you mean.</div>
+
+  <h2>Kinds of tree</h2>
+  <div class="two">
+    <div class="panel"><h4>General tree</h4><p>Any number of children per node. Example: an organisation chart.</p></div>
+    <div class="panel"><h4>Binary tree</h4><p>At most <b>2</b> children per node (left and right). Example: a family tree showing two parents.</p></div>
+  </div>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Full</b>: every level is completely filled. Height h has <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,-))"></div><figcaption><b>Complete</b>: full down to level h−1, and the last level is filled <b>from the left</b>.</figcaption></figure>
+  </div>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="A(B(D,-),C(-,G))"></div><figcaption><b>Not complete</b> (there is a gap on the left of the last level) but still <b>balanced</b>.</figcaption></figure>
+    <figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption><b>Skewed</b> to the right: depth n − 1. This is the worst case.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Balanced</b>: at <b>every</b> node, the heights of the two subtrees differ by at most 1. That’s exactly the <a href="avl.html">AVL</a> rule.</li>
+    <li>Full ⇒ complete ⇒ balanced (each one implies the next, but not the other way round).</li>
+    <li>A complete binary tree can be stored efficiently in an <b>array</b>: the children of index i are at 2i+1 and 2i+2.</li>
+  </ul>
+
+  <h2>Traversals</h2>
+  <div class="rule">PREorder = Node, L, R &nbsp;·&nbsp; INorder = L, Node, R &nbsp;·&nbsp; POSTorder = L, R, Node</div>
+  <div class="box mem"><span class="t">🧠 Fast trick for doing it by hand</span>Draw a line that walks around the outside of the tree, starting left of the root. Each node is visited at a different moment:
+    <b>pre</b>order when you pass its <b>left</b> side, <b>in</b>order when you pass <b>underneath</b> it, and <b>post</b>order when you pass its <b>right</b> side.</div>
+
+  <p>The lecture tree:</p>
+  <div class="tree" data-bin="A(B(C,F(D,E)),G)"></div>
+  <div class="tbl"><table>
+    <tr><th>Traversal</th><th>Result</th></tr>
+    <tr><td>Preorder</td><td><code>A B C F D E G</code></td></tr>
+    <tr><td>Inorder</td><td><code>C B D F E A G</code></td></tr>
+    <tr><td>Postorder</td><td><code>C D E F B G A</code></td></tr>
+  </table></div>
+  <p class="player-title">▶ Preorder, step by step <small>(the blue ring is the node being visited)</small></p>
+  <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="preorder"></div>
+  <p class="player-title">▶ Inorder</p>
+  <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="inorder"></div>
+  <p class="player-title">▶ Postorder</p>
+  <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="postorder"></div>
+
+<pre><code>void preorder(TreeNode* t)  { if (t) { visit(t); preorder(t-&gt;left);  preorder(t-&gt;right); } }
+void inorder(TreeNode* t)   { if (t) { inorder(t-&gt;left);  visit(t); inorder(t-&gt;right);  } }
+void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;right); visit(t); } }</code></pre>
+  <div class="box exam"><span class="t">🎯 Remember which is which</span>
+    <ul style="margin:0">
+      <li><b>Inorder</b> of a <b>BST</b> = keys in <b>sorted order</b> (it’s how <code>PrintTree()</code> works).</li>
+      <li><b>Postorder</b> = children before the parent, so use it to <b>delete or destroy</b> a tree (the BST destructor does this).</li>
+      <li><b>Preorder</b> = parent before the children, so use it to <b>copy</b> a tree or print a folder listing.</li>
+    </ul></div>
+
+  <h2>Expression trees</h2>
+  <p><b>Leaves</b> are operands (numbers or variables) and <b>internal nodes</b> are operators. Below is the tree for <code>(5 * (10 − 3)) + ((8 * 2 + 4) * 6)</code>:</p>
+  <div class="tree" data-bin="+(*(5,−(10,3)),*(+(*(8,2),4),6))"></div>
+  <div class="tbl"><table>
+    <tr><th>Traversal</th><th>Gives</th><th>Result</th></tr>
+    <tr><td>Preorder</td><td><b>Prefix</b> (operator first)</td><td><code>+ * 5 − 10 3 * + * 8 2 4 6</code></td></tr>
+    <tr><td>Inorder</td><td><b>Infix</b> (normal maths, brackets needed)</td><td><code>5 * 10 − 3 + 8 * 2 + 4 * 6</code></td></tr>
+    <tr><td>Postorder</td><td><b>Postfix</b> (operator last, no brackets needed)</td><td><code>5 10 3 − * 8 2 * 4 + 6 * +</code></td></tr>
+  </table></div>
+  <p class="player-title">▶ Postorder of the expression tree (gives postfix)</p>
+  <div data-player data-type="bst" data-init="+(*(5,−(10,3)),*(+(*(8,2),4),6))" data-ops="postorder"></div>
+  <p>Evaluating it: 5 × 7 = 35, then (16 + 4) × 6 = 120, so the answer is <b>155</b>.</p>
+
+  <h2>Decision trees</h2>
+  <p>A binary tree for a yes/no decision process. <b>Internal nodes</b> are questions and <b>leaves</b> are decisions. For example: “Want a fast meal?” → yes → “On a budget?” → yes → “Food court”.</p>
+
+  <h2>🧪 Playground</h2>
+  <p>Build a BST, then press <b>Preorder</b>, <b>Inorder</b> or <b>Postorder</b> to animate a traversal.</p>
+  <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
+
+  <h2>Quick check</h2>
+  <details><summary>Preorder is <code>A B D E C F</code> and inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
+    <p>The first preorder item is the root: <b>A</b>. In the inorder list, everything left of A (D B E) is in its left subtree and F C is in its right subtree. Repeat the idea: B is the root of the left part (D on its left, E on its right), and C is the root of the right part with F on its left.</p>
+    <div class="tree" data-bin="A(B(D,E),C(F,-))"></div></div></details>
+  <details><summary>How many nodes does a full binary tree of height 4 have?</summary><div class="body"><p><span class="ans">2⁴ − 1 = 15</span> (1 + 2 + 4 + 8).</p></div></details>
+  <details><summary>Which traversal prints a BST in sorted order?</summary><div class="body"><p><span class="ans">Inorder.</span></p></div></details>
+
+  <div class="pager"><a href="np.html"><small>← Previous</small>3 · P &amp; NP</a><a class="next" href="bst.html"><small>Next →</small>5 · Binary Search Tree</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>

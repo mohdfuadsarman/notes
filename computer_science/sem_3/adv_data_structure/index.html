@@ -10,7 +10,7 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / Sem 3 / <b>Advanced Data Structures</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main class="wide">
@@ -33,10 +33,12 @@
   <div class="grid">
     <a class="card" href="basic-ds.html"><div class="ic">🧱</div><h3>1 · Basic Data Structures</h3><p>Array vs linked list, stack, queue, tree, graph, and which one to pick.</p><span class="q">Exam Q1</span></a>
     <a class="card" href="complexity.html"><div class="ic">⏱️</div><h3>2 · Complexity Analysis</h3><p>Counting steps, Big-O / Ω / Θ, best, average and worst case, amortized cost.</p><span class="q">Exam Q2</span></a>
-    <a class="card" href="bst.html"><div class="ic">🌳</div><h3>3 · Binary Search Tree</h3><p>Search, insert, the 3 delete cases, and why an unbalanced BST is slow.</p><span class="q">Exam Q3</span></a>
-    <a class="card" href="avl.html"><div class="ic">⚖️</div><h3>4 · AVL Tree</h3><p>Balance factors and the 4 rotation cases (LL, RR, LR, RL).</p><span class="q">Exam Q3</span></a>
-    <a class="card" href="splay.html"><div class="ic">🔝</div><h3>5 · Splay Tree</h3><p>Zig, zig-zig, zig-zag. Whatever you touch moves to the root.</p><span class="q">Exam Q4</span></a>
-    <a class="card" href="btree.html"><div class="ic">📦</div><h3>6 · B-Tree</h3><p>Fat nodes for disks. Split on overflow; borrow or merge on underflow.</p><span class="q">Exam Q4</span></a>
+    <a class="card" href="np.html"><div class="ic">🧩</div><h3>3 · P, NP &amp; Reducibility</h3><p>P vs NP, NP-hard, NP-complete, reductions and the Travelling Salesman example.</p><span class="q">Chapter 2</span></a>
+    <a class="card" href="tree-basics.html"><div class="ic">🌲</div><h3>4 · Tree Basics &amp; Traversals</h3><p>Terminology, full and complete trees, preorder, inorder and postorder, expression trees.</p><span class="q">Foundation for Q3/Q4</span></a>
+    <a class="card" href="bst.html"><div class="ic">🌳</div><h3>5 · Binary Search Tree</h3><p>Search, insert, the 3 delete cases, and why an unbalanced BST is slow.</p><span class="q">Exam Q3</span></a>
+    <a class="card" href="avl.html"><div class="ic">⚖️</div><h3>6 · AVL Tree</h3><p>Balance factors and the 4 rotation cases (LL, RR, LR, RL).</p><span class="q">Exam Q3</span></a>
+    <a class="card" href="splay.html"><div class="ic">🔝</div><h3>7 · Splay Tree</h3><p>Zig, zig-zig, zig-zag. Whatever you touch moves to the root.</p><span class="q">Exam Q4</span></a>
+    <a class="card" href="btree.html"><div class="ic">📦</div><h3>8 · B-Tree</h3><p>Fat nodes for disks. Split on overflow; borrow or merge on underflow.</p><span class="q">Exam Q4</span></a>
   </div>
   <div class="grid">
     <a class="card" href="past-year.html"><div class="ic">📝</div><h3>Past-year paper, worked</h3><p>Every question from the past midsem, with model answers and animations.</p></a>
@@ -48,7 +50,7 @@
   <div class="tbl"><table>
     <tr><th>Question</th><th>Topic</th><th>Typical tasks</th></tr>
     <tr><td><b>Q1</b></td><td><a href="basic-ds.html">Basic data structures</a></td><td>Pick a data structure for a case study and justify it · array vs linked list</td></tr>
-    <tr><td><b>Q2</b></td><td><a href="complexity.html">Complexity</a> + amortized</td><td>Order Big-O expressions · count steps line by line · best, average and worst case · Ω and Θ</td></tr>
+    <tr><td><b>Q2</b></td><td><a href="complexity.html">Complexity</a> + amortized</td><td>Order Big-O expressions · count steps line by line · best, average and worst case · Ω and Θ · amortized (also possible: <a href="np.html">P/NP</a>)</td></tr>
     <tr><td><b>Q3</b></td><td><a href="bst.html">BST</a>, <a href="avl.html">AVL</a></td><td>Lack of balance · AVL vs Splay · AVL insert or delete with rotations</td></tr>
     <tr><td><b>Q4</b></td><td><a href="splay.html">Splay</a>, <a href="btree.html">B-Tree</a></td><td>Splay steps for insert, access and delete · build a B-tree (order 3 or 5) · delete from it · the m<sup>h+1</sup>−1 formula</td></tr>
   </table></div>
@@ -57,8 +59,8 @@
   <div class="tbl"><table>
     <tr><th>Day</th><th>Do this</th><th>Time</th></tr>
     <tr><td>Thu 10</td><td><a href="basic-ds.html">Basic DS</a> + <a href="past-year.html#q1">past-year Q1</a></td><td>~45 min</td></tr>
-    <tr><td>Fri 11</td><td><a href="complexity.html">Complexity</a>: practise the step-count tables until they feel automatic</td><td>~1.5 h</td></tr>
-    <tr><td>Sat 12</td><td><a href="bst.html">BST</a> + <a href="avl.html">AVL</a>: draw the 4 rotation cases from memory</td><td>~1.5 h</td></tr>
+    <tr><td>Fri 11</td><td><a href="complexity.html">Complexity</a>: practise the step-count tables, then amortized and <a href="np.html">P &amp; NP</a></td><td>~2 h</td></tr>
+    <tr><td>Sat 12</td><td><a href="tree-basics.html">Tree basics</a> (traversals), <a href="bst.html">BST</a> + <a href="avl.html">AVL</a>: draw the 4 rotation cases from memory</td><td>~2 h</td></tr>
     <tr><td>Sun 13</td><td><a href="splay.html">Splay</a>: trace zig-zig and zig-zag by hand, check yourself with the playground</td><td>~1 h</td></tr>
     <tr><td>Mon 14</td><td><a href="btree.html">B-Tree</a>: build order 3 and 5 trees, then delete from them</td><td>~1.5 h</td></tr>
     <tr><td>Tue 15</td><td>Full <a href="past-year.html">past-year paper</a> under time, then the <a href="cheatsheet.html">cheat sheet</a></td><td>~2 h</td></tr>

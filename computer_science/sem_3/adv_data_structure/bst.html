@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3 · Binary Search Tree · Advanced Data Structures</title>
+<title>5 · Binary Search Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
@@ -11,13 +11,14 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>BST</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>🌳 Binary Search Tree (BST)</h1>
   <div class="meta"><span class="chip">⏱ 8 min</span><span class="chip exam">Exam Q3</span></div>
 
+  <p class="ds-caption">New to trees? Read <a href="tree-basics.html">4 · Tree basics &amp; traversals</a> first.</p>
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>Rule at <b>every</b> node: <b>smaller keys go left, bigger keys go right</b>.</li>
@@ -103,6 +104,43 @@ void Insert(TreeNode*&amp; tree, ItemType item) {
   else                         Insert(tree-&gt;right, item);
 }</code></pre>
 
+  <h2>The <code>TreeType</code> class (from the slides)</h2>
+<pre><code>class TreeType {
+public:
+  TreeType();                      // constructor: root = NULL (empty tree)
+  ~TreeType();                     // destructor: delete every node
+  bool IsEmpty() const;            // root == NULL ?
+  int  NumberOfNodes() const;      // count the nodes
+  void RetrieveItem(ItemType&amp; item, bool&amp; found);   // search
+  void InsertItem(ItemType item);
+  void DeleteItem(ItemType item);
+  void PrintTree() const;          // inorder → sorted output
+private:
+  TreeNode* root;
+};</code></pre>
+  <div class="tbl"><table>
+    <tr><th>Operation</th><th>How it works</th><th>Cost</th></tr>
+    <tr><td>Constructor</td><td><code>root = NULL;</code></td><td>O(1)</td></tr>
+    <tr><td>Destructor / <code>Destroy()</code></td><td>Recursively destroy the <b>left</b> subtree, then the <b>right</b>, then delete the node itself. That’s a <b>postorder</b> traversal (children before the parent).</td><td>O(n)</td></tr>
+    <tr><td><code>IsEmpty()</code></td><td>Return <code>root == NULL</code></td><td>O(1)</td></tr>
+    <tr><td><code>NumberOfNodes()</code></td><td>count(t) = 0 if t is NULL, else 1 + count(left) + count(right)</td><td>O(n)</td></tr>
+    <tr><td><code>RetrieveItem()</code></td><td>Search: compare and go left or right; set <code>found</code></td><td>O(height)</td></tr>
+    <tr><td><code>InsertItem()</code> / <code>DeleteItem()</code></td><td>See above</td><td>O(height)</td></tr>
+    <tr><td><code>PrintTree()</code></td><td><b>Inorder</b> traversal (left, node, right), which prints the keys sorted</td><td>O(n)</td></tr>
+  </table></div>
+<pre><code>void Destroy(TreeNode*&amp; tree) {          // postorder
+  if (tree != NULL) {
+    Destroy(tree-&gt;left);
+    Destroy(tree-&gt;right);
+    delete tree;
+  }
+}
+int CountNodes(TreeNode* tree) {
+  if (tree == NULL) return 0;
+  return CountNodes(tree-&gt;left) + CountNodes(tree-&gt;right) + 1;
+}</code></pre>
+  <p class="ds-caption">Note: the slides’ insert sends <b>equal</b> keys to the right (n’s value ≤ everything in its right subtree). The animations here simply reject duplicates.</p>
+
   <h2>🧪 Playground</h2>
   <p>Build any BST and watch every step. Use it to check your hand drawings.</p>
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
@@ -111,7 +149,7 @@ void Insert(TreeNode*&amp; tree, ItemType item) {
   <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span>. 30 has two children, and its inorder successor (the smallest key in its right subtree) is 40.</p></div></details>
   <details><summary>Why is inserting already-sorted data into a BST bad?</summary><div class="body"><p><span class="ans">Every new key goes to the right</span>, so the tree becomes a chain of height n and every operation is O(n) instead of O(log n).</p></div></details>
 
-  <div class="pager"><a href="complexity.html"><small>← Previous</small>2 · Complexity</a><a class="next" href="avl.html"><small>Next →</small>4 · AVL Tree</a></div>
+  <div class="pager"><a href="tree-basics.html"><small>← Previous</small>4 · Tree Basics</a><a class="next" href="avl.html"><small>Next →</small>6 · AVL Tree</a></div>
 </main>
 <footer>Personal study notes · MECS1023</footer>
 </body>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · P, NP &amp; Reducibility · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script src="../../../assets/site.js"></script>
+<style>
+  .venn text { font: 600 14px var(--font); fill: var(--text); }
+  .venn .small { font-size: 12px; font-weight: 500; fill: var(--muted); }
+  .venn .np { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  .venn .p { fill: var(--good-soft); stroke: var(--good); stroke-width: 2; }
+  .venn .hard { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 2; fill-opacity: .55; }
+  .venn .npc { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2.5; }
+  .flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 14px 0; font-size: 15px; }
+  .flow .b { border: 2px solid var(--node-line); border-radius: 10px; padding: 8px 12px; background: var(--surface); text-align: center; }
+  .flow .b.hl { background: var(--accent-soft); border-color: var(--accent); }
+  .flow .a { color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>P &amp; NP</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>🧩 P, NP, NP-hard, NP-complete &amp; Reducibility</h1>
+  <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Chapter 2 · Tutorial 2.1 / 2.3</span></div>
+
+  <div class="box tldr"><span class="t">TL;DR</span>
+    <ul>
+      <li><b>P</b> = problems we can <b>solve</b> quickly (in polynomial time, like n² or n³).</li>
+      <li><b>NP</b> = problems where a proposed answer can be <b>checked</b> quickly. Every P problem is in NP.</li>
+      <li><b>Reduction (A ≤ₚ B)</b> = quickly turn any A-question into a B-question with the same answer. Then <b>B is at least as hard as A</b>.</li>
+      <li><b>NP-hard</b> = <b>every</b> NP problem reduces to it, so it is at least as hard as everything in NP. It need not be in NP itself.</li>
+      <li><b>NP-complete</b> = in NP <b>and</b> NP-hard: the hardest problems inside NP. Solve <b>one</b> of them quickly and you have solved <b>all</b> of NP.</li>
+    </ul>
+  </div>
+
+  <h2>Fast vs hopeless: tractable and intractable</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Polynomial: n, n log n, n², n³ …</th><th>Exponential: 2ⁿ, n! …</th></tr>
+    <tr><td><b>Name</b></td><td><b>Tractable</b> (“efficient”)</td><td><b>Intractable</b></td></tr>
+    <tr><td><b>n = 60</b></td><td>n³ ≈ 216,000 steps: instant</td><td>2⁶⁰ ≈ 1.15 × 10¹⁸ steps: over 35 years at 10⁹ steps per second</td></tr>
+  </table></div>
+  <p>Most famous hard problems have only exponential algorithms known, but nobody has <b>proved</b> that a fast one doesn’t exist. That open question is what this chapter is about.</p>
+
+  <h2>Decision problems: why NP talks about YES/NO</h2>
+  <p>The classes are defined for <b>decision problems</b>, which have a YES/NO answer.</p>
+  <div class="two">
+    <div class="panel"><h4>Optimisation version</h4><p>“What is the <b>shortest</b> tour through all cities?”</p><p>Even if someone hands you a tour, you can’t quickly confirm it’s the <i>shortest</i>, because you would have to compare it with every other tour.</p></div>
+    <div class="panel"><h4>Decision version</h4><p>“Is there a tour of total length <b>≤ K</b>?”</p><p>If someone hands you a tour, checking it is easy: confirm it visits every city once, add up the costs, compare with K. That check is polynomial ✔</p></div>
+  </div>
+
+  <h3>The lecture’s Travelling Salesman example</h3>
+  <p>Five cities A to E, with a cost on each road. A salesman must visit every city once and return home:</p>
+  <div class="tbl"><table>
+    <tr><th>Tour</th><th>Total cost</th></tr>
+    <tr><td>A B C D E A</td><td>13</td></tr>
+    <tr><td>A B D C E A</td><td>11</td></tr>
+    <tr><td>A B E D C A</td><td><b>9</b> (the best)</td></tr>
+  </table></div>
+  <p>Finding the best tour means trying up to (n−1)!/2 tours, which explodes quickly. The decision version (“is there a tour ≤ 9?”) is in <b>NP</b>, because a YES answer comes with a tour you can check in polynomial time.</p>
+
+  <h2>P and NP</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th>Plain meaning</th><th>Formal idea from the slides</th><th>Examples</th></tr>
+    <tr><td><b>P</b></td><td>Can be <b>solved</b> in polynomial time</td><td>A normal (deterministic) computer solves it in O(nᵏ)</td><td>Sorting, searching, shortest path, BST and AVL operations</td></tr>
+    <tr><td><b>NP</b></td><td>A YES answer can be <b>verified</b> in polynomial time</td><td>A <b>non-deterministic</b> machine solves it in polynomial time by “guessing” the right answer, then checking it</td><td>Everything in P, plus TSP-decision, SAT, Hamiltonian cycle, …</td></tr>
+  </table></div>
+  <div class="box mem"><span class="t">🧠 NP does NOT mean “not polynomial”</span>NP stands for <b>N</b>on-deterministic <b>P</b>olynomial time. The slides’ picture: a magic computer that <b>guesses</b> the correct answer (or checks all answers in parallel), then <b>checks</b> it in polynomial time. If you couldn’t check a guess quickly, there’s no hope of solving the problem quickly either.</div>
+  <p><b>P ⊆ NP</b>: if you can solve it quickly, you can certainly check an answer quickly (just solve it again). Whether <b>P = NP</b> is the most famous open question in computer science. Most people believe <b>P ≠ NP</b>.</p>
+
+  <h2>Reducibility: the key idea</h2>
+  <div class="rule">A ≤ₚ B &nbsp;means&nbsp; “A reduces to B”: any A-question can be turned into a B-question, in polynomial time, with the same YES/NO answer.</div>
+  <div class="flow">
+    <div class="b">Instance of <b>A</b></div><div class="a">translate<br>(polynomial time) →</div>
+    <div class="b hl">Instance of <b>B</b></div><div class="a">solve with<br>B’s algorithm →</div>
+    <div class="b">YES / NO<br><small>(same answer for A)</small></div>
+  </div>
+  <ul>
+    <li>If B has a fast algorithm, then A gets one for free: translate, then solve B.</li>
+    <li>So <b>B is at least as hard as A</b>. The hardness flows <b>to the right</b>.</li>
+    <li>Everyday analogy: “find the average mark” reduces to “find the total mark” (total, then divide by n). So finding the total is at least as hard as finding the average.</li>
+  </ul>
+  <h3>A real reduction: Hamiltonian Cycle ≤ₚ TSP-decision</h3>
+  <p><b>Hamiltonian Cycle (HC):</b> does graph G have a cycle that visits every vertex exactly once?</p>
+  <ol class="steps">
+    <li>Take G with n vertices. Build a <b>complete</b> graph on the same vertices.</li>
+    <li>Give each road a cost: <b>1</b> if the edge was in G, <b>2</b> if it wasn’t.</li>
+    <li>Ask TSP: <b>is there a tour of cost ≤ n?</b></li>
+    <li>A tour costs exactly n only if it uses cost-1 edges only, which means it is a Hamiltonian cycle in G. So the answers match. The translation takes O(n²) time, which is polynomial ✔.</li>
+  </ol>
+  <p>Conclusion: TSP-decision is at least as hard as HC. HC is NP-complete, so TSP-decision is NP-hard too, and since it is also in NP it is <b>NP-complete</b>.</p>
+
+  <h2>NP-hard and NP-complete</h2>
+  <div class="tbl"><table>
+    <tr><th>Class</th><th>Definition</th><th>In plain words</th></tr>
+    <tr><td><b>NP-hard</b></td><td>Every problem in NP reduces to X in polynomial time</td><td>At least as hard as <b>everything</b> in NP. X itself may be outside NP (even unsolvable).</td></tr>
+    <tr><td><b>NP-complete</b></td><td>1. X is in NP, <b>and</b> 2. X is NP-hard</td><td>The hardest problems that are <b>still</b> in NP</td></tr>
+  </table></div>
+  <svg class="venn" viewBox="0 0 560 300" style="width:100%;max-width:600px;display:block;margin:14px auto" role="img" aria-label="Diagram of P, NP, NP-complete and NP-hard, assuming P is not equal to NP">
+    <rect class="hard" x="250" y="14" width="296" height="272" rx="24"/>
+    <text x="440" y="44">NP-hard</text>
+    <text class="small" x="410" y="64">TSP-optimisation, Halting</text>
+    <ellipse class="np" cx="230" cy="168" rx="200" ry="112"/>
+    <text x="62" y="110">NP</text>
+    <ellipse class="p" cx="150" cy="180" rx="86" ry="64"/>
+    <text x="134" y="172">P</text>
+    <text class="small" x="102" y="194">sorting, search</text>
+    <ellipse class="npc" cx="340" cy="168" rx="82" ry="72"/>
+    <text x="290" y="160">NP-complete</text>
+    <text class="small" x="292" y="180">SAT, TSP-decision,</text>
+    <text class="small" x="300" y="196">Hamiltonian cycle</text>
+  </svg>
+  <p class="ds-caption" style="text-align:center">This picture assumes P ≠ NP. NP-complete is where NP and NP-hard overlap. (If P = NP, P, NP and NP-complete would all merge.)</p>
+
+  <div class="box ok"><span class="t">Why NP-complete problems matter so much</span>Every NP problem reduces to each NP-complete problem. So if anyone finds a polynomial algorithm for <b>any one</b> NP-complete problem, then through a chain of reductions <b>every</b> problem in NP becomes polynomial, and P = NP.</div>
+
+  <h3>How to prove a new problem X is NP-complete</h3>
+  <ol class="steps">
+    <li><b>Show X is in NP:</b> given a proposed answer (a certificate), you can check it in polynomial time.</li>
+    <li><b>Show X is NP-hard:</b> reduce a problem already <b>known</b> to be NP-complete to X (known ≤ₚ X). The direction matters!</li>
+  </ol>
+  <div class="box trap"><span class="t">⚠️ The classic direction mistake</span>To show X is hard, reduce <b>from</b> the known hard problem <b>to</b> X. Reducing X to a hard problem proves nothing about how hard X is (even an easy problem can be turned into a hard one).</div>
+  <p>The first problem proved NP-complete was <b>SAT</b> (Cook–Levin theorem, 1971). Since then thousands have been shown NP-complete by chains of reductions from SAT.</p>
+
+  <h2>Who’s who</h2>
+  <div class="tbl"><table>
+    <tr><th>Problem</th><th>Question</th><th>Class</th></tr>
+    <tr><td>Sorting, searching, shortest path</td><td>—</td><td><b>P</b></td></tr>
+    <tr><td><b>SAT</b> / 3-SAT</td><td>Can this boolean formula be made TRUE?</td><td>NP-complete</td></tr>
+    <tr><td>Hamiltonian cycle</td><td>Is there a cycle through every vertex once?</td><td>NP-complete</td></tr>
+    <tr><td>TSP (decision)</td><td>Is there a tour ≤ K?</td><td>NP-complete</td></tr>
+    <tr><td>Vertex cover, Clique, 0/1 Knapsack (decision), Graph 3-colouring</td><td>Does one exist of size or value K?</td><td>NP-complete</td></tr>
+    <tr><td>TSP (optimisation)</td><td>What is the shortest tour?</td><td>NP-hard (not known to be in NP)</td></tr>
+    <tr><td><b>Halting problem</b></td><td>Will this program ever stop?</td><td>NP-hard, but <b>undecidable</b> (no algorithm at all, so it is not in NP)</td></tr>
+  </table></div>
+
+  <h2>What to do with an NP-complete problem in real life</h2>
+  <ul>
+    <li>Small n: just use the exponential algorithm.</li>
+    <li><b>Approximation</b> or <b>heuristics</b>: find a good, not perfect, answer quickly (e.g. nearest-neighbour for TSP).</li>
+    <li>Solve a special case that <b>is</b> in P.</li>
+  </ul>
+
+  <h2>Quick check</h2>
+  <details><summary>Is every problem in P also in NP?</summary><div class="body"><p><span class="ans">Yes.</span> If you can solve it in polynomial time, you can verify an answer in polynomial time. So P ⊆ NP.</p></div></details>
+  <details><summary>A ≤ₚ B and B is in P. What do we learn about A?</summary><div class="body"><p><span class="ans">A is in P too.</span> Translate A into B (polynomial) and solve B (polynomial). Polynomial + polynomial = polynomial.</p></div></details>
+  <details><summary>A ≤ₚ B and A is NP-complete. What do we learn about B?</summary><div class="body"><p><span class="ans">B is NP-hard.</span> If B is also in NP, it is NP-complete.</p></div></details>
+  <details><summary>What is the difference between NP-hard and NP-complete?</summary><div class="body"><p><span class="ans">NP-complete = NP-hard + in NP.</span> An NP-hard problem need not be in NP: the Halting problem is NP-hard but undecidable.</p></div></details>
+  <details><summary>Why is the optimisation version of TSP not (known to be) in NP?</summary><div class="body"><p>Given a tour, you can’t check in polynomial time that it is the <b>shortest</b>: that would need comparing it against all other tours. The decision version (“≤ K?”) <b>can</b> be checked quickly.</p></div></details>
+
+  <div class="pager"><a href="complexity.html"><small>← Previous</small>2 · Complexity</a><a class="next" href="tree-basics.html"><small>Next →</small>4 · Tree Basics</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+</body>
+</html>

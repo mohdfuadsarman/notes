@@ -16,7 +16,7 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Cheat sheet</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main class="wide">
@@ -55,6 +55,25 @@
       <li><b>Aggregate</b>: total ÷ n · <b>Accounting</b>: guess a fixed charge, and the savings must stay ≥ 0 · <b>Potential</b>: P(n) − P(0) ≥ 0</li>
       <li>Contract: $900 a year ÷ 12 = <b>$75n</b> (vs the worst-case $200n)</li>
       <li>Doubling array: <b>O(1)</b> amortized insert · Splay: <b>O(log n)</b> amortized</li>
+      <li><b>amortized(i) = actual(i) + P(i) − P(i−1)</b> · need <b>P(n) − P(0) ≥ 0</b></li>
+      <li>Amortized ≠ average: no probability, it guarantees the <b>total</b> of any sequence</li>
+    </ul></div>
+
+    <div class="panel"><h4>🧩 P, NP &amp; reductions</h4><ul>
+      <li><b>P</b>: <b>solve</b> in polynomial time · <b>NP</b>: <b>verify</b> a YES answer in polynomial time · P ⊆ NP</li>
+      <li><b>A ≤ₚ B</b>: turn A-instances into B-instances in polynomial time → <b>B is at least as hard as A</b></li>
+      <li><b>NP-hard</b>: every NP problem reduces to it · <b>NP-complete</b> = NP-hard <b>and</b> in NP</li>
+      <li>Prove X is NP-complete: ① X ∈ NP ② known NPC ≤ₚ X (reduce <b>from</b> the known problem)</li>
+      <li>Examples: SAT (the first, Cook–Levin), Hamiltonian cycle, TSP-decision · TSP-optimisation and Halting are NP-hard</li>
+      <li>One NPC problem in polynomial time ⇒ <b>P = NP</b></li>
+    </ul></div>
+
+    <div class="panel"><h4>🌲 Tree basics</h4><ul>
+      <li>Root, parent, child, leaf, sibling, ancestor, descendant, subtree</li>
+      <li><b>Depth/level</b> = edges from the root (root = 0) · <b>height</b> = nodes on the longest path (empty = 0)</li>
+      <li><b>Full</b>: all levels filled (2ʰ − 1 nodes) · <b>complete</b>: last level filled from the left · <b>balanced</b>: |h(L) − h(R)| ≤ 1 everywhere</li>
+      <li><b>Pre</b> = N L R · <b>In</b> = L N R · <b>Post</b> = L R N</li>
+      <li>Expression tree: pre → prefix, in → infix, post → postfix · BST inorder = sorted · destroy = postorder</li>
     </ul></div>
 
     <div class="panel"><h4>🌳 BST</h4><ul>

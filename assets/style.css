@@ -262,3 +262,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px
   h1 { font-size: 1.7rem; }
   main { padding-top: 18px; }
 }
+
+/* traversal: node currently being visited */
+.tree-svg .node.cur circle { stroke: var(--accent); stroke-width: 4; }

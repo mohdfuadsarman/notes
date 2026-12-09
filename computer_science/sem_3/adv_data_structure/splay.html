@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5 · Splay Tree · Advanced Data Structures</title>
+<title>7 · Splay Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
@@ -11,7 +11,7 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Splay</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="bst.html">3 · BST</a><a href="avl.html">4 · AVL</a><a href="splay.html">5 · Splay</a><a href="btree.html">6 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
@@ -83,6 +83,16 @@
     <li>Expensive operations make the tree shallower, which “pays” for later cheap ones (see <a href="complexity.html#amortized">amortized analysis</a>).</li>
   </ul>
 
+  <details><summary>The amortized proof with ranks (low priority: your lecturer marked it “no need”)</summary><div class="body">
+    <ul>
+      <li>Define <b>rank(v) = log₂(number of nodes in v’s subtree)</b>. Imagine each node v stores rank(v) “cyber-dollars”, which act as the potential.</li>
+      <li>Actual cost: zig = $1, zig-zig = $2, zig-zag = $2. Splaying a node at depth d therefore costs about $d.</li>
+      <li>Change in the stored dollars per step (as on the slides): <b>zig ≤ rank′(x) − rank(x)</b>, and <b>zig-zig or zig-zag ≤ 3(rank′(x) − rank(x)) − 2</b>. Here rank′ is the rank after the step.</li>
+      <li>Adding up all the steps (the sum telescopes): splaying a node x at depth d changes the dollars by at most <b>3(rank(r) − rank(x)) − d + 2</b>, where r is the root.</li>
+      <li>So the total cost (the d actual dollars plus that change) is at most <b>3(rank(r) − rank(x)) + 2 ≤ 3 log₂n + 2</b>. That is <b>O(log n) amortized</b>.</li>
+      <li><b>Balance theorem</b> (Sleator &amp; Tarjan): m operations on an n-node splay tree take O(m(1 + log n) + n log n) time in total.</li>
+    </ul></div></details>
+
   <h2>AVL vs Splay (a past-year question)</h2>
   <div class="tbl"><table>
     <tr><th></th><th>AVL</th><th>Splay</th></tr>
@@ -108,7 +118,7 @@
   <details><summary>You search for a key that isn’t in the tree. What gets splayed?</summary><div class="body"><p><span class="ans">The last node visited</span> on the search path.</p></div></details>
   <details><summary>Is a splay tree O(log n) per operation in the worst case?</summary><div class="body"><p><span class="ans">No.</span> One operation can be O(n). It is O(log n) <b>amortized</b>: m operations cost O(m log n) in total.</p></div></details>
 
-  <div class="pager"><a href="avl.html"><small>← Previous</small>4 · AVL Tree</a><a class="next" href="btree.html"><small>Next →</small>6 · B-Tree</a></div>
+  <div class="pager"><a href="avl.html"><small>← Previous</small>6 · AVL Tree</a><a class="next" href="btree.html"><small>Next →</small>8 · B-Tree</a></div>
 </main>
 <footer>Personal study notes · MECS1023</footer>
 </body>
