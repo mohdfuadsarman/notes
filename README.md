@@ -2,6 +2,12 @@
 
 Personal revision notes, published with GitHub Pages.
 
+**🌐 Live site: https://mohdfuadsarman.github.io/notes/**
+
+| Course | Link |
+|---|---|
+| Advanced Data Structures (MECS1023), Sem 3 | [Course home](https://mohdfuadsarman.github.io/notes/computer_science/sem_3/adv_data_structure/) · [Past-year paper](https://mohdfuadsarman.github.io/notes/computer_science/sem_3/adv_data_structure/past-year.html) · [Cheat sheet](https://mohdfuadsarman.github.io/notes/computer_science/sem_3/adv_data_structure/cheatsheet.html) |
+
 ## Structure
 
 ```
@@ -10,8 +16,9 @@ assets/style.css, site.js          ← shared look and behaviour
 assets/trees.js                    ← tree engines + step-by-step animations
 computer_science/sem_3/adv_data_structure/
     index.html                     ← course home
-    basic-ds.html, complexity.html, bst.html, avl.html,
-    splay.html, btree.html, past-year.html, cheatsheet.html
+    basic-ds.html, complexity.html, np.html, tree-basics.html,
+    bst.html, avl.html, splay.html, btree.html,
+    past-year.html, cheatsheet.html
 ```
 
 ## Adding a new course
