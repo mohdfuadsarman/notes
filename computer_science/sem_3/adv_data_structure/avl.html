@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6 · AVL Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
 </head>
@@ -22,6 +23,17 @@
     <ul><li><b>Balanced:</b> neither side of a node is much taller than the other.</li><li><b>Balance factor (BF):</b> left height minus right height. BF = +2 means the left side is too tall.</li><li><b>Rotation:</b> a small rearrangement that lifts a child above its parent while keeping the keys in search order.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why does an AVL tree rotate?</h2>
+    <p>A rotation shortens an overgrown side while preserving the BST order.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: a long left chain</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 in the middle</figcaption></figure></div><p>10 is still left of 20, and 30 is still right. The longest path is shorter.</p></div>
+    <details class="study-try"><summary>Try it: insert 10, 20, 30. Which key should end up in the middle?</summary><div class="body"><p><b>20.</b> A left rotation makes 20 the root, with 10 on its left and 30 on its right.</p></div></details>
+    <p class="study-next">Next: see <a href="#cases">the four rotation cases</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>An AVL tree is a <b>BST that keeps itself balanced</b> (named after Adelson-Velskii and Landis).</li>
@@ -31,6 +43,7 @@
       <li>The height is always <b>O(log n)</b>, so search, insert and delete are all <b>O(log n) worst case</b>.</li>
     </ul>
   </div>
+  </div></details>
 
   <h2>Height and balance factor</h2>
   <div class="box trap"><span class="t">⚠️ Your lecture’s convention</span>A <b>leaf has height 1</b> and an <b>empty subtree has height 0</b>. Node height = 1 + max(height of its children).</div>
@@ -48,7 +61,7 @@
     <li>At the <b>first (deepest)</b> node with BF = ±2, work out the <b>case</b> and rotate. One rotation fixes the whole tree after an insert.</li>
   </ol>
 
-  <h2>The 4 cases: how to identify them</h2>
+  <h2 id="cases">The 4 cases: how to identify them</h2>
   <div class="rule">From the unbalanced node, take 2 steps toward the new node. The two directions name the case.</div>
   <div class="tbl"><table>
     <tr><th>Case</th><th>Path from the bad node</th><th>Shape</th><th>Fix</th></tr>
@@ -76,9 +89,11 @@
   </div>
   <p class="ds-caption" style="text-align:center">(X, Y and Z stand for whole subtrees. Rotation keeps the inorder order X &lt; k1 &lt; Y &lt; k2 &lt; Z.)</p>
 
+  <details class="study-optional"><summary>Extra practice: the long lecture insertion sequence</summary><div class="body">
   <h2>Lecture sequence: insert 3, 2, 1, 4, 5, 6, 7, 16, 15, 14, 13, 12, 11, 10, 8, 9</h2>
   <p>This shows every kind of rotation. Click through it, or press <b>▶▶ Auto</b>.</p>
   <div data-player data-type="avl" data-ops="insert 3 2 1 4 5 6 7 16 15 14 13 12 11 10 8 9"></div>
+  </div></details>
 
   <h2>Deletion</h2>
   <ol class="steps">
@@ -100,6 +115,7 @@
   <div data-player data-type="avl" data-init="60(20(10(5,15),40(30,50(-,55))),70(65,85(80,90)))" data-ops="delete 60 55 50 40"></div>
   <p class="ds-caption">This uses the successor. The AVL slides use the <b>predecessor</b> for this exercise, which gives a different (but equally valid) tree. In the exam, state which one you use.</p>
 
+  <details class="study-optional"><summary>More detail: why AVL height stays O(log n)</summary><div class="body">
   <h2>Why the height stays O(log n)</h2>
   <ul>
     <li>Let N(h) be the <b>fewest</b> nodes an AVL tree of height h can have. Then <b>N(h) = N(h−1) + N(h−2) + 1</b>: a root, one subtree of height h−1 and one of height h−2 (Fibonacci-like).</li>
@@ -119,11 +135,12 @@
     <tr><td>Delete (may rotate on the way up)</td><td>O(log n)</td></tr>
   </table></div>
 
+  </div></details>
   <h2>🧪 Playground</h2>
   <p>Insert keys and watch the balance factors. Bad nodes turn <b style="color:var(--bad)">red</b> just before a rotation.</p>
   <div data-player data-type="avl" data-interactive></div>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Why do we keep checking upward after an AVL deletion?</summary><div class="body"><p><span class="ans">The repaired subtree may still be shorter.</span> That height change can make a higher node unbalanced. After insertion, repairing the first bad node restores its previous height.</p></div></details>
   <details><summary>Insert 10, 20, 30 into an empty AVL tree. Which case, and what is the result?</summary><div class="body"><p><span class="ans">RR case → single left rotation at 10.</span> The result has 20 at the root, 10 on the left and 30 on the right.</p></div></details>
   <details><summary>Insert 30, 10, 20. Which case?</summary><div class="body"><p><span class="ans">LR (zig-zag)</span>: double rotation. Left-rotate at 10, then right-rotate at 30. 20 becomes the root.</p></div></details>

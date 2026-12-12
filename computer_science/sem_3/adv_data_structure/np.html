@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3 · P, NP &amp; Reducibility · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <style>
   .venn text { font: 600 14px var(--font); fill: var(--text); }
@@ -33,6 +34,17 @@
     <ul><li><b>Decision problem:</b> a question whose answer is YES or NO.</li><li><b>Polynomial time:</b> the work grows like n, n² or n³ as the input gets bigger. Here, “quickly” means this kind of growth.</li><li><b>Reduction:</b> changing one problem into another while keeping the YES/NO answer the same.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why does A ≤ₚ B make B the harder target?</h2>
+    <p>The arrow means you can <b>translate an A question into a B question</b> quickly.</p>
+    <div class="study-example"><span class="study-label">See it</span><code>A question → B question → B solver → answer to A</code>. If B were easy to solve, A would be easy too.</div>
+    <details class="study-try"><summary>Try it: a known hard problem reduces to X. If X had a fast solver, what else would become fast?</summary><div class="body"><p><b>The known hard problem.</b> Translate its questions into X, then run the fast X solver. That is why the reduction proves X is at least as hard.</p></div></details>
+    <p class="study-next">Next: follow the <a href="#reductions">reduction example</a>, then try the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li><b>P</b> = YES/NO problems we can <b>solve</b> in polynomial time, such as work that grows like n² or n³.</li>
@@ -42,6 +54,7 @@
       <li><b>NP-complete</b> = in NP <b>and</b> NP-hard: the hardest problems inside NP. Solve <b>one</b> of them quickly and you have solved <b>all</b> of NP.</li>
     </ul>
   </div>
+  </div></details>
 
   <h2>Why growth matters: polynomial vs exponential</h2>
   <div class="tbl"><table>
@@ -77,7 +90,7 @@
   <div class="box mem"><span class="t">🧠 NP does NOT mean “not polynomial”</span>NP stands for <b>N</b>on-deterministic <b>P</b>olynomial time. The slides’ picture: a magic computer that <b>guesses</b> the correct answer (or checks all answers in parallel), then <b>checks</b> it in polynomial time. If you couldn’t check a guess quickly, there’s no hope of solving the problem quickly either.</div>
   <p><b>P ⊆ NP</b>: if you can solve it quickly, you can certainly check an answer quickly (just solve it again). Whether <b>P = NP</b> is the most famous open question in computer science. Most people believe <b>P ≠ NP</b>.</p>
 
-  <h2>Reducibility: the key idea</h2>
+  <h2 id="reductions">Reducibility: the key idea</h2>
   <div class="rule">A ≤ₚ B &nbsp;means&nbsp; “A reduces to B”: any A-question can be turned into a B-question, in polynomial time, with the same YES/NO answer.</div>
   <div class="box ok"><span class="t">Why does the arrow point from A to B?</span>Imagine a fast solver for B. To solve A, first translate the A question into B, then use that solver. So a fast solution for <b>B would also solve A</b>. That tells us B is at least as hard as A. The reverse arrow would make a different claim.</div>
   <div class="flow">
@@ -132,6 +145,7 @@
   <div class="box trap"><span class="t">⚠️ The classic direction mistake</span>To show X is hard, reduce <b>from</b> the known hard problem <b>to</b> X. Reducing X to a hard problem proves nothing about how hard X is (even an easy problem can be turned into a hard one).</div>
   <p>The first problem proved NP-complete was <b>SAT</b> (Cook–Levin theorem, 1971). Since then thousands have been shown NP-complete by chains of reductions from SAT.</p>
 
+  <details class="study-optional"><summary>More detail: problem examples and real-life approaches</summary><div class="body">
   <h2>Who’s who</h2>
   <div class="tbl"><table>
     <tr><th>Problem</th><th>Question</th><th>Class</th></tr>
@@ -151,7 +165,8 @@
     <li>Solve a special case that <b>is</b> in P.</li>
   </ul>
 
-  <h2>Quick check</h2>
+  </div></details>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>To show a new problem X is hard, why must a known hard problem reduce to X?</summary><div class="body"><p><span class="ans">A fast solver for X would then solve the known hard problem.</span> Translate the known problem into X and run that solver. This proves X is at least as hard.</p></div></details>
   <details><summary>Is every problem in P also in NP?</summary><div class="body"><p><span class="ans">Yes.</span> If you can solve it in polynomial time, you can verify an answer in polynomial time. So P ⊆ NP.</p></div></details>
   <details><summary>A ≤ₚ B and B is in P. What do we learn about A?</summary><div class="body"><p><span class="ans">A is in P too.</span> Translate A into B (polynomial) and solve B (polynomial). Polynomial + polynomial = polynomial.</p></div></details>

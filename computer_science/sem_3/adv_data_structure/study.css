@@ -1,0 +1,64 @@
+/* A single clear entry point for short revision sessions. */
+.study-start {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin: 18px 0 26px;
+  padding: clamp(18px, 3vw, 28px);
+}
+.study-kicker {
+  color: var(--accent);
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.study-start h2 {
+  border: 0;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  margin: 8px 0 12px;
+  padding: 0;
+}
+.study-start p { margin: 8px 0; }
+.study-example {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 12px 16px;
+}
+.study-label {
+  color: var(--accent);
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.study-example code { font-size: 1em; }
+.study-try { margin: 14px 0 0; }
+.study-try > summary { color: var(--text); }
+.study-next {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 16px !important;
+  padding-top: 12px;
+}
+.study-reference { margin: 12px 0 20px; }
+.study-reference > summary { color: var(--muted); font-size: 15px; }
+.study-reference .box { margin: 12px 0 0; }
+.study-optional { margin: 28px 0; }
+.study-optional > summary { color: var(--muted); }
+.study-optional .body > :first-child { margin-top: 14px; }
+.study-start :focus-visible, .study-reference :focus-visible,
+.study-optional :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .study-start { padding: 18px; }
+  .study-example { padding: 12px; }
+}
+@media print {
+  .study-start { box-shadow: none; break-inside: avoid; }
+}

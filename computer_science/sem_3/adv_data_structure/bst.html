@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5 · Binary Search Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
 </head>
@@ -22,6 +23,17 @@
   <div class="box mem"><span class="t">🗣️ Words first</span>
     <ul><li><b>Key:</b> the value stored in a node, such as 30.</li><li><b>Height:</b> the number of nodes on the longest path from a node down to a leaf.</li><li><b>Inorder successor:</b> the next larger key. Find it by going right once, then left as far as possible.</li></ul>
   </div>
+
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why can a BST search skip a whole side?</h2>
+    <p>Every key to the right of a node is bigger; every key to the left is smaller.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="15(6,18)"></div><p>Searching for 9? At 15, go left. You can ignore 18 and everything below it because all of those keys are too big.</p></div>
+    <details class="study-try"><summary>Try it: searching for 20 at root 15. Which side can you ignore?</summary><div class="body"><p><b>Ignore the left side.</b> Every key there is smaller than 15, so 20 could only be on the right.</p></div></details>
+    <p class="study-next">Next: step through <a href="#search">a search</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>Rule at <b>every</b> node: <b>smaller keys go left, bigger keys go right</b>.</li>
@@ -31,6 +43,7 @@
       <li><b>Inorder traversal</b> (left, node, right) prints the keys in <b>sorted order</b>.</li>
     </ul>
   </div>
+  </div></details>
 
   <h2>The rule</h2>
   <div class="rule">left subtree &nbsp;&lt;&nbsp; node &nbsp;&lt;&nbsp; right subtree &nbsp;&nbsp;(at every node)</div>
@@ -41,7 +54,7 @@
   <div class="box trap"><span class="t">⚠️ Trap</span>Check the rule against the <b>whole subtree</b>, not just the direct parent. 8 sits on the right of 2, which is fine for its parent, but it is inside 6’s <b>left</b> subtree, so it breaks the rule for its grandparent.</div>
   <div class="box ok"><span class="t">Why does a BST search go only one way?</span>At 15, a search for 9 can ignore the entire right side: every value there is greater than 15. The same choice happens at each next node. This is why a bushy tree needs far fewer checks than a chain.</div>
 
-  <h2>Search</h2>
+  <h2 id="search">Search</h2>
   <p>Compare with the current node: equal means found, smaller means go left, bigger means go right. Reaching an empty spot means not found.</p>
   <p class="player-title">▶ Search for 9 <small>(click Next)</small></p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="search 9"></div>
@@ -92,6 +105,7 @@
   </table></div>
   <p>A third family, <b>multiway trees</b> like the <a href="btree.html">B-tree</a>, stays balanced by keeping every leaf on the same level.</p>
 
+  <details class="study-optional"><summary>More detail: C++ node, insert and TreeType code</summary><div class="body">
   <h2>C++ node and insert (from the slides)</h2>
 <pre><code>struct TreeNode {
   ItemType info;
@@ -146,11 +160,12 @@ int CountNodes(TreeNode* tree) {
 }</code></pre>
   <p class="ds-caption">Note: the slides’ insert sends <b>equal</b> keys to the right (n’s value ≤ everything in its right subtree). The animations here simply reject duplicates.</p>
 
+  </div></details>
   <h2>🧪 Playground</h2>
   <p>Build any BST and watch every step. Use it to check your hand drawings.</p>
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Why do we choose the smallest key on the right when deleting a node with two children?</summary><div class="body"><p><span class="ans">It is the next larger key.</span> It can replace the deleted key while keeping every left-side key smaller and every remaining right-side key larger.</p></div></details>
   <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span>. 30 has two children, and its inorder successor (the smallest key in its right subtree) is 40.</p></div></details>
   <details><summary>Why is inserting already-sorted data into a BST bad?</summary><div class="body"><p><span class="ans">Every new key goes to the right</span>, so the tree becomes a chain of height n and every operation is O(n) instead of O(log n).</p></div></details>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>8 · B-Tree · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
 </head>
@@ -22,6 +23,17 @@
     <ul><li><b>Key:</b> a value such as 20. A <b>node</b> is one box that can hold several sorted keys, such as [10 20].</li><li><b>Leaf:</b> a bottom box with no children. <b>Order m:</b> the maximum number of children; order 5 allows up to 5 children and 4 keys in one box.</li><li><b>Sibling:</b> another box with the same parent. <b>Overflow</b> means too many keys; <b>underflow</b> means too few. <b>⌈x⌉</b> means round x up.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why does a B-tree push the middle key up?</h2>
+    <p>The middle key separates the smaller keys from the larger ones and leaves both new boxes with enough keys.</p>
+    <div class="study-example"><span class="study-label">See it</span><p>Order 5 allows 4 keys per box. After inserting 25, <code>[10 20 25 30 40]</code> has 5 keys and must split:</p><div class="tree" data-btree="[25]([10 20],[30 40])" data-order="5"></div><p>Both bottom boxes now have 2 keys, the required minimum.</p></div>
+    <details class="study-try"><summary>Try it: an order-3 box becomes [10 20 30]. Which key goes up?</summary><div class="body"><p><b>20.</b> The new children hold [10] and [30]. Each has the order-3 minimum of one key.</p></div></details>
+    <p class="study-next">Next: follow <a href="#insertion">insertion step by step</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>A B-tree is a search tree whose nodes can hold <b>several keys</b> and have <b>several children</b>. Fewer levels mean fewer reads from storage.</li>
@@ -31,6 +43,7 @@
       <li>Max keys in a tree of order m and height h = <b>m<sup>h+1</sup> − 1</b>.</li>
     </ul>
   </div>
+  </div></details>
 
   <h2>Why B-trees?</h2>
   <ul>
@@ -56,7 +69,7 @@
   <div class="tree" data-btree="[26]([6 12]([1 2 4],[7 8],[13 15 18 25]),[42 51 62]([27 29],[45 46 48],[53 55 60],[64 70 90]))" data-order="5"></div>
   <p class="ds-caption" style="text-align:center">A B-tree of order 5 from the lecture. Every leaf is on the same level.</p>
 
-  <h2>Insertion</h2>
+  <h2 id="insertion">Insertion</h2>
   <ol class="steps">
     <li>Search down to the correct <b>leaf</b> and put the key there, in sorted order.</li>
     <li>If the leaf now has <b>m keys</b> (too many), it <b>overflows</b>: split it into a left half and a right half, and push the <b>middle key up</b> into the parent.</li>
@@ -70,8 +83,10 @@
   <div data-player data-type="btree" data-order="3" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div>
   <p class="player-title">▶ Past year Q4(b): order 5, insert 1 to 15</p>
   <div data-player data-type="btree" data-order="5" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div>
+  <details class="study-optional"><summary>Extra practice: long order-5 insertion sequence</summary><div class="body">
   <p class="player-title">▶ Lecture example: order 5, insert 1 12 8 2 25 6 14 28 17 7 52 16 48 68 3 26 29 53 55 45</p>
   <div data-player data-type="btree" data-order="5" data-ops="insert 1 12 8 2 25 6 14 28 17 7 52 16 48 68 3 26 29 53 55 45"></div>
+  </div></details>
 
   <h2>Deletion</h2>
   <p>First get the key out:</p>
@@ -119,7 +134,7 @@
   <p>Pick the order, then insert and delete. A <b style="color:var(--bad)">red</b> node is overflowing and an <b style="color:var(--warn)">orange dashed</b> node is underflowing.</p>
   <div data-player data-type="btree" data-order="5" data-interactive></div>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Why does an order-5 split promote the middle of five keys?</summary><div class="body"><p><span class="ans">It leaves two legal boxes.</span> Two smaller keys stay left, two larger keys stay right, and each new non-root box has the required minimum of two keys.</p></div></details>
   <details><summary>Order 5: a leaf holds [10 20 30 40] and you insert 25. What happens?</summary><div class="body"><p><span class="ans">Overflow</span>: [10 20 25 30 40] has 5 keys. Split it into [10 20] and [30 40], and push the middle key <b>25</b> up to the parent.</p></div></details>
   <details><summary>What are the minimum keys per node for order 5 and for order 3?</summary><div class="body"><p><span class="ans">Order 5: 2 keys. Order 3: 1 key.</span> The formula is ⌈m/2⌉ − 1. The root is allowed to have just 1.</p></div></details>

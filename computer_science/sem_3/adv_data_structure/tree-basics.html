@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4 · Tree Basics &amp; Traversals · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
 </head>
@@ -22,6 +23,17 @@
     <ul><li><b>Node:</b> one box in a tree. An <b>edge</b> is a line connecting two boxes.</li><li><b>Subtree:</b> one node together with everything below it.</li><li><b>Traversal:</b> a rule for visiting every node in a chosen order.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why does inorder give sorted BST keys?</h2>
+    <p><b>Inorder</b> visits left, then the node, then right. A BST keeps smaller keys on the left and larger keys on the right.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><p>Visit 10 → 20 → 30. The numbers come out in order.</p></div>
+    <details class="study-try"><summary>Try it: for a tree with root 5, left child 2 and right child 8, what does inorder print?</summary><div class="body"><p><b>2, 5, 8.</b> Visit the left child first, then the root, then the right child.</p></div></details>
+    <p class="study-next">Next: follow the <a href="#traversals">three traversal rules</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>A <b>tree</b> is boxes (nodes) joined by lines (edges), starting from a top box called the <b>root</b>. There is exactly <b>one route</b> between any two boxes.</li>
@@ -31,6 +43,7 @@
       <li>On an <b>expression tree</b> they give <b>prefix</b>, <b>infix</b> and <b>postfix</b> notation.</li>
     </ul>
   </div>
+  </div></details>
 
   <h2>What is a tree?</h2>
   <ul>
@@ -78,7 +91,7 @@
     <li>A complete binary tree can be stored efficiently in an <b>array</b>: the children of index i are at 2i+1 and 2i+2.</li>
   </ul>
 
-  <h2>Traversals</h2>
+  <h2 id="traversals">Traversals</h2>
   <div class="rule">PREorder = Node, L, R &nbsp;·&nbsp; INorder = L, Node, R &nbsp;·&nbsp; POSTorder = L, R, Node</div>
   <div class="box ok"><span class="t">Why does inorder print a BST in order?</span>Everything in the left subtree is smaller than its parent; everything on the right is bigger. Inorder prints <b>left first, then parent, then right</b>, and repeats that rule inside each subtree. The result goes from smallest to largest.</div>
   <div class="box mem"><span class="t">🧠 Fast trick for doing it by hand</span>Draw a line that walks around the outside of the tree, starting left of the root. Each node is visited at a different moment:
@@ -109,6 +122,7 @@ void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;ri
       <li><b>Preorder</b> = parent before the children, so use it to <b>copy</b> a tree or print a folder listing.</li>
     </ul></div>
 
+  <details class="study-optional"><summary>More examples: expression and decision trees</summary><div class="body">
   <h2>Expression trees</h2>
   <p><b>Leaves</b> are operands (numbers or variables) and <b>internal nodes</b> are operators. Below is the tree for <code>(5 * (10 − 3)) + ((8 * 2 + 4) * 6)</code>:</p>
   <div class="tree" data-bin="+(*(5,−(10,3)),*(+(*(8,2),4),6))"></div>
@@ -125,11 +139,12 @@ void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;ri
   <h2>Decision trees</h2>
   <p>A binary tree for a yes/no decision process. <b>Internal nodes</b> are questions and <b>leaves</b> are decisions. For example: “Want a fast meal?” → yes → “On a budget?” → yes → “Food court”.</p>
 
+  </div></details>
   <h2>🧪 Playground</h2>
   <p>Build a BST, then press <b>Preorder</b>, <b>Inorder</b> or <b>Postorder</b> to animate a traversal.</p>
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Why does inorder give sorted values for a BST?</summary><div class="body"><p><span class="ans">It visits smaller values, then the parent, then larger values.</span> The BST rule holds again inside each left and right subtree.</p></div></details>
   <details><summary>Preorder is <code>A B D E C F</code> and inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
     <p>The first preorder item is the root: <b>A</b>. In the inorder list, everything left of A (D B E) is in its left subtree and F C is in its right subtree. Repeat the idea: B is the root of the left part (D on its left, E on its right), and C is the root of the right part with F on its left.</p>

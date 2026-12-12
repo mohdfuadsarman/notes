@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2 · Complexity Analysis · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 </head>
 <body>
@@ -21,6 +22,17 @@
     <ul><li><b>Input size n:</b> how many items the algorithm handles. For a list of 100 names, n = 100.</li><li><b>Complexity:</b> how the amount of work changes when n grows.</li><li><b>log₂n:</b> roughly how many times you can halve n to reach 1. For 8 items: 8 → 4 → 2 → 1, so log₂8 = 3.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why do two full loops give O(n²)?</h2>
+    <p>For <b>each</b> outer step, the inner loop does all its steps again.</p>
+    <div class="study-example"><span class="study-label">See it</span>With 3 outer steps and 3 inner steps each: <code>3 + 3 + 3 = 9</code>. With n of each: <code>n × n = n²</code>.</div>
+    <details class="study-try"><summary>Try it: the outer loop runs 4 times and the inner loop runs 4 times each time. How many inner runs?</summary><div class="body"><p><b>16.</b> Add 4 + 4 + 4 + 4, or multiply 4 × 4. If the inner count changed each pass, you would add those actual counts instead.</p></div></details>
+    <p class="study-next">Next: see <a href="#count">how to count steps</a>, then try the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>We measure how the <b>number of steps grows</b> as the input size <b>n</b> grows. We don’t measure seconds.</li>
@@ -30,8 +42,9 @@
       <li><b>Amortized</b> = average cost per operation over a whole sequence, when a few operations are expensive.</li>
     </ul>
   </div>
+  </div></details>
 
-  <div class="box exam" id="quick-route"><span class="t">🎯 Beginner route: start with these four stops</span>
+  <details class="study-reference" id="quick-route"><summary>Route through the full complexity page</summary><div class="body"><div class="box exam"><span class="t">🎯 Four useful stops</span>
     <ol>
       <li>Read <a href="#ladder">the Big-O ladder</a>. <b>n</b> means the number of items; Big-O tells you how the work grows as n grows.</li>
       <li>Try <a href="#simplify">simplifying one expression</a>. Combine terms first, then keep the fastest-growing term.</li>
@@ -39,9 +52,9 @@
       <li>Open the <a href="#quick-check">Quick check</a> and answer before revealing the result. Read <a href="#amortized">amortized cost</a> if you have more time.</li>
     </ol>
     <p>The proofs and later examples are extra practice. Come back to them when the short route feels familiar.</p>
-  </div>
+  </div></div></details>
 
-  <div class="toc"><b>On this page</b><ol>
+  <details class="study-reference"><summary>Jump to a section</summary><div class="body"><div class="toc"><b>On this page</b><ol>
     <li><a href="#cases">Best, average and worst case</a></li>
     <li><a href="#how">Practical vs theoretical</a></li>
     <li><a href="#ladder">The Big-O ladder</a></li>
@@ -52,7 +65,7 @@
     <li><a href="#facts">Big-O facts &amp; tutorial proofs</a></li>
     <li><a href="#amortized">Amortized complexity</a></li>
     <li><a href="#extra">Recurrences, and where P &amp; NP went</a></li>
-  </ol></div>
+  </ol></div></div></details>
 
   <h2 id="cases">Best, average and worst case</h2>
   <p>Example: <b>sequential search</b>, which looks through n items one by one.</p>
@@ -203,6 +216,7 @@
   </table></div>
   <p>The two inner loops run <b>one after the other</b> (not nested in each other), so you <b>add</b> them. n² beats n log n.</p>
 
+  <details class="study-optional"><summary>More worked examples: counters, three loops and exponential limits</summary><div class="body">
   <h3>Example 6: the inner counter is not reset → O(n)</h3>
 <pre><code>int counter = 1; int i = 0; int j = 1;
 for (i = 3; i &lt;= n; i = i * 3) {
@@ -244,6 +258,7 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
   </table></div>
   <p>The trick: the <b>loop limit itself</b> grew exponentially. Always ask “how big is the limit?”, not just “how many loops are there?”.</p>
 
+  </div></details>
   <div class="box exam"><span class="t">🎯 Exam tip</span>Draw the table even when they only ask for Big-O. Line-by-line steps are usually worth most of the marks (5 marks), and the Big-O is just 1 mark.</div>
 
   <h2 id="notation">O, Ω and Θ: the definitions</h2>

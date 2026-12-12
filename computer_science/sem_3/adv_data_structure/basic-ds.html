@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1 · Basic Data Structures · Advanced Data Structures</title>
 <link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/trees.js" defer></script>
 </head>
@@ -22,6 +23,17 @@
     <ul><li><b>Data:</b> values such as names, marks or numbers.</li><li><b>Index:</b> an item’s numbered position in an array; the first position is usually 0.</li><li><b>Pointer:</b> a stored link to another item. Linked lists use pointers to connect their nodes.</li></ul>
   </div>
 
+  <section class="study-start" id="start" aria-labelledby="study-question">
+    <span class="study-kicker">Start here · one small task</span>
+    <h2 id="study-question">Why is a stack useful for Undo?</h2>
+    <p>You must undo the <b>most recent</b> action first.</p>
+    <div class="study-example"><span class="study-label">See it</span>Do A, then B, then C. Undo removes <b>C</b> first. A stack keeps C on top, ready to remove.</div>
+    <details class="study-try"><summary>Try it: customers A, B, C arrive in that order. Who should be served first, and which structure fits?</summary><div class="body"><p><b>A first.</b> A queue serves the earliest arrival first. A stack would serve C first.</p></div></details>
+    <p class="study-next">Next: use the <a href="#pick">structure picker</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+  </section>
+
+  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>A <b>data structure</b> is a way to <b>store and organise data</b> so you can use it efficiently.</li>
@@ -31,7 +43,9 @@
       <li>Exam Q1 is mostly: <b>“Which data structure fits this story? Why?”</b> Use the <a href="#pick">picker table</a>.</li>
     </ul>
   </div>
+  </div></details>
 
+  <details class="study-optional"><summary>More detail: algorithm terms and data structure families</summary><div class="body">
   <h2>Algorithm in 30 seconds</h2>
   <div class="two">
     <div class="panel"><h4>5 characteristics</h4>
@@ -75,6 +89,7 @@
     <tr><td><b>Non-linear</b></td><td>Tree, Graph</td><td>Hierarchy or network, not a single line</td></tr>
   </table></div>
 
+  </div></details>
   <h3>Stack: LIFO (Last In, First Out)</h3>
   <div class="two">
     <div>
@@ -149,7 +164,7 @@
     </ol>
   </div>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You may first need to find the spot.</span> Walking through n nodes costs O(n); changing the links after you reach it costs O(1).</p></div></details>
   <details><summary>A music app lets users “Play next”, remove songs and reorder while playing. Array or linked list?</summary><div class="body">
     <p><span class="ans">Doubly linked list.</span> Inserting at position 3 of a 1,000-song array shifts 997 items (O(n)). In a linked list you change a few pointers (O(1)), it grows one node at a time, and you only ever move to the next or previous song, so random access isn’t needed.</p></div></details>
