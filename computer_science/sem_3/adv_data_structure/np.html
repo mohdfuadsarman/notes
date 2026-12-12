@@ -43,7 +43,7 @@
     </ul>
   </div>
 
-  <h2>Fast vs hopeless: tractable and intractable</h2>
+  <h2>Why growth matters: polynomial vs exponential</h2>
   <div class="tbl"><table>
     <tr><th></th><th>Polynomial: n, n log n, n², n³ …</th><th>Exponential: 2ⁿ, n! …</th></tr>
     <tr><td><b>Name</b></td><td><b>Tractable</b> (“efficient”)</td><td><b>Intractable</b></td></tr>
@@ -79,6 +79,7 @@
 
   <h2>Reducibility: the key idea</h2>
   <div class="rule">A ≤ₚ B &nbsp;means&nbsp; “A reduces to B”: any A-question can be turned into a B-question, in polynomial time, with the same YES/NO answer.</div>
+  <div class="box ok"><span class="t">Why does the arrow point from A to B?</span>Imagine a fast solver for B. To solve A, first translate the A question into B, then use that solver. So a fast solution for <b>B would also solve A</b>. That tells us B is at least as hard as A. The reverse arrow would make a different claim.</div>
   <div class="flow">
     <div class="b">Instance of <b>A</b></div><div class="a">translate<br>(polynomial time) →</div>
     <div class="b hl">Instance of <b>B</b></div><div class="a">solve with<br>B’s algorithm →</div>
@@ -151,6 +152,7 @@
   </ul>
 
   <h2>Quick check</h2>
+  <details><summary>To show a new problem X is hard, why must a known hard problem reduce to X?</summary><div class="body"><p><span class="ans">A fast solver for X would then solve the known hard problem.</span> Translate the known problem into X and run that solver. This proves X is at least as hard.</p></div></details>
   <details><summary>Is every problem in P also in NP?</summary><div class="body"><p><span class="ans">Yes.</span> If you can solve it in polynomial time, you can verify an answer in polynomial time. So P ⊆ NP.</p></div></details>
   <details><summary>A ≤ₚ B and B is in P. What do we learn about A?</summary><div class="body"><p><span class="ans">A is in P too.</span> Translate A into B (polynomial) and solve B (polynomial). Polynomial + polynomial = polynomial.</p></div></details>
   <details><summary>A ≤ₚ B and A is NP-complete. What do we learn about B?</summary><div class="body"><p><span class="ans">B is NP-hard.</span> If B is also in NP, it is NP-complete.</p></div></details>

@@ -63,6 +63,7 @@
     <li>If the parent now overflows, split it too, and so on upward.</li>
     <li>If the <b>root</b> splits, the middle key becomes a <b>new root</b>, and the tree gets one level taller.</li>
   </ol>
+  <div class="box ok"><span class="t">Why push the middle key up?</span>In an order-5 tree, inserting 25 into [10 20 30 40] makes [10 20 25 30 40], which is too full. Put <b>25</b> in the parent: [10 20] stays left and [30 40] stays right. Both new boxes have the required minimum of 2 keys, and the parent key separates their ranges.</div>
   <div class="box mem"><span class="t">🧠 Remember</span>B-trees grow at the <b>top</b> (the root splits), never at the bottom. That is why the leaves always stay on the same level.</div>
 
   <p class="player-title">▶ Past year Q4(a): order 3, insert 1 to 15</p>
@@ -86,6 +87,7 @@
     <tr><td><b>#3 Borrow</b></td><td>An <b>adjacent sibling has a spare key</b> (more than min)</td><td>Rotate through the parent: the parent’s key comes <b>down</b> and the sibling’s key goes <b>up</b></td></tr>
     <tr><td><b>#4 Merge</b></td><td>Neither adjacent sibling has a spare key</td><td><b>Merge</b> with a sibling and pull the separating key <b>down</b> from the parent. If the parent underflows, repeat upward. If the root becomes empty, the tree shrinks by one level.</td></tr>
   </table></div>
+  <div class="box ok"><span class="t">Why borrow through the parent or merge?</span>The parent key sits between two siblings’ key ranges. If a sibling has an extra key, moving one key <b>through the parent</b> fills the short box without breaking sorted order. If neither has an extra, combine both boxes with the separating parent key. Then check whether the parent has become too empty.</div>
 
   <p class="player-title">▶ Lecture: order 5, delete 2 (#1), 52 (#2), 72 (#4 merge), 22 (#3 borrow)</p>
   <div data-player data-type="btree" data-order="5" data-init="[12 29 52]([2 7 9],[15 22],[31 43],[56 69 72])" data-ops="delete 2 52 72 22"></div>
@@ -118,6 +120,7 @@
   <div data-player data-type="btree" data-order="5" data-interactive></div>
 
   <h2>Quick check</h2>
+  <details><summary>Why does an order-5 split promote the middle of five keys?</summary><div class="body"><p><span class="ans">It leaves two legal boxes.</span> Two smaller keys stay left, two larger keys stay right, and each new non-root box has the required minimum of two keys.</p></div></details>
   <details><summary>Order 5: a leaf holds [10 20 30 40] and you insert 25. What happens?</summary><div class="body"><p><span class="ans">Overflow</span>: [10 20 25 30 40] has 5 keys. Split it into [10 20] and [30 40], and push the middle key <b>25</b> up to the parent.</p></div></details>
   <details><summary>What are the minimum keys per node for order 5 and for order 3?</summary><div class="body"><p><span class="ans">Order 5: 2 keys. Order 3: 1 key.</span> The formula is ⌈m/2⌉ − 1. The root is allowed to have just 1.</p></div></details>
   <details><summary>Why are B-trees always balanced?</summary><div class="body"><p><span class="ans">Because they only grow or shrink at the root</span> (a root split or a root merge), so every leaf stays on the same level.</p></div></details>

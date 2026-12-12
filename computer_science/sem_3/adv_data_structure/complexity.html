@@ -72,6 +72,7 @@
   </div>
 
   <h2 id="ladder">The Big-O ladder</h2>
+  <div class="box ok"><span class="t">Why do we compare growth, not seconds?</span>If one computer is twice as fast, both algorithms finish sooner, but their growth patterns stay the same. A one-pass task checks about n items; a two-full-loop task checks about n × n pairs. When n doubles, those amounts become about 2n and 4n².</div>
   <div class="rule">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ)</div>
   <div class="tbl"><table>
     <tr><th>Big-O</th><th>Name</th><th>Typical code shape</th><th>If n doubles, time becomes…</th></tr>
@@ -95,6 +96,7 @@
   </table></div>
 
   <h2 id="simplify">Simplifying an expression to Big-O</h2>
+  <div class="box ok"><span class="t">Why can we drop smaller terms and fixed numbers?</span>Compare 3n² + 10n + 5 when n = 10 and n = 1,000. The n² part soon dominates the total. Big-O describes growth for large n, so fixed multipliers such as 3 and smaller terms do not change the growth class. <b>Combine like terms first:</b> they might cancel.</div>
   <ol class="steps">
     <li><b>Combine like terms first.</b> Watch for terms that cancel!</li>
     <li><b>Keep only the fastest-growing term</b> (use the ladder).</li>
@@ -111,6 +113,7 @@
   <div class="box trap"><span class="t">⚠️ Trap (it was in the past year!)</span>In <code>log n + 5n − 10n + 5n + 10</code> the n-terms <b>cancel to zero</b>. It is <b>O(log n)</b>, not O(n). Always add like terms before choosing the biggest one.</div>
 
   <h2 id="count">Counting steps: the exam method</h2>
+  <div class="box ok"><span class="t">Why multiply for nested loops?</span>If the outer loop runs 3 times and the inner loop runs 4 times <b>on every outer pass</b>, the inner work runs 4 + 4 + 4 = 3 × 4 = 12 times. If the inner limit changes each pass, add the real counts instead; for example 1 + 2 + 3 = 6.</div>
   <p>You fill a table: <b>one row per line of code → number of steps → total → Big-O</b>. These are the rules your lecture uses:</p>
   <div class="tbl"><table>
     <tr><th>Line of code</th><th>Steps</th></tr>
@@ -364,6 +367,7 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p>The <b>table-lookup method</b>: match the recurrence against a standard table of known forms and read off the answer.</p></div></details>
 
   <h2 id="quick-check">Quick check</h2>
+  <details><summary>An outer loop runs 3 times. An inner loop runs 1, then 2, then 3 times. Why is the total 6 rather than 9?</summary><div class="body"><p><span class="ans">The inner count changes.</span> Add its real work: 1 + 2 + 3 = 6. Multiplying 3 × 3 would incorrectly assume 3 inner runs on every pass.</p></div></details>
   <details><summary>Order these from smallest to largest: n log n, 2ⁿ, log n, n², n</summary><div class="body"><p><span class="ans">log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ</span></p></div></details>
   <details><summary>How many steps does the header <code>for (int a = 2; a &lt;= n; a++)</code> take?</summary><div class="body"><p><span class="ans">n − 2 + 1 = n − 1</span> (rule: b − a + 1).</p></div></details>
   <details><summary>Big-O of <code>while (i &lt;= n) { x++; i = i * 4; }</code> with i starting at 1?</summary><div class="body"><p><span class="ans">O(log n)</span>. The body runs ⌊log₄n⌋ + 1 times for n ≥ 1, and the log base does not change Big-O.</p></div></details>

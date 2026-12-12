@@ -48,6 +48,7 @@
     <tr><td><b>Zig-zag</b></td><td>x is a left child and p a right child (or the other way): <b>a bend</b></td><td>Rotate at <b>p first</b>, then at g (same as an AVL double rotation)</td></tr>
   </table></div>
   <div class="box trap"><span class="t">⚠️ The #1 mistake</span>In <b>zig-zig</b> you rotate the <b>grandparent first</b>. If you rotate the parent first (x up twice), you get a different and wrong tree.</div>
+  <div class="box ok"><span class="t">Why is the order different?</span>In a straight line, rotating the grandparent first moves the whole three-node chain into the splay shape before x rises again. In a bend, rotating the parent first straightens the bend; the grandparent rotation then lifts x. Predict the shape after the <b>first</b> rotation before pressing Next.</div>
 
   <p class="player-title">▶ Zig: access A (its parent B is the root)</p>
   <div data-player data-type="splay" data-init="B(A,C)" data-ops="search A"></div>
@@ -81,6 +82,7 @@
   <div data-player data-type="splay" data-pre="insert 1 2 3 4 5 6 7 8 9 10" data-ops="search 1"></div>
 
   <h2>Cost (amortized)</h2>
+  <div class="box ok"><span class="t">Why can a slow search still be useful?</span>Reaching a deep node may take many steps, but splaying moves it to the root. If you use that key again soon, it is near the top. The amortized bound describes the <b>whole sequence</b>, not a promise that every search is fast.</div>
   <ul>
     <li>Each zig, zig-zig or zig-zag is O(1), so a splay costs <b>O(height)</b>, which can be <b>O(n)</b> for a single operation.</li>
     <li>Over a sequence, the cost is <b>O(log n) amortized</b> per operation. Starting from an arbitrary n-node tree, m operations can take <b>O(m log n + n log n)</b> in total; the extra term accounts for the starting shape.</li>
@@ -118,6 +120,7 @@
   <div data-player data-type="splay" data-interactive></div>
 
   <h2>Quick check</h2>
+  <details><summary>Why does O(log n) amortized not promise that the next search is quick?</summary><div class="body"><p><span class="ans">It describes many operations together.</span> The next key could be deep and take O(n) steps; splaying then moves it to the root for a later access.</p></div></details>
   <details><summary>x is the right child of p, and p is the right child of g. Which move, and which rotation comes first?</summary><div class="body"><p><span class="ans">Zig-zig (right-right).</span> Left-rotate at <b>g first</b>, then left-rotate at p.</p></div></details>
   <details><summary>You search for a key that isn’t in the tree. What gets splayed?</summary><div class="body"><p><span class="ans">The last node visited</span> on the search path.</p></div></details>
   <details><summary>Is a splay tree O(log n) per operation in the worst case?</summary><div class="body"><p><span class="ans">No.</span> One operation can be O(n). Across a sequence it has O(log n) <b>amortized</b> cost per operation, with an initial-shape cost when the starting tree is arbitrary.</p></div></details>

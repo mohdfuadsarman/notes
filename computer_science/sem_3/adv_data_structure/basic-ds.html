@@ -127,6 +127,7 @@
   </table></div>
 
   <h2 id="pick">🎯 Picker: “Which data structure fits this story?”</h2>
+  <div class="box ok"><span class="t">Why do arrays and linked lists have different costs?</span>An array stores items side by side, so its address can be calculated from its index. To insert in the middle, later items must move. A linked list connects separate nodes: changing links is quick <b>once you have found the spot</b>, but finding it may require walking through the list.</div>
   <p>Find the <b>keyword</b> in the story and match it to a structure.</p>
   <div class="tbl"><table>
     <tr><th>Keyword in the story</th><th>Pick</th><th>Why (one line)</th></tr>
@@ -149,6 +150,7 @@
   </div>
 
   <h2>Quick check</h2>
+  <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You may first need to find the spot.</span> Walking through n nodes costs O(n); changing the links after you reach it costs O(1).</p></div></details>
   <details><summary>A music app lets users “Play next”, remove songs and reorder while playing. Array or linked list?</summary><div class="body">
     <p><span class="ans">Doubly linked list.</span> Inserting at position 3 of a 1,000-song array shifts 997 items (O(n)). In a linked list you change a few pointers (O(1)), it grows one node at a time, and you only ever move to the next or previous song, so random access isn’t needed.</p></div></details>
   <details><summary>Browser back and forward buttons. Which structure?</summary><div class="body">

@@ -39,6 +39,7 @@
     <figure><div class="tree" data-bin="6(2(1,8),9)" data-hl="8"></div><figcaption>✘ Not a BST: 8 is in 6’s <b>left</b> subtree but 8 &gt; 6.</figcaption></figure>
   </div>
   <div class="box trap"><span class="t">⚠️ Trap</span>Check the rule against the <b>whole subtree</b>, not just the direct parent. 8 sits on the right of 2, which is fine for its parent, but it is inside 6’s <b>left</b> subtree, so it breaks the rule for its grandparent.</div>
+  <div class="box ok"><span class="t">Why does a BST search go only one way?</span>At 15, a search for 9 can ignore the entire right side: every value there is greater than 15. The same choice happens at each next node. This is why a bushy tree needs far fewer checks than a chain.</div>
 
   <h2>Search</h2>
   <p>Compare with the current node: equal means found, smaller means go left, bigger means go right. Reaching an empty spot means not found.</p>
@@ -66,6 +67,7 @@
   <p class="player-title">▶ Case ③: delete 6 (two children → successor 7)</p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 6"></div>
   <div class="box mem"><span class="t">🧠 Successor vs predecessor</span><b>Successor</b> = smallest key in the right subtree (go right once, then all the way left). <b>Predecessor</b> = biggest key in the left subtree (go left once, then all the way right). Either keeps the BST valid; these notes use the <b>successor</b>.</div>
+  <div class="box ok"><span class="t">Why does the successor work for deletion?</span>Suppose 30 has children 20 and 40. Replacing 30 with 40 keeps 20 on the smaller side. In a larger tree, the successor is the <b>smallest</b> key on the right, so it can take the deleted key’s place without putting a smaller right-side key above it.</div>
 
   <h2>Why BSTs can be slow: lack of balance</h2>
   <p>The <b>shape depends on the insertion order</b>. The same keys can give a bushy tree or a straight line:</p>
@@ -149,6 +151,7 @@ int CountNodes(TreeNode* tree) {
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
   <h2>Quick check</h2>
+  <details><summary>Why do we choose the smallest key on the right when deleting a node with two children?</summary><div class="body"><p><span class="ans">It is the next larger key.</span> It can replace the deleted key while keeping every left-side key smaller and every remaining right-side key larger.</p></div></details>
   <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span>. 30 has two children, and its inorder successor (the smallest key in its right subtree) is 40.</p></div></details>
   <details><summary>Why is inserting already-sorted data into a BST bad?</summary><div class="body"><p><span class="ans">Every new key goes to the right</span>, so the tree becomes a chain of height n and every operation is O(n) instead of O(log n).</p></div></details>
 

@@ -80,6 +80,7 @@
 
   <h2>Traversals</h2>
   <div class="rule">PREorder = Node, L, R &nbsp;·&nbsp; INorder = L, Node, R &nbsp;·&nbsp; POSTorder = L, R, Node</div>
+  <div class="box ok"><span class="t">Why does inorder print a BST in order?</span>Everything in the left subtree is smaller than its parent; everything on the right is bigger. Inorder prints <b>left first, then parent, then right</b>, and repeats that rule inside each subtree. The result goes from smallest to largest.</div>
   <div class="box mem"><span class="t">🧠 Fast trick for doing it by hand</span>Draw a line that walks around the outside of the tree, starting left of the root. Each node is visited at a different moment:
     <b>pre</b>order when you pass its <b>left</b> side, <b>in</b>order when you pass <b>underneath</b> it, and <b>post</b>order when you pass its <b>right</b> side.</div>
 
@@ -129,6 +130,7 @@ void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;ri
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
   <h2>Quick check</h2>
+  <details><summary>Why does inorder give sorted values for a BST?</summary><div class="body"><p><span class="ans">It visits smaller values, then the parent, then larger values.</span> The BST rule holds again inside each left and right subtree.</p></div></details>
   <details><summary>Preorder is <code>A B D E C F</code> and inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
     <p>The first preorder item is the root: <b>A</b>. In the inorder list, everything left of A (D B E) is in its left subtree and F C is in its right subtree. Repeat the idea: B is the root of the left part (D on its left, E on its right), and C is the root of the right part with F on its left.</p>
     <div class="tree" data-bin="A(B(D,E),C(F,-))"></div></div></details>

@@ -58,6 +58,7 @@
     <tr><td><b>RL</b> (Case 3)</td><td>Right, then Left</td><td>&gt; zig-zag</td><td>Double: <b>right</b>-rotate the child, then <b>left</b>-rotate the bad node</td></tr>
   </table></div>
   <div class="box mem"><span class="t">🧠 Shortcut for every case</span>Take the 3 nodes involved (bad node, child, grandchild) and sort them. The <b>middle value becomes the new parent</b>, the smallest goes on its left and the largest on its right. The leftover subtrees keep their inorder positions.</div>
+  <div class="box ok"><span class="t">Why rotate instead of moving keys at random?</span>Insert 30, 20, 10: the three nodes make a left-leaning chain. A right rotation puts <b>20 in the middle</b>, with 10 left and 30 right. The search order is still correct, and the longest path is shorter. A bend such as 30, 10, 20 needs two rotations to put 20 in the middle.</div>
 
   <p class="player-title">▶ LL: insert 3, 2, 1</p>
   <div data-player data-type="avl" data-ops="insert 3 2 1"></div>
@@ -86,6 +87,7 @@
     <li>Rotate at <b>every</b> node with BF = ±2. Unlike insertion, <b>one rotation may not be enough</b>, so keep checking upward.</li>
   </ol>
   <div class="box trap"><span class="t">⚠️ New case that only happens in deletion</span>If the heavy child has <b>BF = 0</b> (both its subtrees are equally tall), use a <b>single</b> rotation.</div>
+  <div class="box ok"><span class="t">Why can deletion need more rotations than insertion?</span>After an insertion, fixing the first unbalanced node restores that part of the tree to its earlier height, so nodes above it stay balanced. After a deletion, fixing one node may leave that part <b>shorter</b>. A higher node may then become unbalanced, so keep walking upward.</div>
 
   <h3>Past-year Q3(d): the starting tree</h3>
   <div class="tree" data-bin="78(61(54,62),89)" data-bf></div>
@@ -122,6 +124,7 @@
   <div data-player data-type="avl" data-interactive></div>
 
   <h2>Quick check</h2>
+  <details><summary>Why do we keep checking upward after an AVL deletion?</summary><div class="body"><p><span class="ans">The repaired subtree may still be shorter.</span> That height change can make a higher node unbalanced. After insertion, repairing the first bad node restores its previous height.</p></div></details>
   <details><summary>Insert 10, 20, 30 into an empty AVL tree. Which case, and what is the result?</summary><div class="body"><p><span class="ans">RR case → single left rotation at 10.</span> The result has 20 at the root, 10 on the left and 30 on the right.</p></div></details>
   <details><summary>Insert 30, 10, 20. Which case?</summary><div class="body"><p><span class="ans">LR (zig-zag)</span>: double rotation. Left-rotate at 10, then right-rotate at 30. 20 becomes the root.</p></div></details>
   <details><summary>After an insertion, can you need rotations at two different nodes?</summary><div class="body"><p><span class="ans">No.</span> After an insertion, one (single or double) rotation at the deepest unbalanced node restores the whole tree. After a <b>deletion</b>, you may need more than one.</p></div></details>
