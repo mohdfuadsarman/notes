@@ -18,6 +18,10 @@
   <h1>🔝 Splay Tree</h1>
   <div class="meta"><span class="chip">⏱ 10 min</span><span class="chip exam">Exam Q4</span></div>
 
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Splay:</b> move one node to the root through rotations.</li><li><b>Zig:</b> one rotation. <b>Zig-zig</b> and <b>zig-zag</b> use two rotations; the shape tells you which.</li><li><b>Amortized:</b> the cost across many operations. One search can be slow even when the sequence is efficient overall.</li></ul>
+  </div>
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>A splay tree is a <b>plain BST</b> with one habit: <b>every node you touch is rotated up to the root</b>. That is called <b>splaying</b>.</li>
@@ -79,7 +83,7 @@
   <h2>Cost (amortized)</h2>
   <ul>
     <li>Each zig, zig-zig or zig-zag is O(1), so a splay costs <b>O(height)</b>, which can be <b>O(n)</b> for a single operation.</li>
-    <li>But any sequence of <b>m operations</b> on a tree of n nodes costs <b>O(m log n)</b> in total. That is <b>O(log n) amortized</b> per operation.</li>
+    <li>Over a sequence, the cost is <b>O(log n) amortized</b> per operation. Starting from an arbitrary n-node tree, m operations can take <b>O(m log n + n log n)</b> in total; the extra term accounts for the starting shape.</li>
     <li>Expensive operations make the tree shallower, which “pays” for later cheap ones (see <a href="complexity.html#amortized">amortized analysis</a>).</li>
   </ul>
 
@@ -116,7 +120,7 @@
   <h2>Quick check</h2>
   <details><summary>x is the right child of p, and p is the right child of g. Which move, and which rotation comes first?</summary><div class="body"><p><span class="ans">Zig-zig (right-right).</span> Left-rotate at <b>g first</b>, then left-rotate at p.</p></div></details>
   <details><summary>You search for a key that isn’t in the tree. What gets splayed?</summary><div class="body"><p><span class="ans">The last node visited</span> on the search path.</p></div></details>
-  <details><summary>Is a splay tree O(log n) per operation in the worst case?</summary><div class="body"><p><span class="ans">No.</span> One operation can be O(n). It is O(log n) <b>amortized</b>: m operations cost O(m log n) in total.</p></div></details>
+  <details><summary>Is a splay tree O(log n) per operation in the worst case?</summary><div class="body"><p><span class="ans">No.</span> One operation can be O(n). Across a sequence it has O(log n) <b>amortized</b> cost per operation, with an initial-shape cost when the starting tree is arbitrary.</p></div></details>
 
   <div class="pager"><a href="avl.html"><small>← Previous</small>6 · AVL Tree</a><a class="next" href="btree.html"><small>Next →</small>8 · B-Tree</a></div>
 </main>

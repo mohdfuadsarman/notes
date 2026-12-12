@@ -15,7 +15,11 @@
 
 <main>
   <h1>⏱️ Algorithm Complexity Analysis</h1>
-  <div class="meta"><span class="chip">⏱ 15 min</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
+  <div class="meta"><span class="chip">⏱ 15 min quick route · longer for the full page</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
+
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Input size n:</b> how many items the algorithm handles. For a list of 100 names, n = 100.</li><li><b>Complexity:</b> how the amount of work changes when n grows.</li><li><b>log₂n:</b> roughly how many times you can halve n to reach 1. For 8 items: 8 → 4 → 2 → 1, so log₂8 = 3.</li></ul>
+  </div>
 
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
@@ -25,6 +29,16 @@
       <li><b>O</b> = upper bound (at most), <b>Ω</b> = lower bound (at least), <b>Θ</b> = both (exactly this rate).</li>
       <li><b>Amortized</b> = average cost per operation over a whole sequence, when a few operations are expensive.</li>
     </ul>
+  </div>
+
+  <div class="box exam" id="quick-route"><span class="t">🎯 Beginner route: start with these four stops</span>
+    <ol>
+      <li>Read <a href="#ladder">the Big-O ladder</a>. <b>n</b> means the number of items; Big-O tells you how the work grows as n grows.</li>
+      <li>Try <a href="#simplify">simplifying one expression</a>. Combine terms first, then keep the fastest-growing term.</li>
+      <li>Use <a href="#count">the step-count table</a> on <a href="#examples">worked examples 1–5</a>. Count how many times each loop body actually runs.</li>
+      <li>Open the <a href="#quick-check">Quick check</a> and answer before revealing the result. Read <a href="#amortized">amortized cost</a> if you have more time.</li>
+    </ol>
+    <p>The proofs and later examples are extra practice. Come back to them when the short route feels familiar.</p>
   </div>
 
   <div class="toc"><b>On this page</b><ol>
@@ -104,7 +118,7 @@
     <tr><td><code>{</code> <code>}</code> or function header <code>void f() {</code></td><td><b>0</b></td></tr>
     <tr><td><code>for (i = a; i &lt;= b; i++)</code></td><td><b>b − a + 1</b> &nbsp; e.g. <code>i=1; i&lt;=n</code> → n · <code>i=2; i&lt;=n</code> → n − 1</td></tr>
     <tr><td><code>for (i = 0; i &lt; n; i++)</code></td><td><b>n</b></td></tr>
-    <tr><td><code>while (i &lt;= n)</code> with <code>i = i * 2</code> (i starts at 1)</td><td><b>1 + log₂n</b> &nbsp; (× 3 → 1 + log₃n, × 4 → 1 + log₄n)</td></tr>
+    <tr><td><code>while (i &lt;= n)</code> with <code>i = i * 2</code> (i starts at 1)</td><td><b>⌊log₂n⌋ + 1</b> body runs (for n ≥ 1). The floor means round down. With × 3 or × 4, use that log base instead.</td></tr>
     <tr><td>Anything <b>inside</b> a loop</td><td>(times the loop runs) × (its own steps)</td></tr>
     <tr><td>Inner loop header inside an outer loop</td><td>outer count × inner count</td></tr>
     <tr><td>Inner loop that <b>depends on i</b>: <code>for (j=1; j&lt;i; j++)</code></td><td>0 + 1 + … + (n−1) = <b>n(n−1)/2</b></td></tr>
@@ -186,7 +200,7 @@
   </table></div>
   <p>The two inner loops run <b>one after the other</b> (not nested in each other), so you <b>add</b> them. n² beats n log n.</p>
 
-  <h3>Example 6 (lecture): log₃ loop with a while inside → O(n log n)</h3>
+  <h3>Example 6: the inner counter is not reset → O(n)</h3>
 <pre><code>int counter = 1; int i = 0; int j = 1;
 for (i = 3; i &lt;= n; i = i * 3) {
   while (j &lt;= n) {
@@ -196,12 +210,12 @@ for (i = 3; i &lt;= n; i = i * 3) {
   <div class="tbl"><table>
     <tr><th>Statement</th><th>Steps</th></tr>
     <tr><td>3 declarations</td><td>3</td></tr>
-    <tr><td><code>for (i = 3; i &lt;= n; i = i*3)</code></td><td>log₃n</td></tr>
-    <tr><td><code>while (j &lt;= n)</code></td><td>n · log₃n</td></tr>
-    <tr><td>3 statements inside</td><td>3 · n log₃n</td></tr>
-    <tr class="total"><td>Total</td><td>3 + log₃n + 4n log₃n → <b>O(n log n)</b> (log base dropped)</td></tr>
+    <tr><td><code>for (i = 3; i &lt;= n; i = i*3)</code></td><td>About log₃n outer passes</td></tr>
+    <tr><td><code>while (j &lt;= n)</code></td><td>n total inner passes, because j keeps its value</td></tr>
+    <tr><td>3 statements inside</td><td>3n total executions</td></tr>
+    <tr class="total"><td>Total growth</td><td>O(log n) outer work + O(n) inner work = <b>O(n)</b></td></tr>
   </table></div>
-  <details><summary>Nerd note (you can skip this)</summary><div class="body"><p>Strictly, <code>j</code> is never reset, so the <code>while</code> loop only really runs during the first outer pass. The lecture still counts it as n per outer pass and gives O(n log n). In the exam, follow the lecture’s method.</p></div></details>
+  <div class="box mem"><span class="t">🧠 Trace it with n = 9</span>On the first outer pass, j runs from 1 through 9. On the second pass, j is already 10, so the while body runs <b>zero</b> times. If <code>j = 1</code> were moved <b>inside</b> the for-loop, the inner work would repeat and the answer would be <b>O(n log n)</b>.</div>
 
   <h3>Example 7 (lecture): three nested loops → O(n³)</h3>
 <pre><code>for (i = 1; i &lt;= n; i++)
@@ -230,6 +244,7 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
   <div class="box exam"><span class="t">🎯 Exam tip</span>Draw the table even when they only ask for Big-O. Line-by-line steps are usually worth most of the marks (5 marks), and the Big-O is just 1 mark.</div>
 
   <h2 id="notation">O, Ω and Θ: the definitions</h2>
+  <p><b>Asymptotic</b> means “what happens when n becomes large.” These symbols describe how quickly the work grows; they do not measure seconds.</p>
   <div class="three">
     <div class="panel"><h4>Big-O: upper bound ⬆</h4><p>f(n) is O(g(n)) if there exist c &gt; 0 and N such that<br><b>f(n) ≤ c·g(n)</b> for all n ≥ N.</p><p>“f grows <b>no faster</b> than g.” A ceiling.</p></div>
     <div class="panel"><h4>Big-Omega Ω: lower bound ⬇</h4><p>f(n) is Ω(g(n)) if there exist c &gt; 0 and N such that<br><b>f(n) ≥ c·g(n)</b> for all n ≥ N.</p><p>“f grows <b>at least</b> as fast as g.” A floor.</p></div>
@@ -273,6 +288,7 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p>Intuition: dividing by lg n makes it grow <i>slightly slower</i> than nᵏ, so nᵏ is a ceiling but not a floor.</p></div></details>
 
   <h2 id="amortized">Amortized complexity</h2>
+  <p><b>Amortized</b> means spreading the cost of occasional expensive operations across a whole sequence. Imagine saving a little from each cheap operation to pay for a rare expensive one.</p>
   <div class="rule">Amortized cost = total cost of a sequence of operations ÷ number of operations</div>
   <p><b>Why?</b> Sometimes one operation is <b>very expensive</b> but happens <b>rarely</b>. Multiplying n × (worst case) gives a bound that is too pessimistic. Amortized analysis gives a <b>tighter</b> upper bound for the <b>whole sequence</b>.</p>
   <p>Rule: the sum of the amortized costs must be <b>≥</b> the sum of the actual costs, so it is still a safe upper bound:</p>
@@ -347,10 +363,10 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p>Mergesort: t(n) = 2t(n/2) + cn → <b>O(n log n)</b>.</p>
     <p>The <b>table-lookup method</b>: match the recurrence against a standard table of known forms and read off the answer.</p></div></details>
 
-  <h2>Quick check</h2>
+  <h2 id="quick-check">Quick check</h2>
   <details><summary>Order these from smallest to largest: n log n, 2ⁿ, log n, n², n</summary><div class="body"><p><span class="ans">log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ</span></p></div></details>
   <details><summary>How many steps does the header <code>for (int a = 2; a &lt;= n; a++)</code> take?</summary><div class="body"><p><span class="ans">n − 2 + 1 = n − 1</span> (rule: b − a + 1).</p></div></details>
-  <details><summary>Big-O of <code>while (i &lt;= n) { x++; i = i * 4; }</code> with i starting at 1?</summary><div class="body"><p><span class="ans">O(log n)</span>. Each line runs 1 + log₄n times, and the log base doesn’t matter.</p></div></details>
+  <details><summary>Big-O of <code>while (i &lt;= n) { x++; i = i * 4; }</code> with i starting at 1?</summary><div class="body"><p><span class="ans">O(log n)</span>. The body runs ⌊log₄n⌋ + 1 times for n ≥ 1, and the log base does not change Big-O.</p></div></details>
   <details><summary>Name two other ways (besides Big-O) to describe asymptotic complexity.</summary><div class="body"><p><span class="ans">Big-Omega (Ω), the lower bound, and Big-Theta (Θ), the tight bound.</span> See <a href="#notation">the definitions</a> for the formulas and examples.</p></div></details>
 
   <div class="pager"><a href="basic-ds.html"><small>← Previous</small>1 · Basic Data Structures</a><a class="next" href="np.html"><small>Next →</small>3 · P &amp; NP</a></div>

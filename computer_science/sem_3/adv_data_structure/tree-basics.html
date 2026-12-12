@@ -18,11 +18,15 @@
   <h1>🌲 Tree Basics &amp; Traversals</h1>
   <div class="meta"><span class="chip">⏱ 10 min</span><span class="chip exam">Foundation for Q3 &amp; Q4</span></div>
 
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Node:</b> one box in a tree. An <b>edge</b> is a line connecting two boxes.</li><li><b>Subtree:</b> one node together with everything below it.</li><li><b>Traversal:</b> a rule for visiting every node in a chosen order.</li></ul>
+  </div>
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
-      <li>A <b>tree</b> is a non-linear structure: nodes connected by edges in a <b>hierarchy</b>. There is exactly <b>one path</b> between any two nodes.</li>
+      <li>A <b>tree</b> is boxes (nodes) joined by lines (edges), starting from a top box called the <b>root</b>. There is exactly <b>one route</b> between any two boxes.</li>
       <li>Key words: <b>root</b>, <b>parent</b>, <b>child</b>, <b>leaf</b>, <b>sibling</b>, <b>ancestor</b>, <b>descendant</b>, <b>depth</b>, <b>level</b>, <b>height</b>.</li>
-      <li>A <b>binary tree</b> gives each node at most 2 children. Shapes: <b>full</b>, <b>complete</b>, <b>balanced</b>, <b>skewed</b>.</li>
+      <li>A <b>binary tree</b> gives each node at most 2 children. <b>Perfect</b> means every level is filled; <b>full</b> means each node has 0 or 2 children; <b>complete</b> means the last level fills from the left.</li>
       <li>3 traversals: <b>Pre</b>order = <b>N</b>LR · <b>In</b>order = L<b>N</b>R · <b>Post</b>order = LR<b>N</b>. The name tells you <b>when the Node is visited</b>.</li>
       <li>On an <b>expression tree</b> they give <b>prefix</b>, <b>infix</b> and <b>postfix</b> notation.</li>
     </ul>
@@ -58,19 +62,19 @@
   <h2>Kinds of tree</h2>
   <div class="two">
     <div class="panel"><h4>General tree</h4><p>Any number of children per node. Example: an organisation chart.</p></div>
-    <div class="panel"><h4>Binary tree</h4><p>At most <b>2</b> children per node (left and right). Example: a family tree showing two parents.</p></div>
+    <div class="panel"><h4>Binary tree</h4><p>At most <b>2</b> children per node (left and right). Example: a yes/no decision tree, where each question has at most two answers.</p></div>
   </div>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Full</b>: every level is completely filled. Height h has <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
-    <figure><div class="tree" data-bin="A(B(D,E),C(F,-))"></div><figcaption><b>Complete</b>: full down to level h−1, and the last level is filled <b>from the left</b>.</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Perfect</b>: every level is filled. With height h counted in nodes, it has <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,-))"></div><figcaption><b>Complete</b>: every level except possibly the last is filled; the last fills <b>from the left</b>.</figcaption></figure>
   </div>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="A(B(D,-),C(-,G))"></div><figcaption><b>Not complete</b> (there is a gap on the left of the last level) but still <b>balanced</b>.</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B,C(F,G))"></div><figcaption><b>Full, not complete</b>: each node has either 0 or 2 children, but the bottom level has a gap on the left. It is also balanced.</figcaption></figure>
     <figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption><b>Skewed</b> to the right: depth n − 1. This is the worst case.</figcaption></figure>
   </div>
   <ul>
-    <li><b>Balanced</b>: at <b>every</b> node, the heights of the two subtrees differ by at most 1. That’s exactly the <a href="avl.html">AVL</a> rule.</li>
-    <li>Full ⇒ complete ⇒ balanced (each one implies the next, but not the other way round).</li>
+    <li><b>Balanced (the AVL meaning):</b> at <b>every</b> node, the heights of the two subtrees differ by at most 1. See <a href="avl.html">AVL trees</a>.</li>
+    <li><b>Perfect ⇒ complete and full.</b> Complete trees are balanced, but a full tree does not have to be complete or balanced.</li>
     <li>A complete binary tree can be stored efficiently in an <b>array</b>: the children of index i are at 2i+1 and 2i+2.</li>
   </ul>
 
@@ -110,7 +114,7 @@ void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;ri
   <div class="tbl"><table>
     <tr><th>Traversal</th><th>Gives</th><th>Result</th></tr>
     <tr><td>Preorder</td><td><b>Prefix</b> (operator first)</td><td><code>+ * 5 − 10 3 * + * 8 2 4 6</code></td></tr>
-    <tr><td>Inorder</td><td><b>Infix</b> (normal maths, brackets needed)</td><td><code>5 * 10 − 3 + 8 * 2 + 4 * 6</code></td></tr>
+    <tr><td>Inorder</td><td><b>Infix</b> (normal maths; add brackets to preserve the tree)</td><td><code>(5 * (10 − 3)) + (((8 * 2) + 4) * 6)</code></td></tr>
     <tr><td>Postorder</td><td><b>Postfix</b> (operator last, no brackets needed)</td><td><code>5 10 3 − * 8 2 * 4 + 6 * +</code></td></tr>
   </table></div>
   <p class="player-title">▶ Postorder of the expression tree (gives postfix)</p>
@@ -128,7 +132,7 @@ void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;ri
   <details><summary>Preorder is <code>A B D E C F</code> and inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
     <p>The first preorder item is the root: <b>A</b>. In the inorder list, everything left of A (D B E) is in its left subtree and F C is in its right subtree. Repeat the idea: B is the root of the left part (D on its left, E on its right), and C is the root of the right part with F on its left.</p>
     <div class="tree" data-bin="A(B(D,E),C(F,-))"></div></div></details>
-  <details><summary>How many nodes does a full binary tree of height 4 have?</summary><div class="body"><p><span class="ans">2⁴ − 1 = 15</span> (1 + 2 + 4 + 8).</p></div></details>
+  <details><summary>How many nodes does a perfect binary tree of height 4 have?</summary><div class="body"><p><span class="ans">2⁴ − 1 = 15</span> (1 + 2 + 4 + 8). This formula needs every level filled.</p></div></details>
   <details><summary>Which traversal prints a BST in sorted order?</summary><div class="body"><p><span class="ans">Inorder.</span></p></div></details>
 
   <div class="pager"><a href="np.html"><small>← Previous</small>3 · P &amp; NP</a><a class="next" href="bst.html"><small>Next →</small>5 · Binary Search Tree</a></div>

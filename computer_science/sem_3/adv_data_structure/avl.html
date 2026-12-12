@@ -18,6 +18,10 @@
   <h1>⚖️ AVL Tree</h1>
   <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Exam Q3</span></div>
 
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Balanced:</b> neither side of a node is much taller than the other.</li><li><b>Balance factor (BF):</b> left height minus right height. BF = +2 means the left side is too tall.</li><li><b>Rotation:</b> a small rearrangement that lifts a child above its parent while keeping the keys in search order.</li></ul>
+  </div>
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
       <li>An AVL tree is a <b>BST that keeps itself balanced</b> (named after Adelson-Velskii and Landis).</li>
@@ -97,7 +101,7 @@
   <h2>Why the height stays O(log n)</h2>
   <ul>
     <li>Let N(h) be the <b>fewest</b> nodes an AVL tree of height h can have. Then <b>N(h) = N(h−1) + N(h−2) + 1</b>: a root, one subtree of height h−1 and one of height h−2 (Fibonacci-like).</li>
-    <li>That grows exponentially (N(h) &gt; φʰ, with φ ≈ 1.62), so <b>h &lt; 1.44 log₂n</b>.</li>
+    <li>That grows exponentially (φ ≈ 1.62), so the height grows only as <b>O(log n)</b>. A more precise bound includes an added constant; the simple inequality h &lt; 1.44 log₂n does not hold for very small trees.</li>
     <li>The slides also write this with Fibonacci numbers. If height is counted in <b>edges</b> (one node = height 0), call the minimum S<sub>H</sub>: S₀ = 1, S₁ = 2, S<sub>H</sub> = S<sub>H−1</sub> + S<sub>H−2</sub> + 1, which works out to <b>S<sub>H</sub> = F<sub>H+3</sub> − 1</b> (with F₁ = F₂ = 1).</li>
     <li>So in the worst case an AVL tree is at most about <b>44% taller</b> than a perfect tree, which is still O(log n).</li>
   </ul>

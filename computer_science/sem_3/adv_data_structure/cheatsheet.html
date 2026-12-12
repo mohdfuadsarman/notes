@@ -21,7 +21,7 @@
 
 <main class="wide">
   <h1>⚡ Midsem cheat sheet</h1>
-  <p class="lead">Everything on one page. It prints on about 2 sheets (Ctrl/Cmd + P).</p>
+  <p class="lead">Use this to recall a topic after its “Words first” box and worked example. It prints on about 2 sheets (Ctrl/Cmd + P).</p>
 
   <div class="sheet">
     <div class="panel"><h4>🧱 Data structures</h4><ul>
@@ -44,7 +44,7 @@
     <div class="panel"><h4>🔢 Step counting</h4><ul>
       <li>Simple statement = 1 · <code>}</code> = 0</li>
       <li><code>for (i=a; i&lt;=b; i++)</code> = b − a + 1 · <code>i=0; i&lt;n</code> = n</li>
-      <li><code>i = i*2</code> until n = 1 + log₂n</li>
+      <li><code>while (i&lt;=n) { i=i*2; }</code> from i=1: body runs ⌊log₂n⌋ + 1 times (n ≥ 1)</li>
       <li>Inside a loop: multiply by the loop count</li>
       <li><code>j &lt; i</code> inner loop: n(n−1)/2 · <code>j &lt;= i</code>: n(n+1)/2</li>
       <li>1 + 2 + … + n = <b>n(n+1)/2</b></li>
@@ -71,7 +71,7 @@
     <div class="panel"><h4>🌲 Tree basics</h4><ul>
       <li>Root, parent, child, leaf, sibling, ancestor, descendant, subtree</li>
       <li><b>Depth/level</b> = edges from the root (root = 0) · <b>height</b> = nodes on the longest path (empty = 0)</li>
-      <li><b>Full</b>: all levels filled (2ʰ − 1 nodes) · <b>complete</b>: last level filled from the left · <b>balanced</b>: |h(L) − h(R)| ≤ 1 everywhere</li>
+      <li><b>Perfect</b>: every level filled (2ʰ − 1 nodes) · <b>full</b>: each node has 0 or 2 children · <b>complete</b>: bottom level fills from the left · <b>AVL-balanced</b>: |h(L) − h(R)| ≤ 1 everywhere</li>
       <li><b>Pre</b> = N L R · <b>In</b> = L N R · <b>Post</b> = L R N</li>
       <li>Expression tree: pre → prefix, in → infix, post → postfix · BST inorder = sorted · destroy = postorder</li>
     </ul></div>
@@ -91,7 +91,7 @@
       <li><b>LR</b> → left-rotate the child, then right-rotate the node · <b>RL</b> → right-rotate the child, then left-rotate the node</li>
       <li>Shortcut: the middle value of the 3 nodes becomes the parent</li>
       <li>Insert: 1 rotation is enough · Delete: keep checking <b>up to the root</b>; heavy child BF 0 → single rotation</li>
-      <li>h &lt; 1.44 log₂n → everything is <b>O(log n) worst case</b></li>
+      <li>Height grows as <b>O(log n)</b> → search, insert and delete are <b>O(log n) worst case</b></li>
     </ul></div>
 
     <div class="panel"><h4>🔝 Splay</h4><ul>

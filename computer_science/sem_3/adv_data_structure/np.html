@@ -29,10 +29,14 @@
   <h1>🧩 P, NP, NP-hard, NP-complete &amp; Reducibility</h1>
   <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Chapter 2 · Tutorial 2.1 / 2.3</span></div>
 
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Decision problem:</b> a question whose answer is YES or NO.</li><li><b>Polynomial time:</b> the work grows like n, n² or n³ as the input gets bigger. Here, “quickly” means this kind of growth.</li><li><b>Reduction:</b> changing one problem into another while keeping the YES/NO answer the same.</li></ul>
+  </div>
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
-      <li><b>P</b> = problems we can <b>solve</b> quickly (in polynomial time, like n² or n³).</li>
-      <li><b>NP</b> = problems where a proposed answer can be <b>checked</b> quickly. Every P problem is in NP.</li>
+      <li><b>P</b> = YES/NO problems we can <b>solve</b> in polynomial time, such as work that grows like n² or n³.</li>
+      <li><b>NP</b> = YES/NO problems where a proposed YES answer can be <b>checked</b> in polynomial time. Every P problem is in NP.</li>
       <li><b>Reduction (A ≤ₚ B)</b> = quickly turn any A-question into a B-question with the same answer. Then <b>B is at least as hard as A</b>.</li>
       <li><b>NP-hard</b> = <b>every</b> NP problem reduces to it, so it is at least as hard as everything in NP. It need not be in NP itself.</li>
       <li><b>NP-complete</b> = in NP <b>and</b> NP-hard: the hardest problems inside NP. Solve <b>one</b> of them quickly and you have solved <b>all</b> of NP.</li>
@@ -50,7 +54,7 @@
   <h2>Decision problems: why NP talks about YES/NO</h2>
   <p>The classes are defined for <b>decision problems</b>, which have a YES/NO answer.</p>
   <div class="two">
-    <div class="panel"><h4>Optimisation version</h4><p>“What is the <b>shortest</b> tour through all cities?”</p><p>Even if someone hands you a tour, you can’t quickly confirm it’s the <i>shortest</i>, because you would have to compare it with every other tour.</p></div>
+    <div class="panel"><h4>Optimisation version</h4><p>“What is the <b>shortest</b> tour through all cities?”</p><p>A proposed tour is easy to measure. The difficult part is proving that <b>no shorter tour exists</b>; no polynomial-time method is known for the general problem.</p></div>
     <div class="panel"><h4>Decision version</h4><p>“Is there a tour of total length <b>≤ K</b>?”</p><p>If someone hands you a tour, checking it is easy: confirm it visits every city once, add up the costs, compare with K. That check is polynomial ✔</p></div>
   </div>
 
@@ -60,14 +64,14 @@
     <tr><th>Tour</th><th>Total cost</th></tr>
     <tr><td>A B C D E A</td><td>13</td></tr>
     <tr><td>A B D C E A</td><td>11</td></tr>
-    <tr><td>A B E D C A</td><td><b>9</b> (the best)</td></tr>
+    <tr><td>A B E D C A</td><td><b>9</b> (shortest of these examples)</td></tr>
   </table></div>
-  <p>Finding the best tour means trying up to (n−1)!/2 tours, which explodes quickly. The decision version (“is there a tour ≤ 9?”) is in <b>NP</b>, because a YES answer comes with a tour you can check in polynomial time.</p>
+  <p>Brute force may try up to (n−1)!/2 tours, which explodes quickly. The decision version (“is there a tour ≤ 9?”) is in <b>NP</b>, because a YES answer comes with a tour you can check in polynomial time.</p>
 
   <h2>P and NP</h2>
   <div class="tbl"><table>
     <tr><th>Class</th><th>Plain meaning</th><th>Formal idea from the slides</th><th>Examples</th></tr>
-    <tr><td><b>P</b></td><td>Can be <b>solved</b> in polynomial time</td><td>A normal (deterministic) computer solves it in O(nᵏ)</td><td>Sorting, searching, shortest path, BST and AVL operations</td></tr>
+    <tr><td><b>P</b></td><td>A YES/NO question can be <b>solved</b> in polynomial time</td><td>A normal (deterministic) computer solves it in O(nᵏ)</td><td>“Is this value in the list?” and “Is there a route shorter than K?” when routes are found by a polynomial shortest-path algorithm</td></tr>
     <tr><td><b>NP</b></td><td>A YES answer can be <b>verified</b> in polynomial time</td><td>A <b>non-deterministic</b> machine solves it in polynomial time by “guessing” the right answer, then checking it</td><td>Everything in P, plus TSP-decision, SAT, Hamiltonian cycle, …</td></tr>
   </table></div>
   <div class="box mem"><span class="t">🧠 NP does NOT mean “not polynomial”</span>NP stands for <b>N</b>on-deterministic <b>P</b>olynomial time. The slides’ picture: a magic computer that <b>guesses</b> the correct answer (or checks all answers in parallel), then <b>checks</b> it in polynomial time. If you couldn’t check a guess quickly, there’s no hope of solving the problem quickly either.</div>
@@ -151,7 +155,7 @@
   <details><summary>A ≤ₚ B and B is in P. What do we learn about A?</summary><div class="body"><p><span class="ans">A is in P too.</span> Translate A into B (polynomial) and solve B (polynomial). Polynomial + polynomial = polynomial.</p></div></details>
   <details><summary>A ≤ₚ B and A is NP-complete. What do we learn about B?</summary><div class="body"><p><span class="ans">B is NP-hard.</span> If B is also in NP, it is NP-complete.</p></div></details>
   <details><summary>What is the difference between NP-hard and NP-complete?</summary><div class="body"><p><span class="ans">NP-complete = NP-hard + in NP.</span> An NP-hard problem need not be in NP: the Halting problem is NP-hard but undecidable.</p></div></details>
-  <details><summary>Why is the optimisation version of TSP not (known to be) in NP?</summary><div class="body"><p>Given a tour, you can’t check in polynomial time that it is the <b>shortest</b>: that would need comparing it against all other tours. The decision version (“≤ K?”) <b>can</b> be checked quickly.</p></div></details>
+  <details><summary>Why do we use the decision version of TSP when discussing NP?</summary><div class="body"><p>NP is defined for <b>YES/NO questions</b>. For “Is there a tour of length ≤ K?”, a tour is a short proof of YES: check its route and length. For “What is the shortest tour?”, measuring one tour does not prove that no better tour exists.</p></div></details>
 
   <div class="pager"><a href="complexity.html"><small>← Previous</small>2 · Complexity</a><a class="next" href="tree-basics.html"><small>Next →</small>4 · Tree Basics</a></div>
 </main>

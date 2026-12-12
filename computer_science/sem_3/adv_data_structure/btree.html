@@ -18,10 +18,14 @@
   <h1>📦 B-Tree</h1>
   <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Exam Q4</span></div>
 
+  <div class="box mem"><span class="t">🗣️ Words first</span>
+    <ul><li><b>Key:</b> a value such as 20. A <b>node</b> is one box that can hold several sorted keys, such as [10 20].</li><li><b>Leaf:</b> a bottom box with no children. <b>Order m:</b> the maximum number of children; order 5 allows up to 5 children and 4 keys in one box.</li><li><b>Sibling:</b> another box with the same parent. <b>Overflow</b> means too many keys; <b>underflow</b> means too few. <b>⌈x⌉</b> means round x up.</li></ul>
+  </div>
+
   <div class="box tldr"><span class="t">TL;DR</span>
     <ul>
-      <li>A B-tree is a <b>multiway search tree</b> with fat nodes holding many keys. It is built for <b>disks</b>: fewer levels means fewer slow disk reads.</li>
-      <li><b>Order m:</b> each node has at most <b>m − 1 keys</b> (m children), and at least <b>⌈m/2⌉ − 1 keys</b> (except the root). <b>All leaves are on the same level.</b></li>
+      <li>A B-tree is a search tree whose nodes can hold <b>several keys</b> and have <b>several children</b>. Fewer levels mean fewer reads from storage.</li>
+      <li><b>Order m:</b> each node has at most <b>m − 1 keys</b> (and an internal node has at most m children). Except for the root, it needs at least <b>⌈m/2⌉ − 1 keys</b>. <b>All leaves are on the same level.</b></li>
       <li><b>Insert</b> into a leaf. If it gets too full (m keys), <b>split</b> it and push the <b>middle key up</b>. That can repeat upward, and the tree grows from the <b>top</b>.</li>
       <li><b>Delete:</b> if a node gets too empty, <b>borrow</b> from a sibling through the parent. If no sibling has a spare key, <b>merge</b> with a sibling, pulling a parent key down.</li>
       <li>Max keys in a tree of order m and height h = <b>m<sup>h+1</sup> − 1</b>.</li>
@@ -31,13 +35,13 @@
   <h2>Why B-trees?</h2>
   <ul>
     <li>One disk access (≈ 8 ms) takes as long as about <b>200,000 instructions</b>, so it is worth doing a lot of work to avoid one.</li>
-    <li>A binary tree of 20 million records is about <b>25 levels</b> deep, which means about 25 disk reads.</li>
-    <li>Solution: <b>more branches → less height</b>. A B-tree of order 101 and height 3 holds about <b>100 million</b> keys, and any one is reached in 3 disk reads.</li>
+    <li>A well-balanced binary tree of 20 million records needs about <b>25 levels</b>, which can mean about 25 disk reads.</li>
+    <li>Solution: <b>more branches → fewer levels</b>. A completely filled B-tree of order 101 and height 3 (4 levels) holds about <b>100 million</b> keys, and a search needs at most 4 node visits.</li>
   </ul>
 
   <h2>The rules (order m)</h2>
   <ol>
-    <li>A node with k keys has <b>k + 1 children</b>, and the keys split the children like a search tree.</li>
+    <li>An <b>internal node</b> with k keys has <b>k + 1 children</b>; a <b>leaf</b> has none. The keys tell you which child to follow.</li>
     <li><b>All leaves are on the same level</b>, so the tree is always balanced.</li>
     <li>Every non-root internal node has at least <b>⌈m/2⌉ children</b>.</li>
     <li>The root is either a leaf or has <b>2 to m children</b>.</li>
