@@ -20,36 +20,36 @@
   <div class="meta"><span class="chip">⏱ 10 min</span><span class="chip exam">Foundation for Q3 &amp; Q4</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Node:</b> one box in a tree. An <b>edge</b> is a line connecting two boxes.</li><li><b>Subtree:</b> one node together with everything below it.</li><li><b>Traversal:</b> a rule for visiting every node in a chosen order.</li></ul>
+    <ul><li>A <b>node</b> is one box in a tree, and an <b>edge</b> is a line connecting two nodes.</li><li>A <b>subtree</b> contains one node and every node below it.</li><li>A <b>traversal</b> is a rule that tells you the order in which to visit the nodes.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does inorder give sorted BST keys?</h2>
-    <p><b>Inorder</b> visits left, then the node, then right. A BST keeps smaller keys on the left and larger keys on the right.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><p>Visit 10 → 20 → 30. The numbers come out in order.</p></div>
-    <details class="study-try"><summary>Try it: for a tree with root 5, left child 2 and right child 8, what does inorder print?</summary><div class="body"><p><b>2, 5, 8.</b> Visit the left child first, then the root, then the right child.</p></div></details>
+    <p>An <b>inorder traversal</b> visits the left subtree, then the current node, and then the right subtree. In a BST, every key in the left subtree is smaller than the current key, and every key in the right subtree is larger. Visiting in that order therefore prints the keys from smallest to largest.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><p>First visit 10 on the left, then 20 at the root, and finally 30 on the right. The output is 10, 20, 30, which is sorted.</p></div>
+    <details class="study-try"><summary>Try it: for a tree with root 5, left child 2 and right child 8, what does inorder print?</summary><div class="body"><p><b>Inorder prints 2, 5, 8.</b> It visits the left child first, the root second, and the right child last.</p></div></details>
     <p class="study-next">Next: follow the <a href="#traversals">three traversal rules</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>A <b>tree</b> is boxes (nodes) joined by lines (edges), starting from a top box called the <b>root</b>. There is exactly <b>one route</b> between any two boxes.</li>
-      <li>Key words: <b>root</b>, <b>parent</b>, <b>child</b>, <b>leaf</b>, <b>sibling</b>, <b>ancestor</b>, <b>descendant</b>, <b>depth</b>, <b>level</b>, <b>height</b>.</li>
-      <li>A <b>binary tree</b> gives each node at most 2 children. <b>Perfect</b> means every level is filled; <b>full</b> means each node has 0 or 2 children; <b>complete</b> means the last level fills from the left.</li>
-      <li>3 traversals: <b>Pre</b>order = <b>N</b>LR · <b>In</b>order = L<b>N</b>R · <b>Post</b>order = LR<b>N</b>. The name tells you <b>when the Node is visited</b>.</li>
-      <li>On an <b>expression tree</b> they give <b>prefix</b>, <b>infix</b> and <b>postfix</b> notation.</li>
+      <li>The top node is the <b>root</b>, and a node with no children is a <b>leaf</b>. The picture below explains the other family words, including parent, child, sibling, ancestor, and descendant.</li>
+      <li>In a <b>binary tree</b>, each node has at most two children. A <b>perfect</b> tree fills every level. A <b>full</b> tree gives every node either zero or two children. A <b>complete</b> tree fills each level from left to right, with only the last level allowed to be unfinished.</li>
+      <li>In <b>preorder</b>, you visit the node before its left and right subtrees. In <b>inorder</b>, you visit it between those subtrees. In <b>postorder</b>, you visit it after both subtrees.</li>
+      <li>On an <b>expression tree</b>, these three traversal orders produce the prefix, infix, and postfix ways of writing the expression.</li>
     </ul>
   </div>
   </div></details>
 
   <h2>What is a tree?</h2>
   <ul>
-    <li>A collection of <b>nodes</b> and <b>edges</b>. It can be empty. Otherwise it has a <b>root</b> plus zero or more subtrees.</li>
+    <li>A tree contains <b>nodes</b> connected by <b>edges</b>. A non-empty tree has one top node called the <b>root</b>, with subtrees below it.</li>
     <li>There is exactly <b>one path</b> between any two nodes. If there are two, it’s a graph, not a tree.</li>
-    <li>Uses: organisation charts, family trees, folders, algebraic formulas like (1+2)*3, AI decision-making.</li>
+    <li>You can use a tree to represent an organisation chart, folders, or the parts of an expression such as (1+2)*3.</li>
   </ul>
 
   <h2>Terminology on one picture</h2>
@@ -74,8 +74,8 @@
 
   <h2>Kinds of tree</h2>
   <div class="two">
-    <div class="panel"><h4>General tree</h4><p>Any number of children per node. Example: an organisation chart.</p></div>
-    <div class="panel"><h4>Binary tree</h4><p>At most <b>2</b> children per node (left and right). Example: a yes/no decision tree, where each question has at most two answers.</p></div>
+    <div class="panel"><h4>General tree</h4><p>In a general tree, each node can have any number of children. An organisation chart is one example.</p></div>
+    <div class="panel"><h4>Binary tree</h4><p>In a binary tree, each node can have at most <b>two</b> children, called left and right. A yes/no decision tree is one example because each question has at most two answers.</p></div>
   </div>
   <div class="tree-row">
     <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Perfect</b>: every level is filled. With height h counted in nodes, it has <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
@@ -97,7 +97,7 @@
   <div class="box mem"><span class="t">🧠 Fast trick for doing it by hand</span>Draw a line that walks around the outside of the tree, starting left of the root. Each node is visited at a different moment:
     <b>pre</b>order when you pass its <b>left</b> side, <b>in</b>order when you pass <b>underneath</b> it, and <b>post</b>order when you pass its <b>right</b> side.</div>
 
-  <p>The lecture tree:</p>
+  <p>Use this tree from the lecture to compare the three traversal orders:</p>
   <div class="tree" data-bin="A(B(C,F(D,E)),G)"></div>
   <div class="tbl"><table>
     <tr><th>Traversal</th><th>Result</th></tr>

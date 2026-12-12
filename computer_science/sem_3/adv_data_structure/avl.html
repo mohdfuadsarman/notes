@@ -20,27 +20,27 @@
   <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Exam Q3</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Balanced:</b> neither side of a node is much taller than the other.</li><li><b>Balance factor (BF):</b> left height minus right height. BF = +2 means the left side is too tall.</li><li><b>Rotation:</b> a small rearrangement that lifts a child above its parent while keeping the keys in search order.</li></ul>
+    <ul><li>A node is <b>balanced</b> when neither of its two sides is more than one level taller than the other.</li><li>The <b>balance factor (BF)</b> is the left subtree's height minus the right subtree's height. A BF of +2 means the left side is two levels taller.</li><li>A <b>rotation</b> rearranges a few connected nodes to shorten the taller side while preserving the BST search order.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does an AVL tree rotate?</h2>
-    <p>A rotation shortens an overgrown side while preserving the BST order.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: a long left chain</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 in the middle</figcaption></figure></div><p>10 is still left of 20, and 30 is still right. The longest path is shorter.</p></div>
-    <details class="study-try"><summary>Try it: insert 10, 20, 30. Which key should end up in the middle?</summary><div class="body"><p><b>20.</b> A left rotation makes 20 the root, with 10 on its left and 30 on its right.</p></div></details>
+    <p>An AVL tree rotates when one side of a node becomes too tall. The rotation makes the tree shorter without breaking the rule that smaller keys belong on the left and larger keys belong on the right.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: 30, 20, and 10 form a long left chain.</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 becomes the root.</figcaption></figure></div><p>The rotation moves 20 above 30. Key 10 is still to the left of 20, and key 30 is still to the right. The longest path is now shorter, so searching needs fewer steps.</p></div>
+    <details class="study-try"><summary>Try it: insert 10, 20, 30. Which key should end up in the middle?</summary><div class="body"><p><b>Key 20 should become the root.</b> The three keys form a long right chain. A left rotation places 20 between 10 and 30, keeps them in search order, and shortens the longest path.</p></div></details>
     <p class="study-next">Next: see <a href="#cases">the four rotation cases</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>An AVL tree is a <b>BST that keeps itself balanced</b> (named after Adelson-Velskii and Landis).</li>
-      <li><b>Balance factor (BF) = height(left) − height(right)</b>. Every node must have BF <b>−1, 0 or +1</b>.</li>
-      <li>Insert or delete like a normal BST, then <b>walk back up</b>. At the first node with BF = ±2, <b>rotate</b>.</li>
-      <li><b>LL or RR</b> (a straight line) → <b>single rotation</b>. <b>LR or RL</b> (a zig-zag) → <b>double rotation</b>.</li>
-      <li>The height is always <b>O(log n)</b>, so search, insert and delete are all <b>O(log n) worst case</b>.</li>
+      <li>A node's <b>balance factor</b> is its left height minus its right height. In an AVL tree, each node's factor must be <b>−1, 0, or +1</b>.</li>
+      <li>Insert or delete as you would in a BST, then check the nodes on the path back toward the root. If a node's factor becomes +2 or −2, use rotations to restore its balance.</li>
+      <li>If the new path bends in the same direction twice, the case is <b>LL or RR</b> and one rotation fixes it. If the path changes direction, the case is <b>LR or RL</b> and two rotations fix it.</li>
+      <li>Because AVL rotations keep the tree's height proportional to <b>log n</b>, searching, inserting, and deleting each take <b>O(log n)</b> time even in the worst case.</li>
     </ul>
   </div>
   </div></details>
@@ -73,13 +73,13 @@
   <div class="box mem"><span class="t">🧠 Shortcut for every case</span>Take the 3 nodes involved (bad node, child, grandchild) and sort them. The <b>middle value becomes the new parent</b>, the smallest goes on its left and the largest on its right. The leftover subtrees keep their inorder positions.</div>
   <div class="box ok"><span class="t">Why rotate instead of moving keys at random?</span>Insert 30, 20, 10: the three nodes make a left-leaning chain. A right rotation puts <b>20 in the middle</b>, with 10 left and 30 right. The search order is still correct, and the longest path is shorter. A bend such as 30, 10, 20 needs two rotations to put 20 in the middle.</div>
 
-  <p class="player-title">▶ LL: insert 3, 2, 1</p>
+  <p class="player-title">▶ Insert 3, 2, and 1. Their left-left path needs one right rotation.</p>
   <div data-player data-type="avl" data-ops="insert 3 2 1"></div>
-  <p class="player-title">▶ RR: insert 1, 2, 3</p>
+  <p class="player-title">▶ Insert 1, 2, and 3. Their right-right path needs one left rotation.</p>
   <div data-player data-type="avl" data-ops="insert 1 2 3"></div>
-  <p class="player-title">▶ LR: insert 3, 1, 2</p>
+  <p class="player-title">▶ Insert 3, 1, and 2. Their left-right path needs two rotations.</p>
   <div data-player data-type="avl" data-ops="insert 3 1 2"></div>
-  <p class="player-title">▶ RL: insert 1, 3, 2</p>
+  <p class="player-title">▶ Insert 1, 3, and 2. Their right-left path needs two rotations.</p>
   <div data-player data-type="avl" data-ops="insert 1 3 2"></div>
 
   <h3>The general picture (with subtrees)</h3>
@@ -106,9 +106,9 @@
 
   <h3>Past-year Q3(d): the starting tree</h3>
   <div class="tree" data-bin="78(61(54,62),89)" data-bf></div>
-  <p class="player-title">▶ (i) Insert 68 → LR case → double rotation</p>
+  <p class="player-title">▶ Insert 68. It makes a left-right path below 78, so a double rotation restores balance.</p>
   <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="insert 68"></div>
-  <p class="player-title">▶ (ii) Delete 78 → successor 89 → node 89 becomes unbalanced → single rotation</p>
+  <p class="player-title">▶ Delete 78 and replace it with its successor, 89. The new root becomes too heavy on the left, so rotate it right once.</p>
   <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="delete 78"></div>
 
   <h3>Lecture exercise: delete 60, 55, 50, 40</h3>

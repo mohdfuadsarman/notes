@@ -20,27 +20,27 @@
   <div class="meta"><span class="chip">⏱ 10 min</span><span class="chip exam">Exam Q4</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Splay:</b> move one node to the root through rotations.</li><li><b>Zig:</b> one rotation. <b>Zig-zig</b> and <b>zig-zag</b> use two rotations; the shape tells you which.</li><li><b>Amortized:</b> the cost across many operations. One search can be slow even when the sequence is efficient overall.</li></ul>
+    <ul><li>To <b>splay</b> a node means to move it to the root using rotations.</li><li>A <b>zig</b> move uses one rotation. <b>Zig-zig</b> and <b>zig-zag</b> use two rotations; you choose between them by looking at whether the path to the node is straight or bends.</li><li><b>Amortized cost</b> describes the cost per operation across a whole sequence. One search can still be slow even when the sequence has a low average cost.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why move a searched key to the root?</h2>
-    <p>If you use the same key again soon, it will be at the top.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="C(B(A,-),D)"></div><figcaption>Before: A is deep</figcaption></figure><figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption>After splaying A: A is the root</figcaption></figure></div></div>
-    <details class="study-try"><summary>Try it: if you search for A again immediately, how many nodes do you check?</summary><div class="body"><p><b>One.</b> A is now the root. Repeated accesses can be cheap, although the first access may be slow.</p></div></details>
+    <p>A splay tree moves each accessed key to the root. If you use that key again soon, the next search can find it immediately.</p>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="C(B(A,-),D)"></div><figcaption>Before the search, A is two edges below the root.</figcaption></figure><figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption>After splaying A, it becomes the root.</figcaption></figure></div><p>The first search must travel down to A. The rotations then move A to the top, so a second search for A starts and ends at the root.</p></div>
+    <details class="study-try"><summary>Try it: if you search for A again immediately, how many nodes do you check?</summary><div class="body"><p><b>You check just one node.</b> A is now the root, so the second search finds it on its first comparison. The first search may have been slow because A started deeper in the tree.</p></div></details>
     <p class="study-next">Next: step through <a href="#moves">the three moves</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>A splay tree is a <b>plain BST</b> with one habit: <b>every node you touch is rotated up to the root</b>. That is called <b>splaying</b>.</li>
-      <li>There are 3 moves, chosen by where x is: <b>zig</b> (x’s parent is the root), <b>zig-zig</b> (a straight line, /// or \\\), <b>zig-zag</b> (a bend, &lt; or &gt;).</li>
-      <li><b>Zig-zig:</b> rotate the <b>grandparent first</b>, then the parent. <b>Zig-zag:</b> rotate the <b>parent first</b>, then the grandparent.</li>
-      <li>There is no balance info and no guarantee per operation (one operation can be O(n)), but it is <b>O(log n) amortized</b>.</li>
-      <li>Great when the same items are used again and again (the <b>90-10 rule</b>).</li>
+      <li>Choose a <b>zig</b> move when the node's parent is the root. Choose <b>zig-zig</b> when the node, its parent, and its grandparent form a straight path. Choose <b>zig-zag</b> when that path bends.</li>
+      <li>For <b>zig-zig</b>, rotate the grandparent first and then the parent. For <b>zig-zag</b>, rotate the parent first and then the grandparent.</li>
+      <li>A splay tree stores no balance information. One operation can take <b>O(n)</b> time, but the cost per operation over a long sequence is <b>O(log n) amortized</b>.</li>
+      <li>Splaying is useful when you access the same few items repeatedly, because recently used items are likely to stay near the root.</li>
     </ul>
   </div>
   </div></details>
@@ -63,11 +63,11 @@
   <div class="box trap"><span class="t">⚠️ The #1 mistake</span>In <b>zig-zig</b> you rotate the <b>grandparent first</b>. If you rotate the parent first (x up twice), you get a different and wrong tree.</div>
   <div class="box ok"><span class="t">Why is the order different?</span>In a straight line, rotating the grandparent first moves the whole three-node chain into the splay shape before x rises again. In a bend, rotating the parent first straightens the bend; the grandparent rotation then lifts x. Predict the shape after the <b>first</b> rotation before pressing Next.</div>
 
-  <p class="player-title">▶ Zig: access A (its parent B is the root)</p>
+  <p class="player-title">▶ Search for A. Because its parent B is the root, one zig rotation moves A to the root.</p>
   <div data-player data-type="splay" data-init="B(A,C)" data-ops="search A"></div>
-  <p class="player-title">▶ Zig-zig: access A (A-B-C form a straight line)</p>
+  <p class="player-title">▶ Search for A. The path C → B → A is straight, so move A up with zig-zig rotations.</p>
   <div data-player data-type="splay" data-init="C(B(A,-),D)" data-ops="search A"></div>
-  <p class="player-title">▶ Zig-zag: access B (A-B form a bend under C)</p>
+  <p class="player-title">▶ Search for B. The path C → A → B bends, so move B up with zig-zag rotations.</p>
   <div data-player data-type="splay" data-init="C(A(-,B),D)" data-ops="search B"></div>
 
   <h2>When to splay what</h2>
@@ -81,11 +81,11 @@
 
   <h2>Past-year Q4: the starting tree</h2>
   <div class="tree" data-bin="C(B(A,-),I(G,J(-,K)))"></div>
-  <p class="player-title">▶ (i) Insert H → zig-zag, then zig</p>
+  <p class="player-title">▶ Insert H as a BST leaf, then use zig-zag and zig rotations to move it to the root.</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="insert H"></div>
-  <p class="player-title">▶ (ii) Access A → one zig-zig</p>
+  <p class="player-title">▶ Search for A, then use zig-zig because the path C → B → A is straight.</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="search A"></div>
-  <p class="player-title">▶ (iii) Delete J → K moves up, then splay the parent I</p>
+  <p class="player-title">▶ Delete J by connecting its child K to I, then splay I, which was J's parent.</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="delete J"></div>
   <details><summary>Another delete method you may see</summary><div class="body">
     <p>Some books splay J to the root <b>first</b>, remove it, then join the two halves by splaying the <b>largest key of the left half</b> to its top and hanging the right half under it. For this question it gives the <b>same answer</b>: I at the root, C(B(A), G) on the left and K on the right.</p></div></details>

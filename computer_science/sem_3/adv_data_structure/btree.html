@@ -20,27 +20,27 @@
   <div class="meta"><span class="chip">⏱ 12 min</span><span class="chip exam">Exam Q4</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Key:</b> a value such as 20. A <b>node</b> is one box that can hold several sorted keys, such as [10 20].</li><li><b>Leaf:</b> a bottom box with no children. <b>Order m:</b> the maximum number of children; order 5 allows up to 5 children and 4 keys in one box.</li><li><b>Sibling:</b> another box with the same parent. <b>Overflow</b> means too many keys; <b>underflow</b> means too few. <b>⌈x⌉</b> means round x up.</li></ul>
+    <ul><li>A <b>key</b> is a value such as 20. In a B-tree, one <b>node</b> is a box that can hold several sorted keys, such as [10 20].</li><li>A <b>leaf</b> is a bottom node with no children. The tree's <b>order m</b> is the largest number of children a node can have. For example, an order-5 node can have up to five children and four keys.</li><li>A <b>sibling</b> is another node with the same parent. <b>Overflow</b> means that a node has too many keys, while <b>underflow</b> means that it has too few. The symbol <b>⌈x⌉</b> tells you to round x up.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does a B-tree push the middle key up?</h2>
-    <p>The middle key separates the smaller keys from the larger ones and leaves both new boxes with enough keys.</p>
-    <div class="study-example"><span class="study-label">See it</span><p>Order 5 allows 4 keys per box. After inserting 25, <code>[10 20 25 30 40]</code> has 5 keys and must split:</p><div class="tree" data-btree="[25]([10 20],[30 40])" data-order="5"></div><p>Both bottom boxes now have 2 keys, the required minimum.</p></div>
-    <details class="study-try"><summary>Try it: an order-3 box becomes [10 20 30]. Which key goes up?</summary><div class="body"><p><b>20.</b> The new children hold [10] and [30]. Each has the order-3 minimum of one key.</p></div></details>
+    <p>When a node overflows, the B-tree splits it into two nodes. Moving the middle key up keeps the smaller keys together on the left and the larger keys together on the right.</p>
+    <div class="study-example"><span class="study-label">See it</span><p>In an order-5 tree, a node can hold at most four keys. After you insert 25, the node <code>[10 20 25 30 40]</code> has five keys, so it must split:</p><div class="tree" data-btree="[25]([10 20],[30 40])" data-order="5"></div><p>The middle key, 25, moves up to the parent. The new left node holds [10 20], and the new right node holds [30 40]. Both have the required minimum of two keys.</p></div>
+    <details class="study-try"><summary>Try it: an order-3 box becomes [10 20 30]. Which key goes up?</summary><div class="body"><p><b>Key 20 goes up.</b> It separates the smaller key 10 from the larger key 30. The two new child nodes hold [10] and [30], so each has the one key required in an order-3 tree.</p></div></details>
     <p class="study-next">Next: follow <a href="#insertion">insertion step by step</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>A B-tree is a search tree whose nodes can hold <b>several keys</b> and have <b>several children</b>. Fewer levels mean fewer reads from storage.</li>
-      <li><b>Order m:</b> each node has at most <b>m − 1 keys</b> (and an internal node has at most m children). Except for the root, it needs at least <b>⌈m/2⌉ − 1 keys</b>. <b>All leaves are on the same level.</b></li>
-      <li><b>Insert</b> into a leaf. If it gets too full (m keys), <b>split</b> it and push the <b>middle key up</b>. That can repeat upward, and the tree grows from the <b>top</b>.</li>
-      <li><b>Delete:</b> if a node gets too empty, <b>borrow</b> from a sibling through the parent. If no sibling has a spare key, <b>merge</b> with a sibling, pulling a parent key down.</li>
-      <li>Max keys in a tree of order m and height h = <b>m<sup>h+1</sup> − 1</b>.</li>
+      <li>In a tree of <b>order m</b>, a node can hold at most <b>m − 1 keys</b> and an internal node can have at most m children. Except for the root, a node must hold at least <b>⌈m/2⌉ − 1 keys</b>. Every leaf is at the same level.</li>
+      <li>To <b>insert</b>, find the correct leaf and place the new key there. If that leaf now has m keys, split it and move the middle key up. The split can continue toward the root, so the tree gains a level at the top.</li>
+      <li>To <b>delete</b>, remove the key and check whether its node has too few keys. If a sibling has a spare key, move a key through the parent to <b>borrow</b> from that sibling. Otherwise, combine the node with a sibling and pull a parent key down to <b>merge</b> them.</li>
+      <li>If an order-m tree has height h measured in edges, its maximum number of keys is <b>m<sup>h+1</sup> − 1</b>.</li>
     </ul>
   </div>
   </div></details>
@@ -49,7 +49,7 @@
   <ul>
     <li>One disk access (≈ 8 ms) takes as long as about <b>200,000 instructions</b>, so it is worth doing a lot of work to avoid one.</li>
     <li>A well-balanced binary tree of 20 million records needs about <b>25 levels</b>, which can mean about 25 disk reads.</li>
-    <li>Solution: <b>more branches → fewer levels</b>. A completely filled B-tree of order 101 and height 3 (4 levels) holds about <b>100 million</b> keys, and a search needs at most 4 node visits.</li>
+    <li>A B-tree allows more children per node, so it needs fewer levels to hold the same number of records. For example, a completely filled order-101 B-tree with four levels holds about <b>100 million</b> keys, and a search visits at most four nodes.</li>
   </ul>
 
   <h2>The rules (order m)</h2>
@@ -79,9 +79,9 @@
   <div class="box ok"><span class="t">Why push the middle key up?</span>In an order-5 tree, inserting 25 into [10 20 30 40] makes [10 20 25 30 40], which is too full. Put <b>25</b> in the parent: [10 20] stays left and [30 40] stays right. Both new boxes have the required minimum of 2 keys, and the parent key separates their ranges.</div>
   <div class="box mem"><span class="t">🧠 Remember</span>B-trees grow at the <b>top</b> (the root splits), never at the bottom. That is why the leaves always stay on the same level.</div>
 
-  <p class="player-title">▶ Past year Q4(a): order 3, insert 1 to 15</p>
+  <p class="player-title">▶ Insert 1 through 15 into an order-3 tree. Split a node whenever it reaches three keys.</p>
   <div data-player data-type="btree" data-order="3" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div>
-  <p class="player-title">▶ Past year Q4(b): order 5, insert 1 to 15</p>
+  <p class="player-title">▶ Insert 1 through 15 into an order-5 tree. Split a node whenever it reaches five keys.</p>
   <div data-player data-type="btree" data-order="5" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div>
   <details class="study-optional"><summary>Extra practice: long order-5 insertion sequence</summary><div class="body">
   <p class="player-title">▶ Lecture example: order 5, insert 1 12 8 2 25 6 14 28 17 7 52 16 48 68 3 26 29 53 55 45</p>
@@ -89,9 +89,9 @@
   </div></details>
 
   <h2>Deletion</h2>
-  <p>First get the key out:</p>
+  <p>First remove the key. The method depends on whether the key is in a leaf or an internal node:</p>
   <ul>
-    <li><b>Key in a leaf:</b> remove it.</li>
+    <li>If the key is in a <b>leaf</b>, remove it from that node.</li>
     <li><b>Key in an internal node:</b> replace it with its <b>predecessor</b> (largest key in the left subtree) or <b>successor</b> (smallest key in the right subtree). That key is always in a leaf, so you remove it from the leaf. Pick whichever leaf has a <b>spare key</b>.</li>
   </ul>
   <p>Then, if a node now has <b>fewer than the minimum</b> keys (<b>underflow</b>), fix it:</p>
@@ -104,12 +104,12 @@
   </table></div>
   <div class="box ok"><span class="t">Why borrow through the parent or merge?</span>The parent key sits between two siblings’ key ranges. If a sibling has an extra key, moving one key <b>through the parent</b> fills the short box without breaking sorted order. If neither has an extra, combine both boxes with the separating parent key. Then check whether the parent has become too empty.</div>
 
-  <p class="player-title">▶ Lecture: order 5, delete 2 (#1), 52 (#2), 72 (#4 merge), 22 (#3 borrow)</p>
+  <p class="player-title">▶ In this order-5 example, delete 2, 52, 72, and 22. Watch for a simple removal, an internal-key replacement, a merge, and a borrow.</p>
   <div data-player data-type="btree" data-order="5" data-init="[12 29 52]([2 7 9],[15 22],[31 43],[56 69 72])" data-ops="delete 2 52 72 22"></div>
 
-  <p class="player-title">▶ Past year Q4(c): delete 12 from the order-3 tree (the merges cascade up to the root)</p>
+  <p class="player-title">▶ Delete 12 from the order-3 tree. Watch how merges can continue all the way to the root.</p>
   <div data-player data-type="btree" data-order="3" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 12"></div>
-  <p class="player-title">▶ Past year Q4(d): delete 4 from the order-5 tree</p>
+  <p class="player-title">▶ Delete 4 from the order-5 tree. Its leaf underflows, so the tree merges two leaves.</p>
   <div data-player data-type="btree" data-order="5" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 4"></div>
 
   <h2>Maximum number of keys: m<sup>h+1</sup> − 1</h2>

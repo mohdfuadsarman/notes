@@ -19,27 +19,27 @@
   <div class="meta"><span class="chip">⏱ 15 min quick route · longer for the full page</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Input size n:</b> how many items the algorithm handles. For a list of 100 names, n = 100.</li><li><b>Complexity:</b> how the amount of work changes when n grows.</li><li><b>log₂n:</b> roughly how many times you can halve n to reach 1. For 8 items: 8 → 4 → 2 → 1, so log₂8 = 3.</li></ul>
+    <ul><li>The <b>input size n</b> is the number of items an algorithm handles. If it searches a list of 100 names, n is 100.</li><li><b>Complexity</b> describes how the amount of work changes as n grows.</li><li><b>log₂n</b> counts how many times you can halve n before reaching 1. Starting with 8, you halve it three times: 8 → 4 → 2 → 1. Therefore, log₂8 is 3.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why do two full loops give O(n²)?</h2>
-    <p>For <b>each</b> outer step, the inner loop does all its steps again.</p>
-    <div class="study-example"><span class="study-label">See it</span>With 3 outer steps and 3 inner steps each: <code>3 + 3 + 3 = 9</code>. With n of each: <code>n × n = n²</code>.</div>
-    <details class="study-try"><summary>Try it: the outer loop runs 4 times and the inner loop runs 4 times each time. How many inner runs?</summary><div class="body"><p><b>16.</b> Add 4 + 4 + 4 + 4, or multiply 4 × 4. If the inner count changed each pass, you would add those actual counts instead.</p></div></details>
+    <p>Each time the outer loop runs, the inner loop runs from start to finish. That is why you multiply their run counts.</p>
+    <div class="study-example"><span class="study-label">See it</span><p>Suppose the outer loop runs 3 times. If the inner loop runs 3 times on each outer pass, it runs <code>3 + 3 + 3 = 9</code> times altogether. When both loops run n times, the inner work happens <code>n × n = n²</code> times.</p></div>
+    <details class="study-try"><summary>Try it: the outer loop runs 4 times and the inner loop runs 4 times each time. How many inner runs?</summary><div class="body"><p><b>The inner loop runs 16 times.</b> It runs four times on each of four outer passes, so the total is 4 + 4 + 4 + 4 = 16. If the inner loop ran a different number of times on each pass, you would add those counts instead.</p></div></details>
     <p class="study-next">Next: see <a href="#count">how to count steps</a>, then try the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>We measure how the <b>number of steps grows</b> as the input size <b>n</b> grows. We don’t measure seconds.</li>
-      <li>Recipe: <b>count steps per line → add them up → keep the biggest term → drop the constant</b>. Example: 2 + 3n becomes O(n).</li>
-      <li>Ladder: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b></li>
-      <li><b>O</b> = upper bound (at most), <b>Ω</b> = lower bound (at least), <b>Θ</b> = both (exactly this rate).</li>
-      <li><b>Amortized</b> = average cost per operation over a whole sequence, when a few operations are expensive.</li>
+      <li>To find Big-O, count the steps on each line, add the counts, and keep the term that grows fastest. Fixed numbers do not change the growth class, so 2 + 3n is O(n).</li>
+      <li>As n grows large, these common growth rates go from slower to faster: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b>.</li>
+      <li><b>O</b> gives an upper bound on growth, <b>Ω</b> gives a lower bound, and <b>Θ</b> gives both bounds at the same rate.</li>
+      <li><b>Amortized cost</b> spreads the cost of rare expensive operations across a sequence. It tells you the cost per operation across that sequence.</li>
     </ul>
   </div>
   </div></details>

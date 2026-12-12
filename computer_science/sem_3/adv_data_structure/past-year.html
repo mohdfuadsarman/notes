@@ -22,15 +22,15 @@
 
   <h2 id="q1">Question 1: Basic data structures (25 marks)</h2>
   <details class="q"><summary>(a)(i) A task-management app restructured its data handling for task history, <b>undo/redo</b> and navigation. Which data structure? Justify. <span class="marks">5 marks</span></summary><div class="body">
-    <p><span class="ans">Stack</span> (two stacks: an <b>undo stack</b> and a <b>redo stack</b>).</p>
+    <p><span class="ans">Use two stacks: one for Undo and one for Redo.</span> A stack gives back the most recently added action first, which matches what Undo needs.</p>
     <ul>
       <li>Every user action is <b>pushed</b> onto the undo stack. The most recent action is always on top (LIFO).</li>
-      <li><b>Undo</b> = pop from the undo stack, reverse the action, and push it onto the redo stack.</li>
-      <li><b>Redo</b> = pop from the redo stack, reapply it, and push it back onto the undo stack. A new action clears the redo stack.</li>
-      <li>push and pop are <b>O(1)</b>, and the history order is kept automatically.</li>
+      <li>For <b>Undo</b>, remove the top action from the undo stack, reverse that action, and put it on the redo stack.</li>
+      <li>For <b>Redo</b>, remove the top action from the redo stack, apply it again, and put it back on the undo stack. When a user performs a new action, clear the redo stack because the old future actions no longer follow the current history.</li>
+      <li>Adding or removing the top action takes <b>O(1)</b> time, and the stacks keep the required order automatically.</li>
     </ul></div></details>
   <details class="q"><summary>(a)(ii) An HR system needs flexible traversal of employee profiles, with frequent <b>updates, additions and deletions</b>. Which data structure? Justify. <span class="marks">5 marks</span></summary><div class="body">
-    <p><span class="ans">(Doubly) linked list.</span></p>
+    <p><span class="ans">A doubly linked list is a suitable choice.</span> It can grow as employee records are added, and it lets the program move through the records in either direction.</p>
     <ul>
       <li>Each employee record is a <b>node</b> (ID, name, position, …) with <code>next</code> and <code>prev</code> pointers.</li>
       <li>It is <b>dynamic</b>: it grows and shrinks one node at a time, with no fixed size like an array.</li>
@@ -39,10 +39,10 @@
     </ul></div></details>
   <details class="q"><summary>(b) Give one situation where a linked list is better than an array, with a case study. <span class="marks">5 marks</span></summary><div class="body">
     <p><b>Situation:</b> data is inserted and deleted often, especially in the middle, and the size keeps changing.</p>
-    <p><b>Case study: a music playlist.</b> Users “Play next”, remove and reorder songs while music plays. In an array, inserting at position 3 of a 1,000-song list shifts 997 elements (O(n)), and the array must be resized when full. In a doubly linked list each song is a node, so inserting or deleting changes a few pointers (O(1)) and memory grows one node at a time. Playback just follows <code>next</code> and <code>prev</code>, so random access isn’t needed.</p></div></details>
+    <p><b>Case study: a music playlist.</b> Users “Play next”, remove, and reorder songs while music plays. In an array, inserting at index 3 of a 1,000-song list shifts 997 elements, which takes O(n) time. In a doubly linked list, inserting or deleting a song changes only a few links once you have reached that song, so that local change takes O(1) time. Finding the song or its position can still take O(n) time. Playback follows <code>next</code> and <code>prev</code>, so direct access by index is less important here.</p></div></details>
   <details class="q"><summary>(c) Give another application of the (a)(ii) data structure, and show how it solves the problem. <span class="marks">5 marks</span></summary><div class="body">
     <p><b>Browser back and forward navigation</b> with a doubly linked list. Each visited page is a node, and a <code>current</code> pointer marks the page on screen.</p>
-    <ul><li><b>Back:</b> <code>current = current-&gt;prev</code>, O(1).</li><li><b>Forward:</b> <code>current = current-&gt;next</code>, O(1).</li><li><b>New page:</b> drop the nodes after <code>current</code>, then link the new node after it. Nothing is shifted, and there is no size limit.</li></ul></div></details>
+    <ul><li>To go <b>Back</b>, follow the current node's <code>prev</code> pointer. This move takes O(1) time.</li><li>To go <b>Forward</b>, follow its <code>next</code> pointer. This also takes O(1) time.</li><li>When the user opens a <b>new page</b> after going Back, discard the old forward history and link the new page after the current one. This does not require shifting other records.</li></ul></div></details>
   <details class="q"><summary>(d) Discuss two differences between an array and a linked list as linear lists. Illustrate. <span class="marks">5 marks</span></summary><div class="body">
     <p><b>1. Memory allocation.</b> An array is one <b>contiguous, fixed-size</b> block. A linked list is made of separate nodes anywhere in memory, joined by pointers, and it grows and shrinks at runtime.</p>
     <div class="ds"><span class="lbl">Array</span><div class="cell">10</div><div class="cell">20</div><div class="cell">30</div><div class="cell">40</div></div>
@@ -53,7 +53,7 @@
   <details class="q"><summary>(a) Give the Big-O of each expression and order them: i. 12 + log₂n + 10n · ii. log n + 5n − 10n + 5n + 10 · iii. 2 + 2n log n · iv. 7n² + 3 log 3n <span class="marks">3 marks</span></summary><div class="body">
     <div class="tbl"><table><tr><th></th><th>Big-O</th></tr>
       <tr><td>i</td><td>O(n)</td></tr><tr><td>ii</td><td><b>O(log n)</b>. 5n − 10n + 5n = 0!</td></tr><tr><td>iii</td><td>O(n log n)</td></tr><tr><td>iv</td><td>O(n²)</td></tr></table></div>
-    <p><b>Smallest → largest:</b> <span class="ans">ii &lt; i &lt; iii &lt; iv</span> &nbsp; (largest → smallest: iv, iii, i, ii)</p></div></details>
+    <p>After combining like terms, expression ii loses all its n terms and grows like log n. The growth rates from slowest to fastest are therefore <span class="ans">ii &lt; i &lt; iii &lt; iv</span>.</p></div></details>
   <details class="q"><summary>(b)(i)–(ii) Count the steps per line and give the Big-O: the nested loop with <code>j &lt; i</code> <span class="marks">5 + 1 marks</span></summary><div class="body">
 <pre><code>1  int i, j = 0;
 2  for (i = 1; i &lt;= n; i++) {
@@ -64,7 +64,7 @@
 7  }</code></pre>
     <div class="tbl"><table><tr><th>Line</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
       <tr><td>Steps</td><td>1</td><td>n</td><td>n(n−1)/2</td><td>n(n−1)/2</td><td>0</td><td>n</td><td>0</td></tr></table></div>
-    <p>Total = 1 + 2n + n(n−1) = <b>n² + n + 1</b> → <span class="ans">O(n²)</span></p></div></details>
+    <p>For outer-loop values i = 1 through n, the inner loop runs 0, 1, …, n−1 times. Those counts add up to n(n−1)/2. Adding every row gives <b>1 + 2n + n(n−1) = n² + n + 1</b>. The n² term grows fastest, so the answer is <span class="ans">O(n²)</span>.</p></div></details>
   <details class="q"><summary>(b)(iii)–(iv) Count the steps per line and give the Big-O: outer loop with a <code>j*2</code> loop and a <code>j++</code> loop inside <span class="marks">5 + 1 marks</span></summary><div class="body">
 <pre><code>1  for (i = 0; i &lt; n; i++) {
 2    for (j = 1; j &lt;= n; j = j * 2)
@@ -74,7 +74,7 @@
 6  }</code></pre>
     <div class="tbl"><table><tr><th>Line</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
       <tr><td>Steps</td><td>n</td><td>n(1 + log₂n)</td><td>n(1 + log₂n)</td><td>n²</td><td>n²</td><td>0</td></tr></table></div>
-    <p>Total = <b>2n² + 2n log₂n + 3n</b> → <span class="ans">O(n²)</span></p></div></details>
+    <p>The doubling loop runs about log₂n times on each of n outer passes, while the other inner loop runs n times on each outer pass. Add their costs because the two inner loops run one after the other. The total is <b>2n² + 2n log₂n + 3n</b>; n² grows fastest, so the answer is <span class="ans">O(n²)</span>.</p></div></details>
   <details class="q"><summary>(b) Using sequential search, explain the best, average and worst cases. <span class="marks">6 marks</span></summary><div class="body">
     <ul>
       <li><b>Best:</b> the target is the first element, so it takes 1 comparison: <b>O(1)</b>. This is the minimum time for size n.</li>
@@ -101,39 +101,43 @@
     <p>The full comparison table is on the <a href="splay.html">Splay page</a>.</p></div></details>
   <details class="q"><summary>(d) For the AVL tree 78(61(54, 62), 89), answer each part from this starting tree: (i) insert 68, (ii) delete 78. <span class="marks">2 + 2 marks</span></summary><div class="body">
     <div class="tree" data-bin="78(61(54,62),89)" data-bf></div>
-    <p class="player-title">(i) Insert 68 → LR case at 78 → double rotation → 62 becomes the root</p>
+    <p class="player-title">(i) To insert 68, follow 78 → 61 → 62 and place 68 to the right of 62. Node 78 becomes left-heavy, but the new key is in the right side of its left child, so this is an LR case. Rotate at 61 and then at 78; 62 becomes the root.</p>
     <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="insert 68"></div>
-    <p class="player-title">(ii) Delete 78 → successor 89 replaces it → 89 has BF +2, LL case → single right rotation</p>
+    <p class="player-title">(ii) To delete 78, replace it with its next larger key, 89. The new root is then two levels taller on the left, while its left child, 61, has equal-height children. A single right rotation restores the AVL balance.</p>
     <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="delete 78"></div></div></details>
 
   <h2 id="q4">Question 4: Splay and B-tree (25 marks)</h2>
   <details class="q"><summary>Splay: for the tree C(B(A), I(G, J(–, K))), answer each part from this starting tree: (i) insert H, (ii) access A, (iii) delete J. <span class="marks">3 × 3 marks</span></summary><div class="body">
     <div class="tree" data-bin="C(B(A,-),I(G,J(-,K)))"></div>
-    <p class="player-title">(i) Insert H: zig-zag (H, G, I), then zig</p>
+    <p class="player-title">(i) Insert H as the right child of G. The path from I through G to H bends, so use zig-zag rotations to move H above G and I. H is then a child of the root, so one zig rotation moves it to the root.</p>
     <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="insert H"></div>
-    <p class="player-title">(ii) Access A: zig-zig (A, B, C)</p>
+    <p class="player-title">(ii) Search for A by going left from C to B and then left again to A. This straight path calls for zig-zig: rotate C first, then B, so A reaches the root.</p>
     <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="search A"></div>
-    <p class="player-title">(iii) Delete J: K replaces J, then splay the parent I (zig)</p>
+    <p class="player-title">(iii) J has one child, K, so connect I directly to K when removing J. In the deletion method used here, splay J's former parent, I. Because I is a child of the root, one zig rotation moves it up.</p>
     <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="delete J"></div></div></details>
   <details class="q"><summary>(a) Start with an empty B-tree. Draw the B-tree of order 3 made by inserting 1 to 15. <span class="marks">7 marks</span></summary><div class="body">
+    <p>An order-3 node can hold at most two keys. Insert each number into the correct leaf; whenever a node reaches three keys, split it and move its middle key up. Repeating that rule gives this tree:</p>
     <div class="tree" data-btree="[8]([4]([2]([1],[3]),[6]([5],[7])),[12]([10]([9],[11]),[14]([13],[15])))" data-order="3"></div>
-    <p class="player-title">Step by step:</p>
+    <p class="player-title">Use the animation to check each insertion and split step by step.</p>
     <div data-player data-type="btree" data-order="3" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div></div></details>
   <details class="q"><summary>(b) Start with an empty B-tree. Draw the B-tree of order 5 made by inserting 1 to 15. <span class="marks">5 marks</span></summary><div class="body">
+    <p>An order-5 node can hold four keys. Whenever inserting the next number creates five keys, move the middle key to the parent and leave two keys on each side. This produces a shallower tree:</p>
     <div class="tree" data-btree="[3 6 9 12]([1 2],[4 5],[7 8],[10 11],[13 14 15])"></div>
     <div data-player data-type="btree" data-order="5" data-ops="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15"></div></div></details>
   <details class="q"><summary>(c) Remove 12 from the tree in (a). <span class="marks">4 marks</span></summary><div class="body">
+    <p>Key 12 is in an internal node, so replace it with a neighbouring key from a leaf and then remove that leaf key. If a node falls below the one-key minimum, borrow from a sibling or merge nodes and continue checking upward. The animation shows the exact changes:</p>
     <div class="tree" data-btree="[4 8]([2]([1],[3]),[6]([5],[7]),[11 14]([9 10],[13],[15]))" data-order="3"></div>
     <div data-player data-type="btree" data-order="3" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 12"></div></div></details>
   <details class="q"><summary>(d) Remove 4 from the tree in (b). <span class="marks">3 marks</span></summary><div class="body">
+    <p>Key 4 is in the leaf [4 5]. After removing it, that leaf has only one key, below the order-5 minimum of two. Its left sibling [1 2] cannot lend a key, so merge the two leaves with their separating parent key 3. The root then keeps 6, 9, and 12:</p>
     <div class="tree" data-btree="[6 9 12]([1 2 3 5],[7 8],[10 11],[13 14 15])"></div>
     <div data-player data-type="btree" data-order="5" data-pre="insert 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15" data-ops="delete 4"></div></div></details>
   <details class="q"><summary>(e) Discuss the maximum number of items in a B-tree using its order and height. Show it is m<sup>h+1</sup> − 1, using the trees from (a) and (b). <span class="marks">6 marks</span></summary><div class="body">
     <p>At maximum, every node holds m − 1 keys and has m children. Level i has mⁱ nodes, so:</p>
     <p>(m−1)(1 + m + m² + … + mʰ) = (m−1) · (m<sup>h+1</sup> − 1)/(m − 1) = <b>m<sup>h+1</sup> − 1</b></p>
-    <ul><li><b>Tree (a):</b> m = 3, h = 3 (4 levels), so the max is 3⁴ − 1 = <b>80</b>. It holds 15, because every node has only 1 key, the minimum for order 3.</li>
-    <li><b>Tree (b):</b> m = 5, h = 1 (2 levels), so the max is 5² − 1 = <b>24</b>. It holds 15.</li>
-    <li>A higher order gives a far shorter tree for the same data, which means fewer disk accesses.</li></ul></div></details>
+    <ul><li>For tree (a), m is 3 and h is 3, so a completely full tree of that shape could hold <b>3⁴ − 1 = 80</b> keys. The drawn tree holds only 15 because its nodes are not full.</li>
+    <li>For tree (b), m is 5 and h is 1, so a completely full tree of that shape could hold <b>5² − 1 = 24</b> keys. The drawn tree also holds 15.</li>
+    <li>The higher order lets tree (b) hold the same 15 keys with fewer levels, which can reduce disk reads during a search.</li></ul></div></details>
 
   <div class="pager"><a href="btree.html"><small>← Previous</small>6 · B-Tree</a><a class="next" href="cheatsheet.html"><small>Next →</small>⚡ Cheat sheet</a></div>
 </main>

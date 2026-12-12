@@ -22,104 +22,104 @@
 
 <main class="wide">
   <h1>⚡ Midsem cheat sheet</h1>
-  <p class="lead">Use this to recall a topic after its “Words first” box and worked example. It prints on about 2 sheets (Ctrl/Cmd + P).</p>
+  <p class="lead">Use this sheet to recall a topic after its “Words first” box and worked example. Try to explain each rule before reading the sentence. You can print the sheet with Ctrl/Cmd + P.</p>
 
   <div class="sheet">
     <div class="panel"><h4>🧱 Data structures</h4><ul>
-      <li><b>Stack</b> = LIFO → undo/redo, back button, function calls</li>
-      <li><b>Queue</b> = FIFO → waiting lines, printer jobs, scheduling</li>
-      <li><b>Linked list</b> → frequent insert and delete, size changes</li>
-      <li><b>Array</b> → fixed size, O(1) access by index</li>
-      <li><b>Tree</b> → hierarchy · <b>Graph</b> → network</li>
-      <li>Array vs linked list: <b>contiguous and fixed</b> vs <b>scattered and dynamic</b>; <b>O(1) random</b> vs <b>O(n) sequential</b> access</li>
-      <li>Algorithm: finite, clear, input, output, effective</li>
+      <li>A <b>stack</b> returns the last item added first. This makes it useful for Undo and function calls.</li>
+      <li>A <b>queue</b> returns the earliest item added first. This makes it useful for waiting lines and printer jobs.</li>
+      <li>A <b>linked list</b> can grow and change its links without shifting a whole block of items.</li>
+      <li>An <b>array</b> lets you read an item in O(1) time when you know its index. Its items occupy consecutive positions.</li>
+      <li>A <b>tree</b> represents a hierarchy, while a <b>graph</b> represents a more general network of connections.</li>
+      <li>An array can reach an indexed item directly. A linked list must follow links from one item to the next, so reaching an arbitrary position takes O(n) time.</li>
+      <li>An <b>algorithm</b> must have clear, doable steps and eventually finish after producing an output from its input.</li>
     </ul></div>
 
     <div class="panel"><h4>⏱️ Big-O</h4><ul>
-      <li><b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b></li>
-      <li>Combine terms (check for cancelling!) → keep the biggest → drop the coefficient. The log base doesn’t matter.</li>
-      <li><b>O</b>: f ≤ c·g (upper) · <b>Ω</b>: f ≥ c·g (lower) · <b>Θ</b>: c₁g ≤ f ≤ c₂g (tight), all for n ≥ N</li>
-      <li>Sequential search: best 1 = O(1), average ≈ n/2 = O(n), worst n = O(n)</li>
+      <li>For large n, these growth rates go from slower to faster: <b>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ</b>.</li>
+      <li>Combine like terms first because some may cancel. Then keep the fastest-growing term and ignore its fixed multiplier. Changing the base of a logarithm only changes a fixed multiplier.</li>
+      <li><b>O(g)</b> is an upper bound because f(n) ≤ c·g(n) for large n. <b>Ω(g)</b> is a lower bound because f(n) ≥ c·g(n). <b>Θ(g)</b> gives both bounds.</li>
+      <li>A sequential search finds the first item after one check, so its best case is O(1). It checks about half the list on average and the whole list in the worst case, so both of those cases are O(n).</li>
     </ul></div>
 
     <div class="panel"><h4>🔢 Step counting</h4><ul>
-      <li>Simple statement = 1 · <code>}</code> = 0</li>
-      <li><code>for (i=a; i&lt;=b; i++)</code> = b − a + 1 · <code>i=0; i&lt;n</code> = n</li>
-      <li><code>while (i&lt;=n) { i=i*2; }</code> from i=1: body runs ⌊log₂n⌋ + 1 times (n ≥ 1)</li>
-      <li>Inside a loop: multiply by the loop count</li>
-      <li><code>j &lt; i</code> inner loop: n(n−1)/2 · <code>j &lt;= i</code>: n(n+1)/2</li>
-      <li>1 + 2 + … + n = <b>n(n+1)/2</b></li>
+      <li>In the lecture's simplified counting method, one simple statement costs one step, while a closing brace costs zero steps.</li>
+      <li>A loop from <code>i=a</code> through <code>i=b</code>, including both ends, runs b − a + 1 times. A loop from <code>i=0</code> while <code>i&lt;n</code> runs n times.</li>
+      <li>If i starts at 1 and doubles while i ≤ n, the loop body runs ⌊log₂n⌋ + 1 times for n ≥ 1.</li>
+      <li>For a statement inside a loop, multiply its own step count by the number of times the loop runs.</li>
+      <li>If the outer loop uses i = 1 through n, an inner loop with <code>j &lt; i</code> runs n(n−1)/2 times altogether. With <code>j &lt;= i</code>, it runs n(n+1)/2 times.</li>
+      <li>The sum of the first n whole numbers is <b>1 + 2 + … + n = n(n+1)/2</b>.</li>
     </ul></div>
 
     <div class="panel"><h4>💰 Amortized</h4><ul>
-      <li>Total cost of a sequence ÷ number of operations. It gives a tighter bound when expensive operations are rare.</li>
-      <li><b>Aggregate</b>: total ÷ n · <b>Accounting</b>: guess a fixed charge, and the savings must stay ≥ 0 · <b>Potential</b>: P(n) − P(0) ≥ 0</li>
-      <li>Contract: $900 a year ÷ 12 = <b>$75n</b> (vs the worst-case $200n)</li>
-      <li>Doubling array: <b>O(1)</b> amortized insert · Splay: <b>O(log n)</b> amortized</li>
-      <li><b>amortized(i) = actual(i) + P(i) − P(i−1)</b> · need <b>P(n) − P(0) ≥ 0</b></li>
-      <li>Amortized ≠ average: no probability, it guarantees the <b>total</b> of any sequence</li>
+      <li>To find an amortized cost, spread the total cost of a sequence across its operations. This explains why rare expensive operations need not make every operation expensive.</li>
+      <li>The <b>aggregate method</b> divides total cost by the number of operations. The <b>accounting method</b> charges extra for cheap operations and saves the difference. The <b>potential method</b> tracks those savings with a value P.</li>
+      <li>In the car contract example, $900 over 12 months works out to $75 per month. For n months at that rate, the charge is <b>$75n</b>, below the $200n bound found by charging every month its worst possible cost.</li>
+      <li>Appending to an array that doubles when full costs <b>O(1) amortized</b> per append. A splay-tree operation costs <b>O(log n) amortized</b>.</li>
+      <li>The potential method uses <b>amortized(i) = actual(i) + P(i) − P(i−1)</b>. Keeping <b>P(n) − P(0) ≥ 0</b> ensures that total amortized cost covers total actual cost.</li>
+      <li>Amortized analysis does not depend on a probability distribution. It bounds the total cost of a sequence of operations.</li>
     </ul></div>
 
     <div class="panel"><h4>🧩 P, NP &amp; reductions</h4><ul>
-      <li><b>P</b>: <b>solve</b> in polynomial time · <b>NP</b>: <b>verify</b> a YES answer in polynomial time · P ⊆ NP</li>
-      <li><b>A ≤ₚ B</b>: turn A-instances into B-instances in polynomial time → <b>B is at least as hard as A</b></li>
-      <li><b>NP-hard</b>: every NP problem reduces to it · <b>NP-complete</b> = NP-hard <b>and</b> in NP</li>
-      <li>Prove X is NP-complete: ① X ∈ NP ② known NPC ≤ₚ X (reduce <b>from</b> the known problem)</li>
-      <li>Examples: SAT (the first, Cook–Levin), Hamiltonian cycle, TSP-decision · TSP-optimisation and Halting are NP-hard</li>
-      <li>One NPC problem in polynomial time ⇒ <b>P = NP</b></li>
+      <li>A decision problem is in <b>P</b> when we can solve it in polynomial time. It is in <b>NP</b> when we can check a proposed YES answer in polynomial time. Every P problem is also in NP.</li>
+      <li><b>A ≤ₚ B</b> means that any A question can be turned into an equivalent B question in polynomial time. If B were easy to solve, A would be easy too, so B is at least as hard as A.</li>
+      <li>A problem is <b>NP-hard</b> when every NP problem reduces to it. It is <b>NP-complete</b> when it is both NP-hard and itself in NP.</li>
+      <li>To prove that X is NP-complete, show that a proposed YES answer for X can be checked quickly. Then reduce a <b>known NP-complete problem to X</b>, keeping this direction of the reduction.</li>
+      <li>SAT, Hamiltonian cycle, and the YES/NO version of TSP are NP-complete examples. The optimisation version of TSP and the Halting problem are NP-hard examples.</li>
+      <li>If anyone finds a polynomial-time solver for even one NP-complete problem, every problem in NP becomes polynomial-time solvable. That would show <b>P = NP</b>.</li>
     </ul></div>
 
     <div class="panel"><h4>🌲 Tree basics</h4><ul>
-      <li>Root, parent, child, leaf, sibling, ancestor, descendant, subtree</li>
-      <li><b>Depth/level</b> = edges from the root (root = 0) · <b>height</b> = nodes on the longest path (empty = 0)</li>
-      <li><b>Perfect</b>: every level filled (2ʰ − 1 nodes) · <b>full</b>: each node has 0 or 2 children · <b>complete</b>: bottom level fills from the left · <b>AVL-balanced</b>: |h(L) − h(R)| ≤ 1 everywhere</li>
-      <li><b>Pre</b> = N L R · <b>In</b> = L N R · <b>Post</b> = L R N</li>
-      <li>Expression tree: pre → prefix, in → infix, post → postfix · BST inorder = sorted · destroy = postorder</li>
+      <li>The <b>root</b> is the top node, a <b>child</b> is directly below its parent, and a <b>leaf</b> has no children. Two nodes with the same parent are siblings.</li>
+      <li>A node's <b>depth</b> counts its edges from the root, so the root has depth 0. Its <b>height</b> counts nodes on the longest downward path, so a leaf has height 1 and an empty tree has height 0.</li>
+      <li>A <b>perfect</b> binary tree fills every level and has 2ʰ − 1 nodes when its height is h. A <b>full</b> tree gives each node zero or two children. A <b>complete</b> tree fills the last level from the left.</li>
+      <li><b>Preorder</b> visits node, left, right. <b>Inorder</b> visits left, node, right. <b>Postorder</b> visits left, right, node.</li>
+      <li>On an expression tree, these orders produce prefix, infix, and postfix notation. Inorder prints BST keys in sorted order, and postorder can delete children before their parent.</li>
     </ul></div>
 
     <div class="panel"><h4>🌳 BST</h4><ul>
-      <li>Left &lt; node &lt; right, at <b>every</b> node. Inorder traversal gives sorted output.</li>
-      <li>Insert → always becomes a <b>leaf</b></li>
-      <li>Delete: leaf → remove · 1 child → the parent adopts it · 2 children → <b>inorder successor</b> (leftmost node of the right subtree)</li>
-      <li>O(height): <b>O(log n)</b> on average, <b>O(n)</b> if sorted input makes a chain</li>
-      <li>Balancing approaches: none · strict · <b>pretty good (AVL)</b> · <b>adjust on access (Splay)</b></li>
+      <li>At every node, all keys in the left subtree are smaller and all keys in the right subtree are larger. An inorder traversal therefore prints the keys in sorted order.</li>
+      <li>When you insert a key, follow comparisons from the root until you reach an empty position. The new node starts as a <b>leaf</b>.</li>
+      <li>To delete a leaf, remove it. To delete a node with one child, connect its parent to that child. With two children, replace the key with its <b>inorder successor</b>, the leftmost key in its right subtree.</li>
+      <li>BST operations follow one path and take O(height) time. A bushy tree takes <b>O(log n)</b> time; a chain takes <b>O(n)</b>.</li>
+      <li>An <b>AVL tree</b> rebalances after changes. A <b>splay tree</b> adjusts after access by moving the accessed node to the root.</li>
     </ul></div>
 
     <div class="panel"><h4>⚖️ AVL</h4><ul>
-      <li>Leaf height = 1, empty = 0 · <b>BF = h(L) − h(R)</b> ∈ {−1, 0, +1}</li>
-      <li>Find the deepest node with BF ±2, then take 2 steps toward the new node:</li>
-      <li><b>LL</b> → right-rotate · <b>RR</b> → left-rotate</li>
-      <li><b>LR</b> → left-rotate the child, then right-rotate the node · <b>RL</b> → right-rotate the child, then left-rotate the node</li>
-      <li>Shortcut: the middle value of the 3 nodes becomes the parent</li>
-      <li>Insert: 1 rotation is enough · Delete: keep checking <b>up to the root</b>; heavy child BF 0 → single rotation</li>
-      <li>Height grows as <b>O(log n)</b> → search, insert and delete are <b>O(log n) worst case</b></li>
+      <li>A leaf has height 1 and an empty subtree has height 0. A node's <b>balance factor BF</b> is its left height minus its right height, and an AVL node must have BF −1, 0, or +1.</li>
+      <li>After insertion, find the lowest node on the path back to the root whose BF is +2 or −2. Follow the path toward the inserted key for two edges to name the case.</li>
+      <li>For an <b>LL</b> case, rotate the unbalanced node right. For an <b>RR</b> case, rotate it left.</li>
+      <li>For <b>LR</b>, rotate the left child left and then the unbalanced node right. For <b>RL</b>, rotate the right child right and then the unbalanced node left.</li>
+      <li>As a quick check on a three-node rotation, the key between the other two becomes the parent while the search order stays intact.</li>
+      <li>After insertion, fixing the first unbalanced node restores the height. After deletion, keep checking toward the root because more nodes may need rotations.</li>
+      <li>AVL trees keep their height at <b>O(log n)</b>, so search, insertion, and deletion each take <b>O(log n)</b> time in the worst case.</li>
     </ul></div>
 
     <div class="panel"><h4>🔝 Splay</h4><ul>
-      <li>Move the accessed node to the <b>root</b></li>
-      <li><b>Zig</b>: parent is the root → 1 rotation</li>
-      <li><b>Zig-zig</b> (straight line): rotate the <b>grandparent first</b>, then the parent</li>
-      <li><b>Zig-zag</b> (bend): rotate the <b>parent first</b>, then the grandparent</li>
-      <li>Splay: found node · last node visited (if not found) · new node (insert) · <b>parent of the removed node</b> (delete)</li>
-      <li>No balance info · <b>O(log n) amortized</b>, but one operation can be O(n)</li>
+      <li>After accessing a node in a splay tree, use rotations to move it to the <b>root</b>.</li>
+      <li>Use one <b>zig</b> rotation when the accessed node's parent is already the root.</li>
+      <li>For <b>zig-zig</b>, the path through the grandparent, parent, and accessed node is straight. Rotate the grandparent first and then the parent.</li>
+      <li>For <b>zig-zag</b>, that path bends. Rotate the parent first and then the grandparent.</li>
+      <li>Splay the found node after a successful search, or the last visited node after an unsuccessful one. After insertion, splay the new node. For the deletion method in these notes, splay the parent of the removed node.</li>
+      <li>A splay tree stores no balance information. One operation may take O(n) time, but the cost per operation across a sequence is <b>O(log n) amortized</b>.</li>
     </ul></div>
 
     <div class="panel"><h4>📦 B-Tree (order m)</h4><ul>
-      <li>Max keys <b>m − 1</b> · min keys <b>⌈m/2⌉ − 1</b> (not the root) · all leaves on the same level</li>
-      <li>Order 3: 1–2 keys · Order 5: 2–4 keys</li>
-      <li>Insert into a leaf → if it has m keys, <b>split</b> and push the <b>middle</b> key up (repeat; a root split makes a new root)</li>
-      <li>Delete from an internal node → swap with the predecessor or successor first</li>
-      <li>Underflow → <b>borrow</b> through the parent if a sibling has a spare key, otherwise <b>merge</b> (the parent key comes down, repeat upward)</li>
-      <li>Max keys = <b>m<sup>h+1</sup> − 1</b> (root at level 0)</li>
+      <li>In an order-m B-tree, a node can hold at most <b>m − 1 keys</b>. Except for the root, it must hold at least <b>⌈m/2⌉ − 1 keys</b>. All leaves are at the same level.</li>
+      <li>An order-3 node holds one or two keys, while a non-root order-5 node holds two to four keys.</li>
+      <li>Insert into a leaf. If it now has m keys, <b>split</b> the node and move the middle key up. If the root splits, create a new root above it.</li>
+      <li>To delete a key from an internal node, first replace it with its predecessor or successor, then remove that replacement key from its original position.</li>
+      <li>If a node has too few keys, <b>borrow</b> through the parent from a sibling with a spare key. If no sibling can lend a key, <b>merge</b> with a sibling and pull one parent key down.</li>
+      <li>If height h counts edges from the root to a leaf, the maximum number of keys is <b>m<sup>h+1</sup> − 1</b>.</li>
     </ul></div>
   </div>
 
   <div class="box trap" style="margin-top:20px"><span class="t">⚠️ Top 5 traps</span><ol style="margin:0">
-    <li>Terms that cancel in Big-O expressions (5n − 10n + 5n = 0).</li>
-    <li>Using leaf height 0 instead of <b>1</b> for AVL balance factors.</li>
-    <li>Rotating the parent first in a <b>zig-zig</b>.</li>
-    <li>In AVL deletion, stopping after the first rotation. Keep going up!</li>
-    <li>In a B-tree split, pushing up the wrong key: it is the <b>middle</b> one of the m keys.</li>
+    <li>Combine like terms before finding Big-O, because terms such as 5n − 10n + 5n cancel to zero.</li>
+    <li>Use leaf height <b>1</b>, as the lecture does, when you calculate AVL balance factors.</li>
+    <li>In a <b>zig-zig</b> move, rotate the grandparent before you rotate the parent.</li>
+    <li>After an AVL deletion, keep checking nodes toward the root because one rotation may not finish the repair.</li>
+    <li>When a B-tree node splits, push up the <b>middle</b> key of its m keys.</li>
   </ol></div>
 
   <div class="pager"><a href="past-year.html"><small>← Previous</small>📝 Past-year paper</a><a class="next" href="index.html"><small>Back to</small>Course home</a></div>

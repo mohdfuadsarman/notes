@@ -20,27 +20,27 @@
   <div class="meta"><span class="chip">⏱ 8 min</span><span class="chip exam">Exam Q1 · 25 marks</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Data:</b> values such as names, marks or numbers.</li><li><b>Index:</b> an item’s numbered position in an array; the first position is usually 0.</li><li><b>Pointer:</b> a stored link to another item. Linked lists use pointers to connect their nodes.</li></ul>
+    <ul><li><b>Data</b> means the values a program stores, such as names, marks, or numbers.</li><li>An <b>index</b> tells you an item's numbered position in an array. The first position is usually index 0.</li><li>A <b>pointer</b> stores a link to another item. A linked list uses these links to connect its items.</li></ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why is a stack useful for Undo?</h2>
-    <p>You must undo the <b>most recent</b> action first.</p>
-    <div class="study-example"><span class="study-label">See it</span>Do A, then B, then C. Undo removes <b>C</b> first. A stack keeps C on top, ready to remove.</div>
-    <details class="study-try"><summary>Try it: customers A, B, C arrive in that order. Who should be served first, and which structure fits?</summary><div class="body"><p><b>A first.</b> A queue serves the earliest arrival first. A stack would serve C first.</p></div></details>
+    <p>When you press Undo, the program must reverse the <b>most recent</b> action first. A stack is useful because it gives you the most recently added item first.</p>
+    <div class="study-example"><span class="study-label">See it</span><p>Imagine that you do actions A, B, and C in that order. When you press Undo, the program removes C first because C was your latest action. A stack keeps C on top so that the program can remove it immediately.</p></div>
+    <details class="study-try"><summary>Try it: customers A, B, C arrive in that order. Who should be served first, and which structure fits?</summary><div class="body"><p><b>Customer A should be served first.</b> A queue gives you the earliest arrival first. A stack would give you C first, which would make the last arrival jump ahead of the others.</p></div></details>
     <p class="study-next">Next: use the <a href="#pick">structure picker</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
 
-  <div class="box tldr"><span class="t">TL;DR</span>
+  <div class="box tldr"><span class="t">In short</span>
     <ul>
       <li>A <b>data structure</b> is a way to <b>store and organise data</b> so you can use it efficiently.</li>
       <li>An <b>algorithm</b> is a <b>step-by-step recipe</b> that finishes in finite time: input → process → output.</li>
-      <li>3 families: <b>linear</b> means items form a sequence (stack, queue, array, linked list); <b>non-linear</b> means branches or connections (tree, graph).</li>
-      <li><b>Array</b> = fast to read by index, slow to insert in the middle. <b>Linked list</b> = the opposite.</li>
-      <li>Exam Q1 is mostly: <b>“Which data structure fits this story? Why?”</b> Use the <a href="#pick">picker table</a>.</li>
+      <li>In a <b>linear</b> structure, items follow a sequence, as they do in an array or linked list. In a <b>non-linear</b> structure, items can branch or connect in several directions, as they do in a tree or graph.</li>
+      <li>An <b>array</b> lets you read an item quickly when you know its index, but inserting into the middle may move many items. A <b>linked list</b> can change its links quickly once you reach the right position, but finding that position may take time.</li>
+      <li>In exam Q1, you often choose a structure for a situation and explain why it fits. Use the <a href="#pick">picker table</a> to compare your choices.</li>
     </ul>
   </div>
   </div></details>
