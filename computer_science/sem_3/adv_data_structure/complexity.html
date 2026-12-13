@@ -29,7 +29,7 @@
     <p>Each time the outer loop runs, the inner loop runs from start to finish. That is why you multiply their run counts.</p>
     <div class="study-example"><span class="study-label">See it</span><p>Suppose the outer loop runs three times. Each coloured row below is one outer pass, and each square is one run of the inner loop.</p><div class="loop-visual" role="img" aria-label="Three rows of three squares show nine inner-loop runs"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><p class="visual-caption">Three rows with three squares each give 3 + 3 + 3 = 9 inner runs.</p><p>When both loops run n times, the same pattern has n rows and n squares per row. That makes <code>n × n = n²</code> inner runs.</p></div>
     <details class="study-try"><summary>Draw four rows of four squares. How many inner-loop runs do they show?</summary><div class="body"><p><b>The inner loop runs 16 times.</b> It runs four times on each of four outer passes, so the total is 4 + 4 + 4 + 4 = 16. If the inner loop ran a different number of times on each pass, you would add those counts instead.</p></div></details>
-    <p class="study-next">Next: see <a href="#count">how to count steps</a>, then try the <a href="#quick-check">Quick check</a>.</p>
+    <p class="study-next">Next: see <a href="#count">how to count steps</a> or use the <a href="#case-vs-bound">case and bound picture</a>. Then try the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
@@ -45,11 +45,12 @@
   </div>
   </div></details>
 
-  <details class="study-reference" id="quick-route"><summary>Route through the full complexity page</summary><div class="body"><div class="box exam"><span class="t">🎯 Four useful stops</span>
+  <details class="study-reference" id="quick-route"><summary>Route through the full complexity page</summary><div class="body"><div class="box exam"><span class="t">🎯 Five useful stops</span>
     <ol>
       <li>Read <a href="#ladder">the Big-O ladder</a>. <b>n</b> means the number of items; Big-O tells you how the work grows as n grows.</li>
       <li>Try <a href="#simplify">simplifying one expression</a>. Combine terms first, then keep the fastest-growing term.</li>
       <li>Use <a href="#count">the step-count table</a> on <a href="#examples">worked examples 1–5</a>. Count how many times each loop body actually runs.</li>
+      <li>Use the <a href="#case-vs-bound">case and bound picture</a> to see why “worst case” and “Big-O” answer different questions.</li>
       <li>Open the <a href="#quick-check">Quick check</a> and answer before revealing the result. Read <a href="#amortized">amortized cost</a> if you have more time.</li>
     </ol>
     <p>The proofs and later examples are extra practice. Come back to them when the short route feels familiar.</p>
@@ -63,6 +64,7 @@
     <li><a href="#count">Counting steps (the exam method)</a></li>
     <li><a href="#examples">Worked examples</a></li>
     <li><a href="#notation">O, Ω, Θ definitions</a></li>
+    <li><a href="#case-vs-bound">Cases and bounds: how they connect</a></li>
     <li><a href="#facts">Big-O facts &amp; tutorial proofs</a></li>
     <li><a href="#amortized">Amortized complexity</a></li>
     <li><a href="#extra">Recurrences, and where P &amp; NP went</a></li>
@@ -73,7 +75,7 @@
   <div class="tbl"><table>
     <tr><th>Case</th><th>When it happens</th><th>Comparisons</th><th>Big-O</th></tr>
     <tr><td><b>Best</b></td><td>Target is the <b>first</b> item</td><td>1</td><td>O(1)</td></tr>
-    <tr><td><b>Average</b></td><td>Target is somewhere in the <b>middle</b> on average</td><td>≈ n/2</td><td>O(n)</td></tr>
+    <tr><td><b>Average</b></td><td>If the target is present and equally likely to be at any position, its position is in the <b>middle</b> on average</td><td>(n + 1)/2</td><td>O(n)</td></tr>
     <tr><td><b>Worst</b></td><td>Target is <b>last</b> or <b>not there</b></td><td>n</td><td>O(n)</td></tr>
   </table></div>
   <div class="box mem"><span class="t">🧠 Remember</span>We usually report the <b>worst case</b>: it is a <b>guarantee</b>, the most time the algorithm will ever take for size n.</div>
@@ -289,21 +291,24 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <div class="panel"><h4>Θ example</h4><p>A lecturer marking all n exam papers must touch every paper, so the best and worst cases are both proportional to n: <b>Θ(n)</b>.</p></div>
   </div>
 
-  <h3>⚠️ Scenario ≠ bound</h3>
-  <p>A common trap is mixing up <b>which input you test</b> (the scenario) with <b>how you describe the growth</b> (the bound). They are two separate choices.</p>
-  <div class="two">
-    <div class="panel"><h4>1 · What are you testing? (scenario)</h4>
-      <p>⛈️ <b>Worst case:</b> the unluckiest input (search finds it last).</p>
-      <p>☀️ <b>Best case:</b> the luckiest input (search finds it first).</p>
-      <p>⚖️ <b>Average case:</b> a typical input (about halfway).</p>
-      <p>☕ <b>Amortized:</b> the average cost per operation over a <b>sequence</b> (one rare resize + many cheap appends).</p></div>
-    <div class="panel"><h4>2 · How do you measure it? (bound)</h4>
-      <p>🏠 <b>O:</b> ceiling, “at most”.</p>
-      <p>🪵 <b>Ω:</b> floor, “at least”.</p>
-      <p>🥪 <b>Θ:</b> sandwich, “exactly this rate”.</p>
-      <p>Any scenario can be described with any bound: “the worst case of sequential search is Θ(n)”, “the best case is O(1)”.</p></div>
+  <h3 id="case-vs-bound">How cases and bounds connect</h3>
+  <p>First decide <b>which costs you are studying</b>. Then decide <b>what claim you can make about how those costs grow</b>. The same bound symbols work for different cases.</p>
+  <div class="concept-choice" aria-label="Choose a case or sequence, then choose a growth bound">
+    <div class="concept-column"><h4>1 · Choose the situation</h4>
+      <div><b>Best case</b><span>The target is first, so the search checks one item.</span></div>
+      <div><b>Worst case</b><span>The target is last or absent, so the search checks n items.</span></div>
+      <div><b>Average case</b><span>Assume the target is equally likely to be at each position. It takes (n + 1)/2 checks on average.</span></div>
+      <div><b>Amortized</b><span>Study a whole sequence, such as many appends with a rare expensive resize.</span></div>
+    </div>
+    <div class="concept-arrow" aria-hidden="true">→</div>
+    <div class="concept-column"><h4>2 · Choose the growth claim</h4>
+      <div><b>O: ceiling</b><span>Its cost grows no faster than this rate, up to a fixed multiplier.</span></div>
+      <div><b>Ω: floor</b><span>Its cost grows at least this fast, up to a fixed multiplier.</span></div>
+      <div><b>Θ: both</b><span>Its cost stays between a floor and a ceiling with the same growth rate.</span></div>
+    </div>
   </div>
-  <div class="box trap"><span class="t">⚠️ Big-O does NOT mean worst case</span>The worst case is the <b>input</b>. Big-O is just the <b>ceiling</b>. We often quote O for the worst case because a ceiling on the worst case is a guarantee for every input.</div>
+  <div class="box ok"><span class="t">Follow one example across</span>For sequential search, choose the <b>worst case</b>: the target is last, so you check n items. That cost is <b>Θ(n)</b>, which also means it is O(n) and Ω(n). For the <b>best case</b>, you check one item, so its cost is Θ(1).</div>
+  <div class="box trap"><span class="t">⚠️ Big-O does not mean worst case</span>The worst case chooses which input cost to study. Big-O says that the chosen cost has an upper growth bound. We often give an O bound for the worst case because that gives a guarantee for every input of that size.</div>
 
   <h2 id="facts">Big-O facts and the tutorial proofs</h2>
   <p>These are the standard properties of Big-O, as in Drozdek’s textbook. Your class handout (“Properties of Big-O, Facts 1–7”) may number them differently.</p>
@@ -334,8 +339,15 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p><b>O(nᵏ):</b> for n ≥ 2, lg n ≥ 1, so a·nᵏ / lg n ≤ a·nᵏ. Take c = a and N = 2. ✔</p>
     <p><b>Not Θ(nᵏ):</b> Θ would also need Ω, so a·nᵏ / lg n ≥ c·nᵏ for all large n. Divide by nᵏ: a / lg n ≥ c, which means lg n ≤ a/c. That fails once n &gt; 2^(a/c). So no such c works: it is <b>not Ω(nᵏ)</b>, hence <b>not Θ(nᵏ)</b>. ∎</p>
     <p>Intuition: dividing by lg n makes it grow <i>slightly slower</i> than nᵏ, so nᵏ is a ceiling but not a floor.</p>
-    <p><b>See it:</b> divide everything by nᵏ, and the question becomes whether a / lg n stays above a flat floor c. It never does: it keeps sinking.</p>
-    <div data-chart="lgn"></div>
+    <p><b>See it:</b> divide everything by nᵏ. For a = 1, the ratio becomes 1 / lg n. Each time n doubles, lg n grows by 1, so the ratio gets smaller:</p>
+    <div class="ratio-trail" role="img" aria-label="For n of 2, 4, 16, 64, and 256, the ratio 1 divided by log base 2 of n is 1, one half, one quarter, one sixth, and one eighth, respectively">
+      <div><b>n = 2</b><span>1 / lg n = 1</span><i style="--ratio:100%"></i></div>
+      <div><b>n = 4</b><span>1 / lg n = 1/2</span><i style="--ratio:50%"></i></div>
+      <div><b>n = 16</b><span>1 / lg n = 1/4</span><i style="--ratio:25%"></i></div>
+      <div><b>n = 64</b><span>1 / lg n = 1/6</span><i style="--ratio:16.67%"></i></div>
+      <div><b>n = 256</b><span>1 / lg n = 1/8</span><i style="--ratio:12.5%"></i></div>
+    </div>
+    <p>For example, a proposed floor of 1/5 is already broken at n = 64, because 1/6 is smaller. Choosing a still lower positive floor only delays this: the ratio keeps approaching zero as n grows.</p>
     <div class="box mem"><span class="t">🥪 No sandwich</span>Ceiling ✔ (it is O(nᵏ)), floor ✘ (it is not Ω(nᵏ)), so it is <b>not Θ(nᵏ)</b>.</div></div></details>
 
   <h2 id="amortized">Amortized complexity</h2>
