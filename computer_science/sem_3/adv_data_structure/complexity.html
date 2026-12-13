@@ -17,7 +17,7 @@
 
 <main>
   <h1>⏱️ Algorithm Complexity Analysis</h1>
-  <div class="meta"><span class="chip">⏱ 15 min quick route · longer for the full page</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
+  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Exam Q2 · 25 marks</span></div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
     <ul><li>The <b>input size n</b> is the number of items an algorithm handles. If it searches a list of 100 names, n is 100.</li><li><b>Complexity</b> describes how the amount of work changes as n grows.</li><li><b>log₂n</b> counts how many times you can halve n before reaching 1. Starting with 8, you halve it three times: 8 → 4 → 2 → 1. Therefore, log₂8 is 3.</li></ul>
@@ -29,7 +29,26 @@
     <p>Each time the outer loop runs, the inner loop runs from start to finish. That is why you multiply their run counts.</p>
     <div class="study-example"><span class="study-label">See it</span><p>Suppose the outer loop runs three times. Each coloured row below is one outer pass, and each square is one run of the inner loop.</p><div class="loop-visual" role="img" aria-label="Three rows of three squares show nine inner-loop runs"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><p class="visual-caption">Three rows with three squares each give 3 + 3 + 3 = 9 inner runs.</p><p>When both loops run n times, the same pattern has n rows and n squares per row. That makes <code>n × n = n²</code> inner runs.</p></div>
     <details class="study-try"><summary>Draw four rows of four squares. How many inner-loop runs do they show?</summary><div class="body"><p><b>The inner loop runs 16 times.</b> It runs four times on each of four outer passes, so the total is 4 + 4 + 4 + 4 = 16. If the inner loop ran a different number of times on each pass, you would add those counts instead.</p></div></details>
-    <p class="study-next">Next: see <a href="#count">how to count steps</a> or use the <a href="#case-vs-bound">case and bound picture</a>. Then try the <a href="#quick-check">Quick check</a>.</p>
+    <p class="study-next">Next: learn <a href="#constants">what c and N do in Big-O</a>, then use the <a href="#case-vs-bound">case and bound picture</a>. Return to <a href="#count">step counting</a> when those ideas feel clear.</p>
+  </section>
+
+  <section class="concept-lesson" id="constants" aria-labelledby="constants-title">
+    <h2 id="constants-title">Why do Big-O proofs use c and N?</h2>
+    <p>Suppose a program takes <b>f(n) = 3n + 2</b> steps. We want to compare its work with <b>n</b>, the number of items. To show that f(n) is O(n), we need to find <em>one</em> positive multiplier c and one starting size N for which <b>3n + 2 ≤ c·n for every n ≥ N</b>.</p>
+    <div class="visual-pair">
+      <div><strong>c changes the height of the ceiling.</strong><p>Choosing c = 4 makes the comparison line <b>4n</b>. A larger c lifts that line higher; c is not an input size.</p></div>
+      <div><strong>N chooses where the guarantee starts.</strong><p>With c = 4, the comparison works from <b>N = 2</b> onward. N is a size of the input, not the height of the line.</p></div>
+    </div>
+    <div class="threshold-strip" aria-label="At n equals 1 the proposed ceiling fails; at n equals 2 it holds; at n equals 10 it still holds">
+      <div class="before"><b>n = 1</b><span>f(1) = 5, but 4n = 4.</span><strong>Ceiling fails here.</strong></div>
+      <div><b>n = 2</b><span>f(2) = 8 and 4n = 8.</span><strong>Ceiling starts here.</strong></div>
+      <div><b>n = 10</b><span>f(10) = 32 and 4n = 40.</span><strong>Still below it.</strong></div>
+    </div>
+    <p>The picture gives a clue; the algebra gives the guarantee for <em>every</em> larger input: <b>3n + 2 ≤ 4n</b> is the same as <b>2 ≤ n</b>. Therefore c = 4 and N = 2 work.</p>
+    <div class="box ok"><span class="t">What happens before N?</span>The program still has a real cost at n = 1. This particular ceiling fails there, but Big-O only requires one ceiling that holds from some N onward. We describe the <b>whole function</b> as O(n); we do not give n = 1 its own Big-O class. A different choice, such as c = 5, works already from n = 1. The valid c and N are <b>not unique</b>.</div>
+    <p>Not every positive c works. For example, c = 2 would require 3n + 2 ≤ 2n, which is false for every positive n. We choose c and N that actually make the inequality true.</p>
+    <details class="study-try"><summary>Try it: with c = 5, what is a valid starting size N?</summary><div class="body"><p><b>N = 1 works.</b> The inequality 3n + 2 ≤ 5n becomes 2 ≤ 2n, which holds for every integer n ≥ 1. You could also choose a later N, but 1 is the first valid positive input size for this choice of c.</p></div></details>
+    <p>For a lower bound, choose a floor instead: <b>3n + 2 ≥ 3n</b> already holds from n = 1. To claim Θ(n), use the floor and ceiling together from the later starting point, <b>N = 2</b>. <a href="#notation">See both lines on the graph.</a></p>
   </section>
 
   <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
@@ -45,26 +64,27 @@
   </div>
   </div></details>
 
-  <details class="study-reference" id="quick-route"><summary>Route through the full complexity page</summary><div class="body"><div class="box exam"><span class="t">🎯 Five useful stops</span>
+  <details class="study-reference" id="quick-route"><summary>Route through the full complexity page</summary><div class="body"><div class="box exam"><span class="t">🎯 Short route after the two starting examples</span>
     <ol>
-      <li>Read <a href="#ladder">the Big-O ladder</a>. <b>n</b> means the number of items; Big-O tells you how the work grows as n grows.</li>
+      <li>Use the <a href="#case-vs-bound">case and bound picture</a> to see why “worst case” and “Big-O” answer different questions.</li>
+      <li>Read <a href="#ladder">the Big-O ladder</a> to compare how quickly different amounts of work grow.</li>
       <li>Try <a href="#simplify">simplifying one expression</a>. Combine terms first, then keep the fastest-growing term.</li>
       <li>Use <a href="#count">the step-count table</a> on <a href="#examples">worked examples 1–5</a>. Count how many times each loop body actually runs.</li>
-      <li>Use the <a href="#case-vs-bound">case and bound picture</a> to see why “worst case” and “Big-O” answer different questions.</li>
-      <li>Open the <a href="#quick-check">Quick check</a> and answer before revealing the result. Read <a href="#amortized">amortized cost</a> if you have more time.</li>
+      <li>Use the <a href="#amortized">eight-append picture</a> to see why amortized cost studies a whole sequence. Then open the <a href="#quick-check">Quick check</a> and answer before revealing the result.</li>
     </ol>
     <p>The proofs and later examples are extra practice. Come back to them when the short route feels familiar.</p>
   </div></div></details>
 
   <details class="study-reference"><summary>Jump to a section</summary><div class="body"><div class="toc"><b>On this page</b><ol>
+    <li><a href="#constants">What c and N mean</a></li>
     <li><a href="#cases">Best, average and worst case</a></li>
+    <li><a href="#case-vs-bound">Cases and bounds: how they connect</a></li>
     <li><a href="#how">Practical vs theoretical</a></li>
     <li><a href="#ladder">The Big-O ladder</a></li>
     <li><a href="#simplify">Simplifying expressions</a></li>
     <li><a href="#count">Counting steps (the exam method)</a></li>
     <li><a href="#examples">Worked examples</a></li>
     <li><a href="#notation">O, Ω, Θ definitions</a></li>
-    <li><a href="#case-vs-bound">Cases and bounds: how they connect</a></li>
     <li><a href="#facts">Big-O facts &amp; tutorial proofs</a></li>
     <li><a href="#amortized">Amortized complexity</a></li>
     <li><a href="#extra">Recurrences, and where P &amp; NP went</a></li>
@@ -81,6 +101,25 @@
   <div class="box mem"><span class="t">🧠 Remember</span>We usually report the <b>worst case</b>: it is a <b>guarantee</b>, the most time the algorithm will ever take for size n.</div>
   <p>Algorithm analysis should <b>not</b> depend on the programming language, the computer (CPU, OS) or the data type. It <b>should</b> depend on the <b>input size n</b>.</p>
 
+  <h3 id="case-vs-bound">How cases and bounds connect</h3>
+  <p>First decide <b>which costs you are studying</b>. Then decide <b>what claim you can make about how those costs grow</b>. The same bound symbols work for different cases.</p>
+  <div class="concept-choice" aria-label="Choose a case or sequence, then choose a growth bound">
+    <div class="concept-column"><h4>1 · Choose the situation</h4>
+      <div><b>Best case</b><span>The target is first, so the search checks one item.</span></div>
+      <div><b>Worst case</b><span>The target is last or absent, so the search checks n items.</span></div>
+      <div><b>Average case</b><span>Assume the target is equally likely to be at each position. It takes (n + 1)/2 checks on average.</span></div>
+      <div><b>Amortized</b><span>Study a whole sequence, such as many appends with a rare expensive resize.</span></div>
+    </div>
+    <div class="concept-arrow" aria-hidden="true">→</div>
+    <div class="concept-column"><h4>2 · Choose the growth claim</h4>
+      <div><b>🏠 O: ceiling</b><span>Its cost grows no faster than this rate, up to a fixed multiplier.</span></div>
+      <div><b>🪵 Ω: floor</b><span>Its cost grows at least this fast, up to a fixed multiplier.</span></div>
+      <div><b>🥪 Θ: both (sandwich)</b><span>Its cost stays between a floor and a ceiling with the same growth rate.</span></div>
+    </div>
+  </div>
+  <div class="box ok"><span class="t">Follow one example across</span>For sequential search, choose the <b>worst case</b>: the target is last, so you check n items. That cost is <b>Θ(n)</b>, which also means it is O(n) and Ω(n). For the <b>best case</b>, you check one item, so its cost is Θ(1).</div>
+  <div class="box trap"><span class="t">⚠️ Big-O does not mean worst case</span>The worst case chooses which input cost to study. Big-O says that the chosen cost has an upper growth bound. We often give an O bound for the worst case because that gives a guarantee for every input of that size.</div>
+
   <h2 id="how">Two ways to find the complexity</h2>
   <div class="two">
     <div class="panel"><h4>🧪 Practically (experiment)</h4><p>Implement the algorithm, run it on inputs of different sizes, and time it.</p><p>✘ The result depends on the <b>compiler</b>, the <b>computer</b>, the <b>input data</b> and the <b>programming style</b>, so it is hard to compare fairly.</p></div>
@@ -91,6 +130,7 @@
   <div class="box ok"><span class="t">Why do we compare growth, not seconds?</span>If one computer is twice as fast, both algorithms finish sooner, but their growth patterns stay the same. A one-pass task checks about n items; a two-full-loop task checks about n × n pairs. When n doubles, those amounts become about 2n and 4n².</div>
   <div class="rule">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ)</div>
   <div data-chart="growth"></div>
+  <p class="mobile-chart-hint">On a phone, swipe the graph sideways to read its labels. “Show the numbers” below it gives the same values as a table.</p>
   <p class="small">👆 Hover over (or tap) the chart to read the exact numbers at each n. Notice that 2ⁿ shoots off the top before n = 7, while log n barely leaves the floor.</p>
   <div class="tbl"><table>
     <tr><th>Big-O</th><th>Name</th><th>Typical code shape</th><th>If n doubles, time becomes…</th></tr>
@@ -281,34 +321,16 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <div class="pic c1"><div class="pic-ico">🏠</div><div class="pic-t">Big-O = ceiling</div><div class="pic-d">“At most.” After some N, f(n) never goes above c·g(n).</div></div>
     <div class="pic c3"><div class="pic-ico">🪵</div><div class="pic-t">Big-Ω = floor</div><div class="pic-d">“At least.” After some N, f(n) never drops below c·g(n).</div></div>
     <div class="pic c4"><div class="pic-ico">🥪</div><div class="pic-t">Big-Θ = sandwich</div><div class="pic-d">Trapped between a ceiling and a floor of the <b>same</b> g(n).</div></div>
-    <div class="pic c2"><div class="pic-ico">🚦</div><div class="pic-t">N = starting line</div><div class="pic-d">Small n is a messy start. Only n ≥ N counts.</div></div>
+    <div class="pic c2"><div class="pic-ico">🚦</div><div class="pic-t">N = starting line</div><div class="pic-d">This chosen bound is guaranteed from N onward. It may also happen to hold earlier.</div></div>
   </div>
   <div data-chart="bounds"></div>
+  <p class="mobile-chart-hint">On a phone, swipe the graph sideways to read its labels. “Show the numbers” below it gives the same values as a table.</p>
   <h3>Mini proof (how to show it)</h3>
-  <p><b>Claim:</b> f(n) = 3n + 2 is O(n).<br>Pick <b>c = 4, N = 2</b>: 3n + 2 ≤ 4n ⇔ 2 ≤ n, which is true for all n ≥ 2. ✔<br>It is also Ω(n) with c = 3, N = 1 (since 3n + 2 ≥ 3n). So it is <b>Θ(n)</b>.</p>
+  <p>This is the same <a href="#constants">c and N example</a> from the start. The ceiling 4n works from n = 2, and the floor 3n works from n = 1. Use the later starting point, N = 2, to claim both at once: <b>3n ≤ 3n + 2 ≤ 4n</b> for every n ≥ 2. Therefore f(n) is <b>Θ(n)</b>.</p>
   <div class="two">
     <div class="panel"><h4>Ω example</h4><p>Linear search for “Aiman” in 1,000 contacts. If Aiman is first, it takes 1 comparison. Nothing can be faster, so it is <b>Ω(1)</b>.</p></div>
     <div class="panel"><h4>Θ example</h4><p>A lecturer marking all n exam papers must touch every paper, so the best and worst cases are both proportional to n: <b>Θ(n)</b>.</p></div>
   </div>
-
-  <h3 id="case-vs-bound">How cases and bounds connect</h3>
-  <p>First decide <b>which costs you are studying</b>. Then decide <b>what claim you can make about how those costs grow</b>. The same bound symbols work for different cases.</p>
-  <div class="concept-choice" aria-label="Choose a case or sequence, then choose a growth bound">
-    <div class="concept-column"><h4>1 · Choose the situation</h4>
-      <div><b>Best case</b><span>The target is first, so the search checks one item.</span></div>
-      <div><b>Worst case</b><span>The target is last or absent, so the search checks n items.</span></div>
-      <div><b>Average case</b><span>Assume the target is equally likely to be at each position. It takes (n + 1)/2 checks on average.</span></div>
-      <div><b>Amortized</b><span>Study a whole sequence, such as many appends with a rare expensive resize.</span></div>
-    </div>
-    <div class="concept-arrow" aria-hidden="true">→</div>
-    <div class="concept-column"><h4>2 · Choose the growth claim</h4>
-      <div><b>🏠 O: ceiling</b><span>Its cost grows no faster than this rate, up to a fixed multiplier.</span></div>
-      <div><b>🪵 Ω: floor</b><span>Its cost grows at least this fast, up to a fixed multiplier.</span></div>
-      <div><b>🥪 Θ: both (sandwich)</b><span>Its cost stays between a floor and a ceiling with the same growth rate.</span></div>
-    </div>
-  </div>
-  <div class="box ok"><span class="t">Follow one example across</span>For sequential search, choose the <b>worst case</b>: the target is last, so you check n items. That cost is <b>Θ(n)</b>, which also means it is O(n) and Ω(n). For the <b>best case</b>, you check one item, so its cost is Θ(1).</div>
-  <div class="box trap"><span class="t">⚠️ Big-O does not mean worst case</span>The worst case chooses which input cost to study. Big-O says that the chosen cost has an upper growth bound. We often give an O bound for the worst case because that gives a guarantee for every input of that size.</div>
 
   <h2 id="facts">Big-O facts and the tutorial proofs</h2>
   <p>These are the standard properties of Big-O, as in Drozdek’s textbook. Your class handout (“Properties of Big-O, Facts 1–7”) may number them differently.</p>
@@ -352,8 +374,13 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
 
   <h2 id="amortized">Amortized complexity</h2>
   <p><b>Amortized</b> means spreading the cost of occasional expensive operations across a whole sequence. Imagine saving a little from each cheap operation to pay for a rare expensive one.</p>
-  <div class="rule">Amortized cost = total cost of a sequence of operations ÷ number of operations</div>
-  <p><b>Why?</b> Sometimes one operation is <b>very expensive</b> but happens <b>rarely</b>. Multiplying n × (worst case) gives a bound that is too pessimistic. Amortized analysis gives a <b>tighter</b> upper bound for the <b>whole sequence</b>.</p>
+  <p><b>Why do we need it?</b> A dynamic array occasionally copies all its items to a larger array. That one append is slow, but many cheap appends must occur before the next resize. Multiplying the cost of one resize by the number of appends pretends that every append resizes, which cannot happen.</p>
+  <p>Start with an empty array that has room for one item. Each number below is the actual cost of one append: one step to add the new item, plus one step per old item copied if the array is full.</p>
+  <div class="append-strip" role="img" aria-label="Eight appends have costs 1, 2, 3, 1, 5, 1, 1, 1. Appends 2, 3, and 5 resize the array. The total cost is 15 steps.">
+    <div><b>1</b><span>1 step</span></div><div class="resize"><b>2</b><span>2 steps</span></div><div class="resize"><b>3</b><span>3 steps</span></div><div><b>4</b><span>1 step</span></div><div class="resize"><b>5</b><span>5 steps</span></div><div><b>6</b><span>1 step</span></div><div><b>7</b><span>1 step</span></div><div><b>8</b><span>1 step</span></div>
+  </div>
+  <p>The eight appends cost <b>15 steps total</b>, or 15 ÷ 8 steps per append in this example. Append 5 alone costs 5 steps. For any longer sequence, the sizes copied at resizes are 1, 2, 4, 8, …; their sum stays below twice the number of appends. Therefore the <b>total</b> is O(n) for n appends, giving <b>O(1) amortized per append</b>.</p>
+  <div class="box mem"><span class="t">How is this different from average case?</span>Average-case analysis assumes a probability distribution over inputs. This amortized bound uses the array's resize rule: it limits the total cost of <em>every</em> sequence of appends, without assuming lucky inputs. One append can still be slow.</div>
   <p>Rule: the sum of the amortized costs must be <b>≥</b> the sum of the actual costs, so it is still a safe upper bound:</p>
   <div class="rule">Σ amortized(i) &nbsp;≥&nbsp; Σ actual(i) &nbsp;&nbsp;(for i = 1 … n)</div>
   <p>Think of the amortized cost as the amount you <b>charge</b> an operation, not what it actually costs. You may overcharge cheap operations and undercharge expensive ones, as long as the total charged covers the total cost.</p>
@@ -427,6 +454,8 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p>The <b>table-lookup method</b>: match the recurrence against a standard table of known forms and read off the answer.</p></div></details>
 
   <h2 id="quick-check">Quick check</h2>
+  <details><summary>For f(n) = 3n + 2, the ceiling 4n fails at n = 1. Does that mean f(n) is not O(n)?</summary><div class="body"><p><span class="ans">No.</span> Big-O asks for one positive c and one N that work for every n ≥ N. With c = 4, the inequality holds from N = 2 onward. The cost at n = 1 still exists; this chosen ceiling simply does not cover it. <a href="#constants">Review the three-number picture</a> if this feels surprising.</p></div></details>
+  <details><summary>Can you choose any positive c for the claim 3n + 2 is O(n)?</summary><div class="body"><p><span class="ans">No. You need a c that actually makes the inequality work from some N onward.</span> c = 2 fails because 3n + 2 is always larger than 2n for positive n. c = 4 works from n = 2. You only need to find one working pair of c and N.</p></div></details>
   <details><summary>An outer loop runs 3 times. An inner loop runs 1, then 2, then 3 times. Why is the total 6 rather than 9?</summary><div class="body"><p><span class="ans">The inner count changes.</span> Add its real work: 1 + 2 + 3 = 6. Multiplying 3 × 3 would incorrectly assume 3 inner runs on every pass.</p></div></details>
   <details><summary>Order these from smallest to largest: n log n, 2ⁿ, log n, n², n</summary><div class="body"><p><span class="ans">log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ</span></p></div></details>
   <details><summary>How many steps does the header <code>for (int a = 2; a &lt;= n; a++)</code> take?</summary><div class="body"><p><span class="ans">n − 2 + 1 = n − 1</span> (rule: b − a + 1).</p></div></details>
