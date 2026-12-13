@@ -27,8 +27,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why move a searched key to the root?</h2>
     <p>A splay tree moves each accessed key to the root. If you use that key again soon, the next search can find it immediately.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="C(B(A,-),D)"></div><figcaption>Before the search, A is two edges below the root.</figcaption></figure><figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption>After splaying A, it becomes the root.</figcaption></figure></div><p>The first search must travel down to A. The rotations then move A to the top, so a second search for A starts and ends at the root.</p></div>
-    <details class="study-try"><summary>Try it: if you search for A again immediately, how many nodes do you check?</summary><div class="body"><p><b>You check just one node.</b> A is now the root, so the second search finds it on its first comparison. The first search may have been slow because A started deeper in the tree.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="C(B(A,-),D)" data-hl="A"></div><figcaption>Before the search, A is two edges below the root.</figcaption></figure><figure><div class="tree" data-bin="A(-,B(-,C(-,D)))" data-hl="A"></div><figcaption>After splaying A, it becomes the root.</figcaption></figure></div><div class="visual-flow" aria-label="Find A, rotate at C and B, then A reaches the root"><div class="flow-node">Find A below B and C</div><div class="flow-arrow">rotate at C, then B</div><div class="flow-node">A reaches the root</div></div><p>The first search must travel down to A. The rotations then move A to the top, so a second search for A starts and ends at the root.</p></div>
+    <details class="study-try"><summary>Point to A in the new tree. If you search for A again immediately, how many nodes do you check?</summary><div class="body"><p><b>You check just one node.</b> A is now the root, so the second search finds it on its first comparison. The first search may have been slow because A started deeper in the tree.</p></div></details>
     <p class="study-next">Next: step through <a href="#moves">the three moves</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -104,15 +104,12 @@
     <li>Expensive operations make the tree shallower, which “pays” for later cheap ones (see <a href="complexity.html#amortized">amortized analysis</a>).</li>
   </ul>
 
-  <details><summary>The amortized proof with ranks (low priority: your lecturer marked it “no need”)</summary><div class="body">
-    <ul>
-      <li>Define <b>rank(v) = log₂(number of nodes in v’s subtree)</b>. Imagine each node v stores rank(v) “cyber-dollars”, which act as the potential.</li>
-      <li>Actual cost: zig = $1, zig-zig = $2, zig-zag = $2. Splaying a node at depth d therefore costs about $d.</li>
-      <li>Change in the stored dollars per step (as on the slides): <b>zig ≤ rank′(x) − rank(x)</b>, and <b>zig-zig or zig-zag ≤ 3(rank′(x) − rank(x)) − 2</b>. Here rank′ is the rank after the step.</li>
-      <li>Adding up all the steps (the sum telescopes): splaying a node x at depth d changes the dollars by at most <b>3(rank(r) − rank(x)) − d + 2</b>, where r is the root.</li>
-      <li>So the total cost (the d actual dollars plus that change) is at most <b>3(rank(r) − rank(x)) + 2 ≤ 3 log₂n + 2</b>. That is <b>O(log n) amortized</b>.</li>
-      <li><b>Balance theorem</b> (Sleator &amp; Tarjan): m operations on an n-node splay tree take O(m(1 + log n) + n log n) time in total.</li>
-    </ul></div></details>
+  <details><summary>Optional proof idea: why the cost is O(log n) across a sequence</summary><div class="body">
+    <p>Let the <b>size</b> of a node be the number of nodes in its subtree, and let its <b>rank</b> be log₂(size). Add the ranks of all nodes to get a potential value for the whole tree. The potential tracks how the tree's shape changes.</p>
+    <p>A zig uses one rotation, while a zig-zig or zig-zag uses two. The access lemma bounds the cost of splaying node x by <b>3(rank(root) − rank(x)) + 1</b> after accounting for the change in potential. The root's rank is log₂n, and every node's rank is at least 0, so this is at most <b>3 log₂n + 1</b> amortized cost for that access.</p>
+    <p>When you add the amortized costs across many accesses, the potential changes cancel between operations. This gives the balance theorem: starting with an arbitrary n-node tree, m operations take <b>O(m log n + n log n)</b> total time. This bound applies to the sequence even though one individual operation may take O(n).</p>
+    <p>The full algebra is beyond the exam route; the key distinction is between one operation's cost and a bound on the whole sequence.</p>
+  </div></details>
 
   <h2>AVL vs Splay (a past-year question)</h2>
   <div class="tbl"><table>

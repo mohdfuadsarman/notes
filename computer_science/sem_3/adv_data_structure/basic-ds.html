@@ -27,8 +27,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why is a stack useful for Undo?</h2>
     <p>When you press Undo, the program must reverse the <b>most recent</b> action first. A stack is useful because it gives you the most recently added item first.</p>
-    <div class="study-example"><span class="study-label">See it</span><p>Imagine that you do actions A, B, and C in that order. When you press Undo, the program removes C first because C was your latest action. A stack keeps C on top so that the program can remove it immediately.</p></div>
-    <details class="study-try"><summary>Try it: customers A, B, C arrive in that order. Who should be served first, and which structure fits?</summary><div class="body"><p><b>Customer A should be served first.</b> A queue gives you the earliest arrival first. A stack would give you C first, which would make the last arrival jump ahead of the others.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><p>Imagine that you do actions A, B, and C in that order. Compare where the next item comes from:</p><div class="visual-pair"><div><strong>Undo takes the newest action.</strong><div class="stack" aria-label="Stack with C on top, then B, then A"><div class="cell top">C ← top</div><div class="cell">B</div><div class="cell">A</div></div><p class="ds-caption">C is on top, so Undo removes C first.</p></div><div><strong>A queue takes the earliest arrival.</strong><div class="ds" aria-label="Queue with A at the front, then B and C"><span class="lbl">front →</span><div class="cell hl">A</div><div class="cell">B</div><div class="cell">C</div></div><p class="ds-caption">A is at the front, so a waiting line serves A first.</p></div></div></div>
+    <details class="study-try"><summary>Sketch a waiting line for customers A, B, C. Who leaves first, and which structure fits?</summary><div class="body"><p><b>Customer A should be served first.</b> A queue gives you the earliest arrival first. A stack would give you C first, which would make the last arrival jump ahead of the others.</p></div></details>
     <p class="study-next">Next: use the <a href="#pick">structure picker</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -113,7 +113,7 @@
   <div class="ds"><span class="lbl">head</span><div class="lnode"><span>10</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>20</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>30</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>40</span><span>NULL</span></div></div>
   <p>Nodes are <b>scattered</b> in memory and linked by <b>pointers</b>. Each node holds data plus a next pointer (a <b>doubly</b> linked list also has a prev pointer).</p>
   <ul>
-    <li><b>Sorted linked list:</b> keeps ascending or descending order with no duplicates. Inserts can go at the front, middle or rear.</li>
+    <li><b>Sorted linked list:</b> keeps keys in ascending or descending order. It may contain duplicates unless the program explicitly rejects them. A new key is inserted wherever it belongs in that order.</li>
     <li><b>Unsorted linked list:</b> no order.</li>
   </ul>
 
@@ -167,7 +167,7 @@
   <h2 id="quick-check">Quick check</h2>
   <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You may first need to find the spot.</span> Walking through n nodes costs O(n); changing the links after you reach it costs O(1).</p></div></details>
   <details><summary>A music app lets users “Play next”, remove songs and reorder while playing. Array or linked list?</summary><div class="body">
-    <p><span class="ans">Doubly linked list.</span> Inserting at position 3 of a 1,000-song array shifts 997 items (O(n)). In a linked list you change a few pointers (O(1)), it grows one node at a time, and you only ever move to the next or previous song, so random access isn’t needed.</p></div></details>
+    <p><span class="ans">A doubly linked list fits this use case.</span> Inserting at index 3 of a 1,000-song array shifts 997 items, which takes O(n) time. Once you have found the right song in a linked list, you can insert or remove it by changing a few links in O(1) time. Finding that song may still take O(n) time. Playback can follow the next and previous links.</p></div></details>
   <details><summary>Browser back and forward buttons. Which structure?</summary><div class="body">
     <p><span class="ans">Two stacks</span> (back stack and forward stack), or a <b>doubly linked list</b> with a <code>current</code> pointer. Back means <code>current = current.prev</code> and forward means <code>current = current.next</code>, both O(1). Visiting a new page drops the forward part.</p></div></details>
   <details><summary>What does LIFO stand for, and which structure uses it?</summary><div class="body"><p><span class="ans">Last In, First Out: a stack.</span> A queue is FIFO.</p></div></details>

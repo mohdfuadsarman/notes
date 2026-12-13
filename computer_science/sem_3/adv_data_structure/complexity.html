@@ -26,8 +26,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why do two full loops give O(n²)?</h2>
     <p>Each time the outer loop runs, the inner loop runs from start to finish. That is why you multiply their run counts.</p>
-    <div class="study-example"><span class="study-label">See it</span><p>Suppose the outer loop runs 3 times. If the inner loop runs 3 times on each outer pass, it runs <code>3 + 3 + 3 = 9</code> times altogether. When both loops run n times, the inner work happens <code>n × n = n²</code> times.</p></div>
-    <details class="study-try"><summary>Try it: the outer loop runs 4 times and the inner loop runs 4 times each time. How many inner runs?</summary><div class="body"><p><b>The inner loop runs 16 times.</b> It runs four times on each of four outer passes, so the total is 4 + 4 + 4 + 4 = 16. If the inner loop ran a different number of times on each pass, you would add those counts instead.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><p>Suppose the outer loop runs three times. Each coloured row below is one outer pass, and each square is one run of the inner loop.</p><div class="loop-visual" role="img" aria-label="Three rows of three squares show nine inner-loop runs"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><p class="visual-caption">Three rows with three squares each give 3 + 3 + 3 = 9 inner runs.</p><p>When both loops run n times, the same pattern has n rows and n squares per row. That makes <code>n × n = n²</code> inner runs.</p></div>
+    <details class="study-try"><summary>Draw four rows of four squares. How many inner-loop runs do they show?</summary><div class="body"><p><b>The inner loop runs 16 times.</b> It runs four times on each of four outer passes, so the total is 4 + 4 + 4 + 4 = 16. If the inner loop ran a different number of times on each pass, you would add those counts instead.</p></div></details>
     <p class="study-next">Next: see <a href="#count">how to count steps</a>, then try the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -127,6 +127,7 @@
 
   <h2 id="count">Counting steps: the exam method</h2>
   <div class="box ok"><span class="t">Why multiply for nested loops?</span>If the outer loop runs 3 times and the inner loop runs 4 times <b>on every outer pass</b>, the inner work runs 4 + 4 + 4 = 3 × 4 = 12 times. If the inner limit changes each pass, add the real counts instead; for example 1 + 2 + 3 = 6.</div>
+  <p>The tables below follow your lecture's simplified marking method: they count a loop header once per body run. A literal count of every comparison and increment would have different constants, but the Big-O growth would be the same.</p>
   <p>You fill a table: <b>one row per line of code → number of steps → total → Big-O</b>. These are the rules your lecture uses:</p>
   <div class="tbl"><table>
     <tr><th>Line of code</th><th>Steps</th></tr>
@@ -297,7 +298,7 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
 
   <details><summary>Tutorial 2.2 Q1: if f₁ is O(g₁), f₂ is O(g₂), and g₁(n) ≤ g₂(n) for all n &gt; k, then O(g₁) + O(g₂) is O(g₂)</summary><div class="body">
     <p><b>Given:</b> f₁(n) ≤ c₁g₁(n) for n ≥ N₁, and f₂(n) ≤ c₂g₂(n) for n ≥ N₂.</p>
-    <p><b>Take</b> N = max(N₁, N₂, k). For all n ≥ N:</p>
+    <p><b>Take</b> N = max(N₁, N₂, k + 1), because the given comparison holds only when n &gt; k. For all n ≥ N:</p>
     <p>f₁(n) + f₂(n) ≤ c₁g₁(n) + c₂g₂(n) ≤ c₁g₂(n) + c₂g₂(n) = (c₁ + c₂)·g₂(n)</p>
     <p>So f₁ + f₂ ≤ c·g₂ with c = c₁ + c₂, which means f₁ + f₂ is <b>O(g₂)</b>. ∎ &nbsp;(This is why we “keep only the biggest term”.)</p></div></details>
   <details><summary>Tutorial 2.2 Q2: a·nᵏ / lg n is O(nᵏ) but not Θ(nᵏ)</summary><div class="body">

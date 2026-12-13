@@ -38,8 +38,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does A ≤ₚ B make B the harder target?</h2>
     <p>The notation <b>A ≤ₚ B</b> means that you can quickly turn any question about A into an equivalent question about B. The translation keeps the YES or NO answer the same.</p>
-    <div class="study-example"><span class="study-label">See it</span><p>Start with a question about A. Translate it into a question about B, use a solver for B, and use that result to answer A. If B had a fast solver, this whole process would solve A quickly too. That is why B must be at least as hard as A.</p></div>
-    <details class="study-try"><summary>Try it: a known hard problem reduces to X. If X had a fast solver, what else would become fast?</summary><div class="body"><p><b>The known hard problem would become fast to solve too.</b> You could translate each question about that problem into a question about X and run the fast X solver. This is why the reduction shows that X is at least as hard as the known problem.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><div class="visual-flow" role="img" aria-label="Question about A is translated to a question about B, then a B solver returns an answer to A"><div class="flow-node">Question about A</div><div class="flow-arrow">translate quickly</div><div class="flow-node">Question about B</div><div class="flow-arrow">use B's solver</div><div class="flow-node">Answer to A</div></div><p>The translation keeps the YES or NO answer the same. If B had a fast solver, this whole path would answer A quickly too. That is why B is at least as hard as A.</p></div>
+    <details class="study-try"><summary>Draw the arrow from a known hard problem to X. If X had a fast solver, what else would become fast?</summary><div class="body"><p><b>The known hard problem would become fast to solve too.</b> You could translate each question about that problem into a question about X and run the fast X solver. This is why the reduction shows that X is at least as hard as the known problem.</p></div></details>
     <p class="study-next">Next: follow the <a href="#reductions">reduction example</a>, then try the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -59,7 +59,7 @@
   <h2>Why growth matters: polynomial vs exponential</h2>
   <div class="tbl"><table>
     <tr><th></th><th>Polynomial: n, n log n, n², n³ …</th><th>Exponential: 2ⁿ, n! …</th></tr>
-    <tr><td><b>Name</b></td><td><b>Tractable</b> (“efficient”)</td><td><b>Intractable</b></td></tr>
+    <tr><td><b>Typical growth</b></td><td>Often treated as efficiently scalable in complexity theory, although a large exponent can still be slow.</td><td>Eventually grows much faster; it may still be usable for a small input.</td></tr>
     <tr><td><b>n = 60</b></td><td>n³ ≈ 216,000 steps: instant</td><td>2⁶⁰ ≈ 1.15 × 10¹⁸ steps: over 35 years at 10⁹ steps per second</td></tr>
   </table></div>
   <p>Most famous hard problems have only exponential algorithms known, but nobody has <b>proved</b> that a fast one doesn’t exist. That open question is what this chapter is about.</p>
@@ -79,12 +79,12 @@
     <tr><td>A B D C E A</td><td>11</td></tr>
     <tr><td>A B E D C A</td><td><b>9</b> (shortest of these examples)</td></tr>
   </table></div>
-  <p>Brute force may try up to (n−1)!/2 tours, which explodes quickly. The decision version (“is there a tour ≤ 9?”) is in <b>NP</b>, because a YES answer comes with a tour you can check in polynomial time.</p>
+  <p>For a symmetric tour, where travelling A → B costs the same as B → A, brute force may need to check up to (n−1)!/2 different tours. The decision version (“is there a tour ≤ 9?”) is in <b>NP</b>, because a YES answer comes with a tour you can check in polynomial time.</p>
 
   <h2>P and NP</h2>
   <div class="tbl"><table>
     <tr><th>Class</th><th>Plain meaning</th><th>Formal idea from the slides</th><th>Examples</th></tr>
-    <tr><td><b>P</b></td><td>A YES/NO question can be <b>solved</b> in polynomial time</td><td>A normal (deterministic) computer solves it in O(nᵏ)</td><td>“Is this value in the list?” and “Is there a route shorter than K?” when routes are found by a polynomial shortest-path algorithm</td></tr>
+    <tr><td><b>P</b></td><td>A YES/NO question can be <b>solved</b> in polynomial time</td><td>A normal (deterministic) computer solves it in O(nᵏ)</td><td>“Is this value in the list?” and “Is there a route of total cost at most K?” when a shortest-path algorithm applies</td></tr>
     <tr><td><b>NP</b></td><td>A YES answer can be <b>verified</b> in polynomial time</td><td>A <b>non-deterministic</b> machine solves it in polynomial time by “guessing” the right answer, then checking it</td><td>Everything in P, plus TSP-decision, SAT, Hamiltonian cycle, …</td></tr>
   </table></div>
   <div class="box mem"><span class="t">🧠 NP does NOT mean “not polynomial”</span>NP stands for <b>N</b>on-deterministic <b>P</b>olynomial time. The slides’ picture: a magic computer that <b>guesses</b> the correct answer (or checks all answers in parallel), then <b>checks</b> it in polynomial time. If you couldn’t check a guess quickly, there’s no hope of solving the problem quickly either.</div>
@@ -149,12 +149,12 @@
   <h2>Who’s who</h2>
   <div class="tbl"><table>
     <tr><th>Problem</th><th>Question</th><th>Class</th></tr>
-    <tr><td>Sorting, searching, shortest path</td><td>—</td><td><b>P</b></td></tr>
+    <tr><td>Search and shortest-path decision questions</td><td>“Is this value present?” or “Does a route cost at most K?”</td><td><b>P</b></td></tr>
     <tr><td><b>SAT</b> / 3-SAT</td><td>Can this boolean formula be made TRUE?</td><td>NP-complete</td></tr>
     <tr><td>Hamiltonian cycle</td><td>Is there a cycle through every vertex once?</td><td>NP-complete</td></tr>
     <tr><td>TSP (decision)</td><td>Is there a tour ≤ K?</td><td>NP-complete</td></tr>
     <tr><td>Vertex cover, Clique, 0/1 Knapsack (decision), Graph 3-colouring</td><td>Does one exist of size or value K?</td><td>NP-complete</td></tr>
-    <tr><td>TSP (optimisation)</td><td>What is the shortest tour?</td><td>NP-hard (not known to be in NP)</td></tr>
+    <tr><td>TSP (optimisation)</td><td>What is the shortest tour?</td><td>NP-hard. The class NP is defined for YES/NO problems, so it does not directly classify this optimisation question.</td></tr>
     <tr><td><b>Halting problem</b></td><td>Will this program ever stop?</td><td>NP-hard, but <b>undecidable</b> (no algorithm at all, so it is not in NP)</td></tr>
   </table></div>
 

@@ -27,8 +27,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does an AVL tree rotate?</h2>
     <p>An AVL tree rotates when one side of a node becomes too tall. The rotation makes the tree shorter without breaking the rule that smaller keys belong on the left and larger keys belong on the right.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: 30, 20, and 10 form a long left chain.</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 becomes the root.</figcaption></figure></div><p>The rotation moves 20 above 30. Key 10 is still to the left of 20, and key 30 is still to the right. The longest path is now shorter, so searching needs fewer steps.</p></div>
-    <details class="study-try"><summary>Try it: insert 10, 20, 30. Which key should end up in the middle?</summary><div class="body"><p><b>Key 20 should become the root.</b> The three keys form a long right chain. A left rotation places 20 between 10 and 30, keeps them in search order, and shortens the longest path.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: 30, 20, and 10 form a long left chain.</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 becomes the root.</figcaption></figure></div><div class="visual-flow" aria-label="Left side becomes two levels taller, rotate right at 30, then 20 becomes the root"><div class="flow-node">Left side is too tall</div><div class="flow-arrow">rotate right at 30</div><div class="flow-node">20 becomes the root</div></div><p>The rotation moves 20 above 30. Key 10 is still to the left of 20, and key 30 is still to the right. The longest path is now shorter, so searching needs fewer steps.</p></div>
+    <details class="study-try"><summary>Sketch the tree after inserting 10, 20, 30. Which key should become the root?</summary><div class="body"><p><b>Key 20 should become the root.</b> The three keys form a long right chain. A left rotation places 20 between 10 and 30, keeps them in search order, and shortens the longest path.</p></div></details>
     <p class="study-next">Next: see <a href="#cases">the four rotation cases</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -131,7 +131,7 @@
   <div class="tbl"><table>
     <tr><th>Operation</th><th>AVL worst case</th></tr>
     <tr><td>Search</td><td>O(log n)</td></tr>
-    <tr><td>Insert (≤ 1 rotation, each O(1))</td><td>O(log n)</td></tr>
+    <tr><td>Insert (one repair using one or two O(1) rotations)</td><td>O(log n)</td></tr>
     <tr><td>Delete (may rotate on the way up)</td><td>O(log n)</td></tr>
   </table></div>
 

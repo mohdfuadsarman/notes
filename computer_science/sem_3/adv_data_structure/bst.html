@@ -28,8 +28,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why can a BST search skip a whole side?</h2>
     <p>At every node, all keys in the left subtree are smaller than the node's key, and all keys in the right subtree are larger. Once you compare your target with a node, you know which entire side cannot contain it.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="15(6,18)"></div><p>Searching for 9? At 15, go left. You can ignore 18 and everything below it because all of those keys are too big.</p></div>
-    <details class="study-try"><summary>Try it: searching for 20 at root 15. Which side can you ignore?</summary><div class="body"><p><b>You can ignore the left subtree.</b> Every key there is smaller than 15. Because 20 is larger than 15, it can only be in the right subtree.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="15(6,18)" data-hl="15,6"></div><div class="visual-flow" aria-label="Searching for 9 compares with 15, then 6, then reaches an empty right child"><div class="flow-node">9 &lt; 15: go left</div><div class="flow-arrow">compare again</div><div class="flow-node">9 &gt; 6: go right</div><div class="flow-arrow">reach empty spot</div><div class="flow-node">9 is not here</div></div><p>You never check 18 because every key on that side is larger than 15, while 9 is smaller.</p></div>
+    <details class="study-try"><summary>Draw a root labelled 15 and an arrow for a search for 20. Which side can you ignore?</summary><div class="body"><p><b>You can ignore the left subtree.</b> Every key there is smaller than 15. Because 20 is larger than 15, it can only be in the right subtree.</p></div></details>
     <p class="study-next">Next: step through <a href="#search">a search</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 
@@ -47,6 +47,7 @@
 
   <h2>The rule</h2>
   <div class="rule">left subtree &nbsp;&lt;&nbsp; node &nbsp;&lt;&nbsp; right subtree &nbsp;&nbsp;(at every node)</div>
+  <p>These drawings use distinct keys. The C++ example from the slides sends an equal key to the right, while the interactive tree rejects duplicate keys. State which convention you use if an exam question includes duplicates.</p>
   <div class="tree-row">
     <figure><div class="tree" data-bin="15(6(3(2,4),7(-,13(9,-))),18(17,20))"></div><figcaption>✔ A BST. Inorder: 2 3 4 6 7 9 13 15 17 18 20 (sorted!)</figcaption></figure>
     <figure><div class="tree" data-bin="6(2(1,8),9)" data-hl="8"></div><figcaption>✘ Not a BST: 8 is in 6’s <b>left</b> subtree but 8 &gt; 6.</figcaption></figure>

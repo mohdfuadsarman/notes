@@ -26,19 +26,32 @@
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one small win</span>
     <h2 id="study-question">Finish one example, then decide what to do next</h2>
-    <p>Open one topic. Read <b>Words first</b>, do its <b>Start here</b> example, and say why the answer works before revealing it. That is one complete study round.</p>
+    <p>Open one topic. Read <b>Words first</b>, follow its <b>Start here</b> picture, then sketch or predict the answer before revealing it. Say why the answer works in your own words. That is one complete study round.</p>
     <div class="study-example"><span class="study-label">Your first step</span><a href="basic-ds.html">Try the short data structure example →</a></div>
     <p class="study-next">When you finish that example, you can <a href="complexity.html">count how often a loop runs</a>, <a href="tree-basics.html">follow the order of a tree traversal</a>, or use the three-day plan below.</p>
+  </section>
+
+  <section class="course-map" aria-labelledby="course-map-title">
+    <h2 id="course-map-title">See how the topics connect</h2>
+    <p>Start with one branch. The words beside each arrow explain why the next topic follows.</p>
+    <div class="map-hub">Advanced data structures</div><div class="map-stem" aria-hidden="true"></div>
+    <div class="map-branches">
+      <div class="map-branch"><h3>Choose and measure</h3><a href="basic-ds.html#start">Basic structures</a><span class="map-link">then measure the work</span><a href="complexity.html#start">Complexity</a><p>Compare how much work different choices take as the data grows.</p></div>
+      <div class="map-branch"><h3>Learn search trees</h3><a href="tree-basics.html#start">Tree basics</a><span class="map-link">then apply nodes and paths</span><a href="bst.html#start">BST</a><p>Use key order to choose a search path.</p></div>
+      <div class="map-branch"><h3>Adapt a BST</h3><a href="avl.html#start">AVL</a><p>AVL rotates after changes to control height.</p><a href="splay.html#start">Splay</a><p>Splay rotates after access to move a used key to the root.</p></div>
+      <div class="map-branch"><h3>Store many keys</h3><a href="btree.html#start">B-tree</a><p>A B-tree stores several keys per node, which keeps large trees shallow.</p></div>
+    </div>
+    <p>To study the limits of what algorithms can solve quickly, open <a href="np.html#start">P and NP</a>.</p>
   </section>
 
   <div class="box exam"><span class="t">🎯 Start here if you have only a few days</span>
     <p>For each topic, read <b>Words first</b>, work through <b>Start here</b>, predict the answer, and then reveal it. Explain the reason aloud in your own words. Read the longer notes when you want another example or need to clear up a mistake.</p>
     <ol>
-      <li><b>Day 1:</b> Study <a href="basic-ds.html">basic structures</a> and <a href="complexity.html#start">complexity</a>. Then try <a href="past-year.html#q1">past-year Q1</a> and <a href="past-year.html#q2">Q2</a> to check whether you can use the ideas.</li>
+      <li><b>Day 1:</b> Study <a href="basic-ds.html">basic structures</a> and <a href="complexity.html#start">complexity</a>. Do the short <a href="np.html#start">P and NP</a> example because that topic may appear in Q2. Then try <a href="past-year.html#q1">past-year Q1</a> and <a href="past-year.html#q2">Q2</a>.</li>
       <li><b>Day 2:</b> Study <a href="tree-basics.html">tree basics</a>, <a href="bst.html">BSTs</a>, and <a href="avl.html">AVL trees</a>. Draw one insertion and one deletion yourself before pressing the animation's ▶ Next button.</li>
       <li><b>Day 3:</b> Study <a href="splay.html">splay trees</a> and <a href="btree.html">B-trees</a>. Then answer <a href="past-year.html">the past-year paper</a> on paper and use the <a href="cheatsheet.html">cheat sheet</a> to understand your mistakes.</li>
     </ol>
-    <p>Have extra time? Read <a href="np.html">P and NP</a> and redo the questions you missed the next day.</p>
+    <p>When you have extra time, read the longer <a href="np.html#reductions">P and NP reduction example</a> and redo the questions you missed the next day.</p>
   </div>
 
   <details><summary>New to the subject? Five words to know first</summary><div class="body">
@@ -52,7 +65,7 @@
   </div></details>
   <p class="ds-caption">Each topic page begins with a short “Words first” box and one guided example. Open “Full summary and exam rules” when you want a reminder.</p>
 
-  <h2>Topics</h2>
+  <details class="study-optional"><summary>Browse all topics and exam links</summary><div class="body">
   <div class="grid">
     <a class="card" href="basic-ds.html"><div class="ic">🧱</div><h3>1 · Basic Data Structures</h3><p>Learn why a queue suits a waiting line, while a stack suits Undo. Then choose structures for other situations.</p><span class="q">Exam Q1</span></a>
     <a class="card" href="complexity.html"><div class="ic">⏱️</div><h3>2 · Complexity Analysis</h3><p>Count how much work an algorithm does as the number of items grows.</p><span class="q">Exam Q2</span></a>
@@ -67,6 +80,7 @@
     <a class="card" href="past-year.html"><div class="ic">📝</div><h3>Past-year paper, worked</h3><p>Every question from the past midsem, with model answers and animations.</p></a>
     <a class="card" href="cheatsheet.html"><div class="ic">⚡</div><h3>Quick review sheet</h3><p>Review the key rules in short sentences before you try them from memory.</p></a>
   </div>
+  </div></details>
 
   <h2>What the midsem looks like</h2>
   <p>4 questions × 25 marks. This is the lecturer’s own map of the questions to the chapters:</p>
@@ -77,17 +91,6 @@
     <tr><td><b>Q3</b></td><td><a href="bst.html">BST</a>, <a href="avl.html">AVL</a></td><td>Lack of balance · AVL vs Splay · AVL insert or delete with rotations</td></tr>
     <tr><td><b>Q4</b></td><td><a href="splay.html">Splay</a>, <a href="btree.html">B-Tree</a></td><td>Splay steps for insert, access and delete · build a B-tree (order 3 or 5) · delete from it · the m<sup>h+1</sup>−1 formula</td></tr>
   </table></div>
-
-  <details><summary>Earlier start: suggested 6-day plan (10–15 December)</summary><div class="body">
-  <div class="tbl"><table>
-    <tr><th>Day</th><th>Do this</th><th>Time</th></tr>
-    <tr><td>Thu 10</td><td><a href="basic-ds.html">Basic DS</a> + <a href="past-year.html#q1">past-year Q1</a></td><td>~45 min</td></tr>
-    <tr><td>Fri 11</td><td><a href="complexity.html">Complexity</a>: practise the step-count tables, then amortized and <a href="np.html">P &amp; NP</a></td><td>~2 h</td></tr>
-    <tr><td>Sat 12</td><td><a href="tree-basics.html">Tree basics</a> (traversals), <a href="bst.html">BST</a> + <a href="avl.html">AVL</a>: draw the 4 rotation cases from memory</td><td>~2 h</td></tr>
-    <tr><td>Sun 13</td><td><a href="splay.html">Splay</a>: trace zig-zig and zig-zag by hand, check yourself with the playground</td><td>~1 h</td></tr>
-    <tr><td>Mon 14</td><td><a href="btree.html">B-Tree</a>: build order 3 and 5 trees, then delete from them</td><td>~1.5 h</td></tr>
-    <tr><td>Tue 15</td><td>Full <a href="past-year.html">past-year paper</a> under time, then the <a href="cheatsheet.html">cheat sheet</a></td><td>~2 h</td></tr>
-  </table></div></div></details>
 
   <div class="box trap"><span class="t">⚠️ Conventions these notes follow (they match your lecture slides)</span>
     <ul>

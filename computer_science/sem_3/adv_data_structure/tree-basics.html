@@ -27,8 +27,8 @@
     <span class="study-kicker">Start here · one small task</span>
     <h2 id="study-question">Why does inorder give sorted BST keys?</h2>
     <p>An <b>inorder traversal</b> visits the left subtree, then the current node, and then the right subtree. In a BST, every key in the left subtree is smaller than the current key, and every key in the right subtree is larger. Visiting in that order therefore prints the keys from smallest to largest.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><p>First visit 10 on the left, then 20 at the root, and finally 30 on the right. The output is 10, 20, 30, which is sorted.</p></div>
-    <details class="study-try"><summary>Try it: for a tree with root 5, left child 2 and right child 8, what does inorder print?</summary><div class="body"><p><b>Inorder prints 2, 5, 8.</b> It visits the left child first, the root second, and the right child last.</p></div></details>
+    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><div class="visual-flow" aria-label="Inorder visits the left key 10, the root key 20, then the right key 30"><div class="flow-node">1 · Left: 10</div><div class="flow-arrow">then</div><div class="flow-node">2 · Root: 20</div><div class="flow-arrow">then</div><div class="flow-node">3 · Right: 30</div></div><p>The output is 10, 20, 30, which is sorted because the BST stores smaller keys on the left and larger keys on the right.</p></div>
+    <details class="study-try"><summary>Sketch root 5 with left child 2 and right child 8. In what order does inorder visit them?</summary><div class="body"><p><b>Inorder prints 2, 5, 8.</b> It visits the left child first, the root second, and the right child last.</p></div></details>
     <p class="study-next">Next: follow the <a href="#traversals">three traversal rules</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
   </section>
 

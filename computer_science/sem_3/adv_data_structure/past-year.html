@@ -73,8 +73,8 @@
 5      cout &lt;&lt; "***";
 6  }</code></pre>
     <div class="tbl"><table><tr><th>Line</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
-      <tr><td>Steps</td><td>n</td><td>n(1 + log₂n)</td><td>n(1 + log₂n)</td><td>n²</td><td>n²</td><td>0</td></tr></table></div>
-    <p>The doubling loop runs about log₂n times on each of n outer passes, while the other inner loop runs n times on each outer pass. Add their costs because the two inner loops run one after the other. The total is <b>2n² + 2n log₂n + 3n</b>; n² grows fastest, so the answer is <span class="ans">O(n²)</span>.</p></div></details>
+      <tr><td>Steps</td><td>n</td><td>n·d</td><td>n·d</td><td>n²</td><td>n²</td><td>0</td></tr></table></div>
+    <p>Here <b>d = ⌊log₂n⌋ + 1</b> for n ≥ 1: the doubling loop uses j = 1, 2, 4, … up to n on each outer pass. The other inner loop runs n times on each pass. Add their costs because they run one after the other. The total under the lecture's simplified counting method is <b>2n² + 2nd + n</b>; n² grows fastest, so the answer is <span class="ans">O(n²)</span>.</p></div></details>
   <details class="q"><summary>(b) Using sequential search, explain the best, average and worst cases. <span class="marks">6 marks</span></summary><div class="body">
     <ul>
       <li><b>Best:</b> the target is the first element, so it takes 1 comparison: <b>O(1)</b>. This is the minimum time for size n.</li>
