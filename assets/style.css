@@ -369,3 +369,11 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 30px
 .pic .tree-row figure { margin: 0; flex: 1 1 150px; max-width: 260px; }
 .pic .tree-row .fc-arrow { font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
 .flowchart .fc-branches .fc-b:not(.end) { border-color: var(--warn); background: var(--warn-soft); }
+/* before → after pairs: arrow points down when the pictures stack */
+.pic { container-type: inline-size; }
+.pic .tree-row .fc-arrow .ar::before { content: "→ "; }
+@container (max-width: 400px) {
+  .pic .tree-row { flex-direction: column; }
+  .pic .tree-row figure { width: 100%; max-width: 260px; flex: none; }
+  .pic .tree-row .fc-arrow .ar::before { content: "↓ "; }
+}

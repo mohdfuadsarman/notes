@@ -119,3 +119,13 @@
 @media print {
   .study-start { box-shadow: none; break-inside: avoid; }
 }
+
+/* floor line on the 1 / lg n trail */
+.ratio-trail { position: relative; }
+.ratio-trail .track { position: relative; height: 15px; }
+.ratio-trail .track::after { content: ""; position: absolute; left: 20%; top: -6px; bottom: -6px; border-left: 2px dashed var(--good); }
+.ratio-trail > div:first-child .track::before { content: "floor 1/5"; position: absolute; left: calc(20% + 6px); top: -20px; font-size: 12px; font-weight: 700; color: var(--good); }
+.ratio-trail > div:first-child { margin-top: 14px; }
+.ratio-trail > div.below i { background: var(--bad); }
+/* course map: the bracket only makes sense with 4 columns in one row */
+@media (max-width: 600px) { .map-branches::before { display: none; } }

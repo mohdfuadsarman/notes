@@ -302,9 +302,9 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     </div>
     <div class="concept-arrow" aria-hidden="true">→</div>
     <div class="concept-column"><h4>2 · Choose the growth claim</h4>
-      <div><b>O: ceiling</b><span>Its cost grows no faster than this rate, up to a fixed multiplier.</span></div>
-      <div><b>Ω: floor</b><span>Its cost grows at least this fast, up to a fixed multiplier.</span></div>
-      <div><b>Θ: both</b><span>Its cost stays between a floor and a ceiling with the same growth rate.</span></div>
+      <div><b>🏠 O: ceiling</b><span>Its cost grows no faster than this rate, up to a fixed multiplier.</span></div>
+      <div><b>🪵 Ω: floor</b><span>Its cost grows at least this fast, up to a fixed multiplier.</span></div>
+      <div><b>🥪 Θ: both (sandwich)</b><span>Its cost stays between a floor and a ceiling with the same growth rate.</span></div>
     </div>
   </div>
   <div class="box ok"><span class="t">Follow one example across</span>For sequential search, choose the <b>worst case</b>: the target is last, so you check n items. That cost is <b>Θ(n)</b>, which also means it is O(n) and Ω(n). For the <b>best case</b>, you check one item, so its cost is Θ(1).</div>
@@ -339,15 +339,15 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <p><b>O(nᵏ):</b> for n ≥ 2, lg n ≥ 1, so a·nᵏ / lg n ≤ a·nᵏ. Take c = a and N = 2. ✔</p>
     <p><b>Not Θ(nᵏ):</b> Θ would also need Ω, so a·nᵏ / lg n ≥ c·nᵏ for all large n. Divide by nᵏ: a / lg n ≥ c, which means lg n ≤ a/c. That fails once n &gt; 2^(a/c). So no such c works: it is <b>not Ω(nᵏ)</b>, hence <b>not Θ(nᵏ)</b>. ∎</p>
     <p>Intuition: dividing by lg n makes it grow <i>slightly slower</i> than nᵏ, so nᵏ is a ceiling but not a floor.</p>
-    <p><b>See it:</b> divide everything by nᵏ. For a = 1, the ratio becomes 1 / lg n. Each time n doubles, lg n grows by 1, so the ratio gets smaller:</p>
-    <div class="ratio-trail" role="img" aria-label="For n of 2, 4, 16, 64, and 256, the ratio 1 divided by log base 2 of n is 1, one half, one quarter, one sixth, and one eighth, respectively">
-      <div><b>n = 2</b><span>1 / lg n = 1</span><i style="--ratio:100%"></i></div>
-      <div><b>n = 4</b><span>1 / lg n = 1/2</span><i style="--ratio:50%"></i></div>
-      <div><b>n = 16</b><span>1 / lg n = 1/4</span><i style="--ratio:25%"></i></div>
-      <div><b>n = 64</b><span>1 / lg n = 1/6</span><i style="--ratio:16.67%"></i></div>
-      <div><b>n = 256</b><span>1 / lg n = 1/8</span><i style="--ratio:12.5%"></i></div>
+    <p><b>See it:</b> divide everything by nᵏ. For a = 1, the ratio becomes 1 / lg n. As n grows, lg n keeps growing (by 1 every time n doubles), so the ratio keeps shrinking. The dashed line is a proposed floor of 1/5:</p>
+    <div class="ratio-trail" role="img" aria-label="For n of 2, 4, 16, 64, and 256, the ratio 1 divided by log base 2 of n is 1, one half, one quarter, one sixth, and one eighth. A dashed floor at one fifth is crossed: the bars for n = 64 and n = 256 fall short of it.">
+      <div><b>n = 2</b><span>lg n = 1 → 1</span><div class="track"><i style="--ratio:100%"></i></div></div>
+      <div><b>n = 4</b><span>lg n = 2 → 1/2</span><div class="track"><i style="--ratio:50%"></i></div></div>
+      <div><b>n = 16</b><span>lg n = 4 → 1/4</span><div class="track"><i style="--ratio:25%"></i></div></div>
+      <div class="below"><b>n = 64</b><span>lg n = 6 → 1/6</span><div class="track"><i style="--ratio:16.67%"></i></div></div>
+      <div class="below"><b>n = 256</b><span>lg n = 8 → 1/8</span><div class="track"><i style="--ratio:12.5%"></i></div></div>
     </div>
-    <p>For example, a proposed floor of 1/5 is already broken at n = 64, because 1/6 is smaller. Choosing a still lower positive floor only delays this: the ratio keeps approaching zero as n grows.</p>
+    <p>The red bars fall short of the floor: it is broken at n = 64, because 1/6 is smaller than 1/5. Choosing a still lower positive floor only delays this: the ratio keeps approaching zero as n grows.</p>
     <div class="box mem"><span class="t">🥪 No sandwich</span>Ceiling ✔ (it is O(nᵏ)), floor ✘ (it is not Ω(nᵏ)), so it is <b>not Θ(nᵏ)</b>.</div></div></details>
 
   <h2 id="amortized">Amortized complexity</h2>
