@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../../assets/style.css">
 <link rel="stylesheet" href="study.css">
 <script src="../../../assets/site.js"></script>
+<script src="../../../assets/visual.js" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -87,6 +88,8 @@
   <h2 id="ladder">The Big-O ladder</h2>
   <div class="box ok"><span class="t">Why do we compare growth, not seconds?</span>If one computer is twice as fast, both algorithms finish sooner, but their growth patterns stay the same. A one-pass task checks about n items; a two-full-loop task checks about n × n pairs. When n doubles, those amounts become about 2n and 4n².</div>
   <div class="rule">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ)</div>
+  <div data-chart="growth"></div>
+  <p class="small">👆 Hover over (or tap) the chart to read the exact numbers at each n. Notice that 2ⁿ shoots off the top before n = 7, while log n barely leaves the floor.</p>
   <div class="tbl"><table>
     <tr><th>Big-O</th><th>Name</th><th>Typical code shape</th><th>If n doubles, time becomes…</th></tr>
     <tr><td><b>O(1)</b></td><td>Constant</td><td>No loop, e.g. get the first element</td><td>the same</td></tr>
@@ -128,6 +131,9 @@
   <h2 id="count">Counting steps: the exam method</h2>
   <div class="box ok"><span class="t">Why multiply for nested loops?</span>If the outer loop runs 3 times and the inner loop runs 4 times <b>on every outer pass</b>, the inner work runs 4 + 4 + 4 = 3 × 4 = 12 times. If the inner limit changes each pass, add the real counts instead; for example 1 + 2 + 3 = 6.</div>
   <p>The tables below follow your lecture's simplified marking method: they count a loop header once per body run. A literal count of every comparison and increment would have different constants, but the Big-O growth would be the same.</p>
+  <h3>👀 See the steps as squares</h3>
+  <p>Pick a loop shape, then drag n. Each square is one run of the innermost line, so the <b>shape</b> you see is the complexity.</p>
+  <div data-loops="square"></div>
   <p>You fill a table: <b>one row per line of code → number of steps → total → Big-O</b>. These are the rules your lecture uses:</p>
   <div class="tbl"><table>
     <tr><th>Line of code</th><th>Steps</th></tr>
@@ -269,12 +275,35 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
     <div class="panel"><h4>Big-Omega Ω: lower bound ⬇</h4><p>f(n) is Ω(g(n)) if there exist c &gt; 0 and N such that<br><b>f(n) ≥ c·g(n)</b> for all n ≥ N.</p><p>“f grows <b>at least</b> as fast as g.” A floor.</p></div>
     <div class="panel"><h4>Big-Theta Θ: tight bound ↕</h4><p>f(n) is Θ(g(n)) if there exist c₁, c₂ &gt; 0 and N such that<br><b>c₁·g(n) ≤ f(n) ≤ c₂·g(n)</b> for all n ≥ N.</p><p>“Exactly this rate.” Both O and Ω.</p></div>
   </div>
+  <div class="pics">
+    <div class="pic c1"><div class="pic-ico">🏠</div><div class="pic-t">Big-O = ceiling</div><div class="pic-d">“At most.” After some N, f(n) never goes above c·g(n).</div></div>
+    <div class="pic c3"><div class="pic-ico">🪵</div><div class="pic-t">Big-Ω = floor</div><div class="pic-d">“At least.” After some N, f(n) never drops below c·g(n).</div></div>
+    <div class="pic c4"><div class="pic-ico">🥪</div><div class="pic-t">Big-Θ = sandwich</div><div class="pic-d">Trapped between a ceiling and a floor of the <b>same</b> g(n).</div></div>
+    <div class="pic c2"><div class="pic-ico">🚦</div><div class="pic-t">N = starting line</div><div class="pic-d">Small n is a messy start. Only n ≥ N counts.</div></div>
+  </div>
+  <div data-chart="bounds"></div>
   <h3>Mini proof (how to show it)</h3>
   <p><b>Claim:</b> f(n) = 3n + 2 is O(n).<br>Pick <b>c = 4, N = 2</b>: 3n + 2 ≤ 4n ⇔ 2 ≤ n, which is true for all n ≥ 2. ✔<br>It is also Ω(n) with c = 3, N = 1 (since 3n + 2 ≥ 3n). So it is <b>Θ(n)</b>.</p>
   <div class="two">
     <div class="panel"><h4>Ω example</h4><p>Linear search for “Aiman” in 1,000 contacts. If Aiman is first, it takes 1 comparison. Nothing can be faster, so it is <b>Ω(1)</b>.</p></div>
     <div class="panel"><h4>Θ example</h4><p>A lecturer marking all n exam papers must touch every paper, so the best and worst cases are both proportional to n: <b>Θ(n)</b>.</p></div>
   </div>
+
+  <h3>⚠️ Scenario ≠ bound</h3>
+  <p>A common trap is mixing up <b>which input you test</b> (the scenario) with <b>how you describe the growth</b> (the bound). They are two separate choices.</p>
+  <div class="two">
+    <div class="panel"><h4>1 · What are you testing? (scenario)</h4>
+      <p>⛈️ <b>Worst case:</b> the unluckiest input (search finds it last).</p>
+      <p>☀️ <b>Best case:</b> the luckiest input (search finds it first).</p>
+      <p>⚖️ <b>Average case:</b> a typical input (about halfway).</p>
+      <p>☕ <b>Amortized:</b> the average cost per operation over a <b>sequence</b> (one rare resize + many cheap appends).</p></div>
+    <div class="panel"><h4>2 · How do you measure it? (bound)</h4>
+      <p>🏠 <b>O:</b> ceiling, “at most”.</p>
+      <p>🪵 <b>Ω:</b> floor, “at least”.</p>
+      <p>🥪 <b>Θ:</b> sandwich, “exactly this rate”.</p>
+      <p>Any scenario can be described with any bound: “the worst case of sequential search is Θ(n)”, “the best case is O(1)”.</p></div>
+  </div>
+  <div class="box trap"><span class="t">⚠️ Big-O does NOT mean worst case</span>The worst case is the <b>input</b>. Big-O is just the <b>ceiling</b>. We often quote O for the worst case because a ceiling on the worst case is a guarantee for every input.</div>
 
   <h2 id="facts">Big-O facts and the tutorial proofs</h2>
   <p>These are the standard properties of Big-O, as in Drozdek’s textbook. Your class handout (“Properties of Big-O, Facts 1–7”) may number them differently.</p>
@@ -304,7 +333,10 @@ for (i = 1; i &lt;= j; i++) {               // runs 2ⁿ times!
   <details><summary>Tutorial 2.2 Q2: a·nᵏ / lg n is O(nᵏ) but not Θ(nᵏ)</summary><div class="body">
     <p><b>O(nᵏ):</b> for n ≥ 2, lg n ≥ 1, so a·nᵏ / lg n ≤ a·nᵏ. Take c = a and N = 2. ✔</p>
     <p><b>Not Θ(nᵏ):</b> Θ would also need Ω, so a·nᵏ / lg n ≥ c·nᵏ for all large n. Divide by nᵏ: a / lg n ≥ c, which means lg n ≤ a/c. That fails once n &gt; 2^(a/c). So no such c works: it is <b>not Ω(nᵏ)</b>, hence <b>not Θ(nᵏ)</b>. ∎</p>
-    <p>Intuition: dividing by lg n makes it grow <i>slightly slower</i> than nᵏ, so nᵏ is a ceiling but not a floor.</p></div></details>
+    <p>Intuition: dividing by lg n makes it grow <i>slightly slower</i> than nᵏ, so nᵏ is a ceiling but not a floor.</p>
+    <p><b>See it:</b> divide everything by nᵏ, and the question becomes whether a / lg n stays above a flat floor c. It never does: it keeps sinking.</p>
+    <div data-chart="lgn"></div>
+    <div class="box mem"><span class="t">🥪 No sandwich</span>Ceiling ✔ (it is O(nᵏ)), floor ✘ (it is not Ω(nᵏ)), so it is <b>not Θ(nᵏ)</b>.</div></div></details>
 
   <h2 id="amortized">Amortized complexity</h2>
   <p><b>Amortized</b> means spreading the cost of occasional expensive operations across a whole sequence. Imagine saving a little from each cheap operation to pay for a rare expensive one.</p>

@@ -63,8 +63,29 @@
   // ---------- base binary tree with step recording ----------
   function BinTree(root) { this.root = root || null; this.steps = []; this.showBF = false; this.delMode = 'successor'; }
   BinTree.prototype.snap = function (msg, hl, extra) {
-    this.steps.push({ kind: 'bin', root: clone(this.root), msg: msg, hl: hl || [], showBF: this.showBF, extra: extra || null });
+    this.steps.push({ kind: 'bin', root: clone(this.root), msg: msg, hl: hl || [], showBF: this.showBF, extra: extra || null, quiz: this._quiz || null });
+    this._quiz = null;
   };
+  // ask(): attach a "predict the next step" question to the NEXT snapshot
+  function ask(q, options, answer) {
+    if (options.indexOf(answer) < 0) options = options.concat([answer]);
+    this._quiz = { q: q, options: options, answer: answer };
+  }
+  BinTree.prototype.ask = ask;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickOptions(answer, pool, n) {
+    var others = shuffle(pool.filter(function (x) { return String(x) !== String(answer); })).slice(0, n - 1);
+    return shuffle(others.concat([answer]));
+  }
+  function allKeys(n, out) { out = out || []; if (n) { out.push(n.key); allKeys(n.left, out); allKeys(n.right, out); } return out; }
+  // every empty child slot in the tree, e.g. "Left child of 13"
+  function emptySpots(n, skip, out) {
+    out = out || [];
+    if (!n || n === skip) return out;
+    if (!n.left) out.push('Left child of ' + n.key); else emptySpots(n.left, skip, out);
+    if (!n.right) out.push('Right child of ' + n.key); else emptySpots(n.right, skip, out);
+    return out;
+  }
   BinTree.prototype.path = function (k) {
     var p = [], n = this.root;
     while (n) { p.push(n); var c = cmp(k, n.key); if (c === 0) break; n = c < 0 ? n.left : n.right; }
@@ -104,7 +125,10 @@
     var name = { preorder: 'Preorder (Node → Left → Right)', inorder: 'Inorder (Left → Node → Right)', postorder: 'Postorder (Left → Right → Node)' }[kind];
     if (!this.root) { this.snap('Empty tree → nothing to visit.', []); return; }
     this.snap(name + ': start at the root ' + this.root.key + '.', [], { cur: this.root.key });
+    var everyKey = allKeys(this.root);
     function visit(n) {
+      var left = everyKey.filter(function (k) { return out.indexOf(k) < 0; });
+      if (left.length > 1) self.ask('Which node is visited next?', pickOptions(n.key, left, 4), n.key);
       out.push(n.key);
       self.snap('Visit ' + n.key + ' → output so far: ' + out.join(' '), out.slice(), { cur: n.key });
     }
@@ -130,6 +154,7 @@
       var usePred = this.delMode === 'predecessor';
       var stack = p.slice(); var r = usePred ? x.left : x.right; stack.push(r);
       while (usePred ? r.right : r.left) { r = usePred ? r.right : r.left; stack.push(r); }
+      if (!opts.quiet) this.ask('Delete ' + k + ': which case is it?', ['Leaf (no children)', 'One child', 'Two children'], 'Two children');
       if (!opts.quiet) this.snap(k + ' has TWO children → replace it with its inorder ' + (usePred ? 'predecessor ' + r.key + ' (biggest key in the LEFT subtree).' : 'successor ' + r.key + ' (smallest key in the RIGHT subtree).'), [k, r.key]);
       x.key = r.key;
       stack.pop();
@@ -140,6 +165,7 @@
       return { parent: rp, path: stack, removedKey: k };
     }
     var c = x.left || x.right;
+    if (!opts.quiet) this.ask('Delete ' + k + ': which case is it?', ['Leaf (no children)', 'One child', 'Two children'], c ? 'One child' : 'Leaf (no children)');
     if (!opts.quiet) this.snap(c ? k + ' has ONE child → its parent adopts the child ' + c.key + '.' : k + ' is a LEAF → just remove it.', hl);
     this.attach(par, x, c);
     p.pop();
@@ -155,6 +181,8 @@
     if (r.dup) { this.snap(k + ' is already in the tree (no duplicates).', [k]); return; }
     if (!r.path.length) { this.snap('Tree was empty → ' + k + ' becomes the root.', [k]); return; }
     var par = r.path[r.path.length - 1];
+    var spot = (par.left === r.node ? 'Left' : 'Right') + ' child of ' + par.key;
+    this.ask('Insert ' + k + ': where does the new leaf go?', pickOptions(spot, emptySpots(this.root, r.node), 4), spot);
     this.snap('Insert ' + k + ': ' + this.pathText(k, r.path) + ' → new LEAF (' + (par.left === r.node ? 'left' : 'right') + ' child of ' + par.key + ').', r.path.map(function (x) { return x.key; }).concat([k]));
   };
   BST.prototype.remove = function (k) {
@@ -181,6 +209,8 @@
           'Heavy side: ' + (heavyLeft ? 'LEFT' : 'RIGHT') + ' child ' + c.key + ', which leans ' +
           (cb === 0 ? 'neither way' : (cb > 0 ? 'LEFT' : 'RIGHT')) + ' → ' + name + ' case (Case ' + caseNo + ') → ' +
           (single ? 'SINGLE rotation.' : 'DOUBLE rotation.');
+        this.ask('Walk up checking balance factors. What happens at the first unbalanced node?', ['No rotation needed', 'LL → single right rotation', 'RR → single left rotation', 'LR → double rotation', 'RL → double rotation'],
+          { LL: 'LL → single right rotation', RR: 'RR → single left rotation', LR: 'LR → double rotation', RL: 'RL → double rotation' }[name]);
         this.snap(why, [n.key, c.key], { bad: n.key });
         var newTop;
         if (single) {
@@ -210,7 +240,11 @@
     this.snap('Insert ' + k + ' like a normal BST: ' + this.pathText(k, r.path) + ' → leaf (' + (par.left === r.node ? 'left' : 'right') + ' child of ' + par.key + '). Now check balance factors going UP.', [k]);
     var before = this.steps.length;
     this.rebalance(path);
-    if (this.steps.length === before) this.snap('All balance factors are −1, 0 or +1 → still an AVL tree. No rotation needed.', [k]);
+    if (this.steps.length === before) {
+      this.steps.length = before;
+      this.ask('Walk up checking balance factors. What happens at the first unbalanced node?', ['No rotation needed', 'LL → single right rotation', 'RR → single left rotation', 'LR → double rotation', 'RL → double rotation'], 'No rotation needed');
+      this.snap('All balance factors are −1, 0 or +1 → still an AVL tree. No rotation needed.', [k]);
+    }
   };
   AVL.prototype.remove = function (k) {
     var r = this.bstDelete(k);
@@ -220,7 +254,10 @@
     if (path.length) this.snap('Now walk UP from ' + path[path.length - 1].key + ' to the root, checking every balance factor (deletion may need more than one rotation).', path.map(function (x) { return x.key; }));
     var before = this.steps.length;
     this.rebalance(path);
-    if (this.steps.length === before) this.snap('All balance factors are −1, 0 or +1 → still an AVL tree. No rotation needed.', []);
+    if (this.steps.length === before) {
+      this.ask('Walk up checking balance factors. What happens at the first unbalanced node?', ['No rotation needed', 'LL → single right rotation', 'RR → single left rotation', 'LR → double rotation', 'RL → double rotation'], 'No rotation needed');
+      this.snap('All balance factors are −1, 0 or +1 → still an AVL tree. No rotation needed.', []);
+    }
     else this.snap('Reached the root → done.', []);
   };
 
@@ -236,6 +273,7 @@
       var p = path[path.length - 2];
       var xLeft = p.left === x;
       if (path.length === 2) {
+        this.ask('Splaying ' + x.key + ': which move comes next?', ['Zig', 'Zig-zig', 'Zig-zag'], 'Zig');
         var t = xLeft ? rotR(p) : rotL(p);
         this.root = t;
         this.snap('ZIG: ' + x.key + ' is the ' + (xLeft ? 'left' : 'right') + ' child of the root ' + p.key + ' → one ' + (xLeft ? 'right' : 'left') + ' rotation. ' + x.key + ' is now the root.', [x.key, p.key]);
@@ -245,6 +283,7 @@
       var g = path[path.length - 3], gg = path.length > 3 ? path[path.length - 4] : null;
       var pLeft = g.left === p, top;
       var desc = x.key + ' is the ' + (xLeft ? 'LEFT' : 'RIGHT') + ' child of ' + p.key + ', and ' + p.key + ' is the ' + (pLeft ? 'LEFT' : 'RIGHT') + ' child of ' + g.key;
+      this.ask('Splaying ' + x.key + ': which move comes next?', ['Zig', 'Zig-zig', 'Zig-zag'], xLeft === pLeft ? 'Zig-zig' : 'Zig-zag');
       if (xLeft === pLeft) {
         // zig-zig: rotate g first, then p
         top = pLeft ? rotR(g) : rotL(g);
@@ -319,8 +358,10 @@
   BTree.prototype.maxK = function () { return this.m - 1; };
   BTree.prototype.minK = function () { return Math.ceil(this.m / 2) - 1; };
   BTree.prototype.snap = function (msg, hl, extra) {
-    this.steps.push({ kind: 'btree', root: bclone(this.root), msg: msg, hl: hl || [], m: this.m, extra: extra || null });
+    this.steps.push({ kind: 'btree', root: bclone(this.root), msg: msg, hl: hl || [], m: this.m, extra: extra || null, quiz: this._quiz || null });
+    this._quiz = null;
   };
+  BTree.prototype.ask = ask;
   function kstr(n) { return '[' + n.keys.join(' ') + ']'; }
   BTree.prototype.find = function (k) {
     // returns {path:[{node, idx}], node, i}
@@ -343,6 +384,7 @@
     var f = this.find(k);
     if (f.node) { this.snap(k + ' is already in the tree (no duplicates).', [k]); return; }
     var leaf = f.leaf, path = f.path;
+    this.ask('Insert ' + k + ' into the leaf ' + kstr(leaf) + ' (max ' + this.maxK() + ' keys). What happens?', ['It fits', 'Overflow → split'], leaf.keys.length + 1 <= this.maxK() ? 'It fits' : 'Overflow → split');
     leaf.keys.splice(f.i, 0, k);
     var max = this.maxK();
     if (leaf.keys.length <= max) { this.snap('Insert ' + k + ' into leaf ' + kstr(leaf) + ' (' + leaf.keys.length + ' ≤ ' + max + ' keys, fits).', [k]); return; }
@@ -350,6 +392,7 @@
     this.snap('Insert ' + k + ' into leaf → ' + kstr(n) + ' has ' + n.keys.length + ' keys, but max is ' + max + ' → OVERFLOW!', [k], { over: true });
     while (n.keys.length > max) {
       var mid = Math.floor((n.keys.length - 1) / 2), up = n.keys[mid];
+      this.ask('Split ' + kstr(n) + ': which key moves UP?', n.keys.slice(), up);
       var L = BNode(n.keys.slice(0, mid), n.ch.slice(0, mid + 1));
       var R = BNode(n.keys.slice(mid + 1), n.ch.slice(mid + 1));
       var parent = path.length ? path[path.length - 1] : null;
@@ -382,6 +425,7 @@
       var useSucc = this.delMode === 'successor' || (this.delMode === 'auto' && p.keys.length <= min && s.keys.length > min);
       var rep = useSucc ? s.keys[0] : p.keys[p.keys.length - 1];
       var why = this.delMode === 'auto' ? (useSucc ? ' (predecessor\'s leaf has no spare key, successor\'s leaf does)' : (p.keys.length > min ? ' (its leaf has a spare key)' : '')) : '';
+      this.ask(k + ' is in an internal node. What do you do first?', ['Swap in its predecessor', 'Swap in its successor'], useSucc ? 'Swap in its successor' : 'Swap in its predecessor');
       this.snap(k + ' is in an INTERNAL node → swap in its inorder ' + (useSucc ? 'SUCCESSOR ' : 'PREDECESSOR ') + rep + why + ', then delete ' + rep + ' from its leaf.', [k, rep]);
       n.keys[f.i] = rep;
       if (useSucc) { s.keys.shift(); n = s; path = sp; } else { p.keys.pop(); n = p; path = pp; }
@@ -401,6 +445,7 @@
         var down = P.keys[i - 1], upk = L.keys.pop();
         n.keys.unshift(down); P.keys[i - 1] = upk;
         if (!isLeaf(L)) n.ch.unshift(L.ch.pop());
+        this.ask('Fix the underflow. Check the siblings next to it: which fix?', ['Borrow from left sibling', 'Borrow from right sibling', 'Merge with left sibling', 'Merge with right sibling'], 'Borrow from left sibling');
         this.snap('BORROW from LEFT sibling (it has a spare key): ' + down + ' comes DOWN from the parent, ' + upk + ' goes UP to replace it.', [down, upk]);
         return;
       }
@@ -408,6 +453,7 @@
         var down2 = P.keys[i], upk2 = R.keys.shift();
         n.keys.push(down2); P.keys[i] = upk2;
         if (!isLeaf(R)) n.ch.push(R.ch.shift());
+        this.ask('Fix the underflow. Check the siblings next to it: which fix?', ['Borrow from left sibling', 'Borrow from right sibling', 'Merge with left sibling', 'Merge with right sibling'], 'Borrow from right sibling');
         this.snap('BORROW from RIGHT sibling (it has a spare key): ' + down2 + ' comes DOWN from the parent, ' + upk2 + ' goes UP to replace it.', [down2, upk2]);
         return;
       }
@@ -416,11 +462,13 @@
         sep = P.keys[i - 1];
         L.keys = L.keys.concat([sep], n.keys); L.ch = L.ch.concat(n.ch);
         P.keys.splice(i - 1, 1); P.ch.splice(i, 1);
+        this.ask('Fix the underflow. Check the siblings next to it: which fix?', ['Borrow from left sibling', 'Borrow from right sibling', 'Merge with left sibling', 'Merge with right sibling'], 'Merge with left sibling');
         this.snap('No sibling has a spare key → MERGE with LEFT sibling: ' + kstr(L) + ' — key ' + sep + ' comes DOWN from the parent.', [sep]);
       } else {
         sep = P.keys[i];
         n.keys = n.keys.concat([sep], R.keys); n.ch = n.ch.concat(R.ch);
         P.keys.splice(i, 1); P.ch.splice(i + 1, 1);
+        this.ask('Fix the underflow. Check the siblings next to it: which fix?', ['Borrow from left sibling', 'Borrow from right sibling', 'Merge with left sibling', 'Merge with right sibling'], 'Merge with right sibling');
         this.snap('No sibling has a spare key → MERGE with RIGHT sibling: ' + kstr(n) + ' — key ' + sep + ' comes DOWN from the parent.', [sep]);
       }
       n = P;
@@ -572,8 +620,15 @@
   }
 
   // ---------- Player UI ----------
+  var PREDICT_KEY = 'predictMode';
+  function predictOn() { try { return localStorage.getItem(PREDICT_KEY) !== 'off'; } catch (e) { return true; } }
+  function setPredict(on) { try { localStorage.setItem(PREDICT_KEY, on ? 'on' : 'off'); } catch (e) {} }
+  var allPlayers = [];
+
   function Player(host) {
     var cfg = host.dataset;
+    allPlayers.push(this);
+    this.answers = {};
     this.host = host;
     this.type = cfg.type || 'bst';
     this.order = Number(cfg.order || 5);
@@ -596,6 +651,7 @@
     var list = parseOps(ops), t = this.tree;
     list.forEach(function (o) { run(t, o); });
     if (list.length && !list.every(function (o) { return !o.key && o.key !== 0; })) t.snap('Done ✔ — final tree.', []);
+    this.answers = {};
     this.i = 0; this.show();
   };
   Player.prototype.build = function () {
@@ -611,7 +667,16 @@
     this.counter = document.createElement('span'); this.counter.className = 'counter'; bar.appendChild(this.counter);
     this.bNext = btn('Next ▶', 'Next step', function () { self.go(self.i + 1); });
     this.bLast = btn('⏭', 'Last step', function () { self.go(self.steps().length - 1); });
-    this.bPlay = btn('▶▶ Auto', 'Play automatically', function () { self.toggleAuto(); });
+    this.bPlay = btn('▶▶ Auto', 'Play automatically (skips the questions)', function () { self.toggleAuto(); });
+    this.bPredict = btn('', 'When on, the player asks you to predict each key step before showing it', function () {
+      setPredict(!predictOn());
+      allPlayers.forEach(function (p) { p.syncPredict(); });
+    });
+    this.bPredict.className = 'predict-btn';
+    var legend = document.createElement('span'); legend.className = 'legend';
+    legend.innerHTML = '<i class="lg-hl"></i>involved <i class="lg-bad"></i>problem' + (this.type === 'btree' ? ' <i class="lg-under"></i>too few keys' : '') + (this.type !== 'btree' ? ' <i class="lg-cur"></i>visiting' : '');
+    bar.appendChild(legend);
+    this.syncPredict();
     H.appendChild(stage); H.appendChild(cap); H.appendChild(bar);
     this.stage = stage; this.cap = cap;
     H.tabIndex = 0;
@@ -678,10 +743,51 @@
     if (hasKeys && t.steps.length > startLen + 1) t.snap('Done ✔ — final tree.', []);
     this.go(startLen);
   };
-  Player.prototype.go = function (i) {
+  Player.prototype.syncPredict = function () {
+    var on = predictOn();
+    this.bPredict.textContent = on ? '🧠 Predict: on' : '🧠 Predict: off';
+    this.bPredict.classList.toggle('on', on);
+    this.bPredict.setAttribute('aria-pressed', on ? 'true' : 'false');
+  };
+  Player.prototype.go = function (i, auto) {
     var n = this.steps().length;
-    this.i = Math.max(0, Math.min(n - 1, i));
+    if (this.pending) {                       // Next pressed while a question is open → reveal
+      if (i > this.i - 0) { this.answers[this.i] = { skipped: true }; this.pending = false; this.show(); return; }
+      this.pending = false;
+    }
+    i = Math.max(0, Math.min(n - 1, i));
+    var st = this.steps()[i];
+    if (!auto && predictOn() && i === this.i + 1 && st.quiz && !this.answers[i]) {
+      this.i = i; this.pending = true; this.showQuiz(); return;
+    }
+    this.i = i;
     this.show();
+  };
+  Player.prototype.showQuiz = function () {
+    var self = this, st = this.steps()[this.i], prev = this.steps()[this.i - 1], q = st.quiz;
+    this.stage.innerHTML = '';
+    this.stage.appendChild(renderStep(prev));
+    this.cap.className = 'caption quiz';
+    this.cap.innerHTML = '';
+    var h = document.createElement('div'); h.className = 'qtext'; h.textContent = '🤔 Predict: ' + q.q;
+    var row = document.createElement('div'); row.className = 'qopts';
+    q.options.forEach(function (opt) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+      b.addEventListener('click', function () {
+        self.answers[self.i] = { choice: opt, right: String(opt) === String(q.answer) };
+        self.pending = false; self.show();
+      });
+      row.appendChild(b);
+    });
+    var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'qskip'; skip.textContent = 'Just show me';
+    skip.addEventListener('click', function () { self.answers[self.i] = { skipped: true }; self.pending = false; self.show(); });
+    row.appendChild(skip);
+    this.cap.appendChild(h); this.cap.appendChild(row);
+    var n = this.steps().length;
+    this.counter.textContent = 'Step ' + (this.i + 1) + ' / ' + n;
+    this.bFirst.disabled = this.bPrev.disabled = false;
+    this.bNext.disabled = false; this.bLast.disabled = this.i >= n - 1;
+    var first = row.querySelector('button'); if (first && this.host.contains(document.activeElement)) first.focus();
   };
   Player.prototype.toggleAuto = function () {
     var self = this;
@@ -691,7 +797,7 @@
     this.show();
     this.timer = setInterval(function () {
       if (self.i >= self.steps().length - 1) { self.toggleAuto(); return; }
-      self.go(self.i + 1);
+      self.go(self.i + 1, true);
     }, 1800);
   };
   Player.prototype.show = function () {
@@ -699,8 +805,16 @@
     this.stage.innerHTML = '';
     this.stage.appendChild(renderStep(st));
     var cls = 'caption' + (st.extra && st.extra.over ? ' warn' : '') + (st.extra && st.extra.under ? ' warn' : '') + (st.extra && st.extra.bad != null ? ' warn' : '') + (/^Done/.test(st.msg) || (st.extra && st.extra.result) ? ' ok' : '');
+    var a = this.answers[this.i];
+    if (a && !a.skipped) cls += a.right ? ' right' : ' wrong';
     this.cap.className = cls;
-    this.cap.textContent = st.msg;
+    this.cap.innerHTML = '';
+    if (a && !a.skipped && st.quiz) {
+      var fb = document.createElement('div'); fb.className = 'feedback';
+      fb.textContent = a.right ? '✔ Correct: ' + st.quiz.answer : '✘ You chose “' + a.choice + '”. The answer is: ' + st.quiz.answer;
+      this.cap.appendChild(fb);
+    }
+    this.cap.appendChild(document.createTextNode(st.msg));
     var n = this.steps().length;
     this.counter.textContent = 'Step ' + (this.i + 1) + ' / ' + n;
     this.bFirst.disabled = this.bPrev.disabled = this.i === 0;

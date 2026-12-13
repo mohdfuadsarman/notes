@@ -45,6 +45,24 @@
   </div>
   </div></details>
 
+  <h2 id="map">🗺️ Picture summary</h2>
+  <p>Look at the flowchart first, then match it to the pictures. Yellow = the key being deleted.</p>
+  <div class="flowchart">
+    <div class="fc-q">Delete key k. How many children does k have?</div>
+    <div class="fc-arrow">↓</div>
+    <div class="fc-branches">
+      <div class="fc-b end"><b>0 children (leaf)</b>Just remove it.</div>
+      <div class="fc-b end"><b>1 child</b>The child moves up into k's place.</div>
+      <div class="fc-b end"><b>2 children</b>Copy the <b>inorder successor</b> (smallest key on the right side) into k, then delete the successor.</div>
+    </div>
+  </div>
+  <div class="pics" style="grid-template-columns:1fr">
+<div class="pic c3"><div class="pic-t">Leaf: delete 20</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,40),70(60,80))" data-hl="20"></div><figcaption>before</figcaption></figure><div class="fc-arrow">→ remove →</div><figure><div class="tree" data-bin="50(30(-,40),70(60,80))"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c1"><div class="pic-t">One child: delete 30</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,-),70(60,80))" data-hl="30"></div><figcaption>before</figcaption></figure><div class="fc-arrow">→ child moves up →</div><figure><div class="tree" data-bin="50(20,70(60,80))" data-hl="20"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c5"><div class="pic-t">Two children: delete 50</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,40),70(60,80))" data-hl="50,60"></div><figcaption>before: successor is 60</figcaption></figure><div class="fc-arrow">→ 60 replaces 50 →</div><figure><div class="tree" data-bin="60(30(20,40),70(-,80))" data-hl="60"></div><figcaption>after</figcaption></figure></div></div>
+  </div>
+
+
   <h2>The rule</h2>
   <div class="rule">left subtree &nbsp;&lt;&nbsp; node &nbsp;&lt;&nbsp; right subtree &nbsp;&nbsp;(at every node)</div>
   <p>These drawings use distinct keys. The C++ example from the slides sends an equal key to the right, while the interactive tree rejects duplicate keys. State which convention you use if an exam question includes duplicates.</p>

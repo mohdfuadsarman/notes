@@ -45,6 +45,27 @@
   </div>
   </div></details>
 
+  <h2 id="map">🗺️ Picture summary</h2>
+  <p>To splay x (yellow), repeat one of three moves until x is the root.</p>
+  <div class="flowchart">
+    <div class="fc-q">Is x already the root?</div>
+    <div class="fc-arrow">↓ no (yes → done ✔)</div>
+    <div class="fc-q">Is x's parent the root?</div>
+    <div class="fc-arrow">↓</div>
+    <div class="fc-branches">
+      <div class="fc-b end"><b>Yes: Zig</b>One rotation at the parent.</div>
+      <div class="fc-b end"><b>No, x and parent on the same side: Zig-zig</b>Rotate the <b>grandparent</b> first, then the parent.</div>
+      <div class="fc-b end"><b>No, opposite sides: Zig-zag</b>Rotate the <b>parent</b> first, then the grandparent.</div>
+    </div>
+  </div>
+  <div class="pics" style="grid-template-columns:1fr">
+<div class="pic c1"><div class="pic-t">Zig (parent is root)</div><div class="tree-row"><figure><div class="tree" data-bin="y(x(A,B),C)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow">→ rotate at y →</div><figure><div class="tree" data-bin="x(A,y(B,C))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c3"><div class="pic-t">Zig-zig (straight line)</div><div class="tree-row"><figure><div class="tree" data-bin="z(y(x(A,B),C),D)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow">→ rotate z, then y →</div><figure><div class="tree" data-bin="x(A,y(B,z(C,D)))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c2"><div class="pic-t">Zig-zag (bent line)</div><div class="tree-row"><figure><div class="tree" data-bin="z(y(A,x(B,C)),D)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow">→ rotate y, then z →</div><figure><div class="tree" data-bin="x(y(A,B),z(C,D))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
+  </div>
+  <div class="box mem"><span class="t">🧠 Picture to remember</span>Zig-zig keeps the chain shape but flips it, so x ends with y and z hanging down one side. Zig-zag splits y and z to <b>both</b> sides of x.</div>
+
+
   <h2>Why splay?</h2>
   <ul>
     <li><b>90-10 rule:</b> about 90% of accesses go to 10% of the data. Keeping popular items near the root makes them fast.</li>

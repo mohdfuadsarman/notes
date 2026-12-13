@@ -45,6 +45,35 @@
   </div>
   </div></details>
 
+  <h2 id="map">🗺️ Picture summary</h2>
+  <p>Order m means at most <b>m − 1</b> keys per node, and at least <b>⌈m/2⌉ − 1</b> keys in every node except the root. The pictures use order 3 (max 2 keys, min 1).</p>
+  <div class="two">
+    <div class="flowchart">
+      <div class="fc-q">Insert: put k in the right leaf, in sorted order. Too many keys (more than m − 1)?</div>
+      <div class="fc-arrow">↓</div>
+      <div class="fc-branches">
+        <div class="fc-b end"><b>No</b>Done ✔</div>
+        <div class="fc-b"><b>Yes: split</b>The middle key moves UP into the parent. Repeat at the parent (a split root makes a new root).</div>
+      </div>
+    </div>
+    <div class="flowchart">
+      <div class="fc-q">Delete: if k is in an internal node, swap it with its predecessor (or successor) first. After removing, too few keys?</div>
+      <div class="fc-arrow">↓</div>
+      <div class="fc-branches">
+        <div class="fc-b end"><b>No</b>Done ✔</div>
+        <div class="fc-b"><b>Yes, a sibling has a spare</b>Borrow through the parent.</div>
+        <div class="fc-b"><b>Yes, no spare</b>Merge with a sibling + the parent key. The parent may now underflow.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pics" style="grid-template-columns:1fr">
+<div class="pic c1"><div class="pic-t">Split: insert 3 into [1 2]</div><div class="tree-row"><figure><div class="tree" data-btree="[1 2 3]" data-order="3" data-hl="2"></div><figcaption>3 keys: too many</figcaption></figure><div class="fc-arrow">→ middle 2 goes up →</div><figure><div class="tree" data-btree="[2]([1],[3])" data-order="3" data-hl="2"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c3"><div class="pic-t">Borrow: delete 4</div><div class="tree-row"><figure><div class="tree" data-btree="[3]([1 2],[4])" data-order="3" data-hl="4"></div><figcaption>left sibling has 2 keys (spare)</figcaption></figure><div class="fc-arrow">→ 3 comes down, 2 goes up →</div><figure><div class="tree" data-btree="[2]([1],[3])" data-order="3" data-hl="2,3"></div><figcaption>after</figcaption></figure></div></div>
+<div class="pic c2"><div class="pic-t">Merge: delete 3</div><div class="tree-row"><figure><div class="tree" data-btree="[2]([1],[3])" data-order="3" data-hl="3"></div><figcaption>sibling [1] has no spare</figcaption></figure><div class="fc-arrow">→ [1] + 2 merge →</div><figure><div class="tree" data-btree="[1 2]" data-order="3" data-hl="1,2"></div><figcaption>after: the root empties, so the tree shrinks</figcaption></figure></div></div>
+  </div>
+  <div class="box mem"><span class="t">🧠 Picture to remember</span>Insert grows the tree <b>upward</b> (split pushes up). Delete shrinks it <b>downward</b> (merge pulls the parent key down). A B-tree's leaves always stay on the same level.</div>
+
+
   <h2>Why B-trees?</h2>
   <ul>
     <li>One disk access (≈ 8 ms) takes as long as about <b>200,000 instructions</b>, so it is worth doing a lot of work to avoid one.</li>

@@ -45,6 +45,29 @@
   </div>
   </div></details>
 
+  <h2 id="map">🗺️ Picture summary</h2>
+  <p>Every AVL repair starts with the same two questions. Red = the first unbalanced node; numbers next to nodes are balance factors.</p>
+  <div class="flowchart">
+    <div class="fc-q">After insert/delete, walk up from the change. Is some node's BF +2 or −2?</div>
+    <div class="fc-arrow">↓ yes (no → done ✔)</div>
+    <div class="fc-q">Which side is too tall? Then, inside that child, which side is taller?</div>
+    <div class="fc-arrow">↓</div>
+    <div class="fc-branches">
+      <div class="fc-b end"><b>Left, then left: LL</b>One right rotation at the red node.</div>
+      <div class="fc-b end"><b>Right, then right: RR</b>One left rotation at the red node.</div>
+      <div class="fc-b end"><b>Left, then right: LR</b>Left-rotate the child, then right-rotate the red node.</div>
+      <div class="fc-b end"><b>Right, then left: RL</b>Right-rotate the child, then left-rotate the red node.</div>
+    </div>
+  </div>
+  <div class="pics">
+<div class="pic c1"><div class="pic-t">LL</div><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)" data-bf data-bad="30"></div><figcaption>BF +2, straight line</figcaption></figure><div class="fc-arrow">→ rotate right →</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
+<div class="pic c3"><div class="pic-t">RR</div><div class="tree-row"><figure><div class="tree" data-bin="10(-,20(-,30))" data-bf data-bad="10"></div><figcaption>BF −2, straight line</figcaption></figure><div class="fc-arrow">→ rotate left →</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
+<div class="pic c2"><div class="pic-t">LR</div><div class="tree-row"><figure><div class="tree" data-bin="30(10(-,20),-)" data-bf data-bad="30"></div><figcaption>BF +2, bent line</figcaption></figure><div class="fc-arrow">→ 2 rotations →</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
+<div class="pic c5"><div class="pic-t">RL</div><div class="tree-row"><figure><div class="tree" data-bin="10(-,30(20,-))" data-bf data-bad="10"></div><figcaption>BF −2, bent line</figcaption></figure><div class="fc-arrow">→ 2 rotations →</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
+  </div>
+  <div class="box mem"><span class="t">🧠 Picture to remember</span>All four cases end in the <b>same shape</b>: the middle key on top. A straight line needs one rotation; a bent line needs two.</div>
+
+
   <h2>Height and balance factor</h2>
   <div class="box trap"><span class="t">⚠️ Your lecture’s convention</span>A <b>leaf has height 1</b> and an <b>empty subtree has height 0</b>. Node height = 1 + max(height of its children).</div>
   <p>The small number next to each node is its <b>BF</b>:</p>
