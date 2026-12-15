@@ -275,7 +275,7 @@ void insertAfter(Node* curr, int val) {
 
   <h2 id="quick-check">Quick check</h2>
   <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You have to walk from head to find the spot first (O(n)).</span> Rewiring the pointers once you arrive is O(1).</p></div></details>
-  <details><summary>A music app supports “Play next”, remove song, and reorder while playing. Array or linked list?</summary><div class="body"><p><span class="ans">Doubly linked list.</span> Inserting near the start of a 1,000-song array shifts ~997 items (O(n)). A doubly linked list rewires links in O(1) at the spot and moves prev/next cleanly.</p></div></details>
+  <details><summary>A music app supports “Play next”, remove song, and reorder while playing. Array or linked list?</summary><div class="body"><p><span class="ans">Doubly linked list.</span> Inserting near the start of a 1,000-song array shifts ~998 items (O(n)). A doubly linked list rewires links in O(1) at the spot and moves prev/next cleanly.</p></div></details>
   <details><summary>Browser Back and Forward buttons — which structure?</summary><div class="body"><p><span class="ans">Two stacks</span> (back stack + forward stack), or a <b>doubly linked list</b> with a <code>current</code> pointer (<code>current = current.prev / next</code> in O(1)).</p></div></details>
   <details><summary>What does LIFO stand for, and which structure uses it?</summary><div class="body"><p><span class="ans">Last In, First Out → Stack.</span> (Queue is FIFO.)</p></div></details>
 

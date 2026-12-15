@@ -58,7 +58,7 @@
   <!-- VISUAL GUIDE 1: Tree Anatomy & Depth vs Height -->
   <h2 id="anatomy">Tree anatomy on one annotated diagram</h2>
   <figure class="vg">
-    <svg class="vg-svg" viewBox="0 0 820 420" role="img" aria-label="Annotated general tree from the lecture showing Root 14, Siblings, Leaves, Subtree, Depth counting edges from 0 to 3 on the left, and Height counting nodes from 1 to 4 on the right">
+    <svg class="vg-svg" viewBox="0 0 820 420" role="img" aria-label="Annotated general tree from the lecture showing Root 14, Siblings, Leaves, Subtree, Depth counting edges from 0 to 3 on the left, and Height written beside every node: root 14 has height 4, nodes 17 and 11 have height 3, node 20 is a leaf with height 1">
       <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: TREE ANATOMY — DEPTH vs HEIGHT</text>
       <text x="410" y="46" text-anchor="middle" class="vg-sub">Your lecture's general tree (root has 3 children → not binary) with every exam term labelled</text>
 
@@ -78,20 +78,19 @@
       <text x="52" y="236" text-anchor="middle" class="vg-mono f-blue">2</text>
       <text x="52" y="306" text-anchor="middle" class="vg-mono f-blue">3</text>
 
-      <!-- Right Ruler: HEIGHT (nodes) -->
+      <!-- Height is per NODE, so it is written beside each node (green h = …) -->
       <text x="768" y="72" text-anchor="middle" class="vg-lbl f-green">HEIGHT</text>
       <text x="768" y="84" text-anchor="middle" class="vg-sm f-green">(nodes)</text>
-      <text x="768" y="96" text-anchor="middle" class="vg-mono f-green">4</text>
-      <text x="768" y="166" text-anchor="middle" class="vg-mono f-green">3</text>
-      <text x="768" y="236" text-anchor="middle" class="vg-mono f-green">2</text>
-      <text x="768" y="306" text-anchor="middle" class="vg-mono f-green">1 (leaf)</text>
+      <text x="768" y="102" text-anchor="middle" class="vg-sm f-green">per NODE:</text>
+      <text x="768" y="116" text-anchor="middle" class="vg-sm f-green">green h = …</text>
+      <text x="768" y="130" text-anchor="middle" class="vg-sm f-green">beside each</text>
 
       <!-- Dashed Subtree box around 11(4(19,7)) -->
-      <rect x="372" y="138" width="166" height="190" rx="14" fill="var(--vg-purple-bg)" fill-opacity="0.45" class="s-purple vg-dash" stroke-width="1.8"/>
-      <text x="455" y="344" text-anchor="middle" class="vg-sm f-purple" font-weight="700">Subtree rooted at 11</text>
+      <rect x="372" y="138" width="184" height="190" rx="14" fill="var(--vg-purple-bg)" fill-opacity="0.45" class="s-purple vg-dash" stroke-width="1.8"/>
+      <text x="464" y="344" text-anchor="middle" class="vg-sm f-purple" font-weight="700">Subtree rooted at 11</text>
 
       <!-- Siblings bracket around 17, 11, 20 -->
-      <text x="645" y="166" class="vg-sm f-amber" font-weight="700">← Siblings (same parent 14)</text>
+      <text x="622" y="180" class="vg-sm f-amber" font-weight="700">← Siblings 17, 11, 20 (same parent 14)</text>
 
       <!-- Tree Edges -->
       <!-- Highlighted path 14 -> 17 -> 9 -> 13 -->
@@ -109,7 +108,7 @@
       <!-- Nodes -->
       <!-- Root 14 -->
       <circle cx="410" cy="92" r="19" class="node-hl"/><text x="410" y="97" text-anchor="middle" class="vg-lbl">14</text>
-      <text x="462" y="88" class="vg-lbl f-amber">← ROOT (no parent)</text>
+      <text x="470" y="97" class="vg-lbl f-amber">← ROOT (no parent)</text>
       <!-- Level 1: 17, 11, 20 -->
       <circle cx="230" cy="162" r="18" class="node-blue"/><text x="230" y="167" text-anchor="middle" class="vg-lbl">17</text>
       <circle cx="455" cy="162" r="18" class="node-purple"/><text x="455" y="167" text-anchor="middle" class="vg-lbl">11</text>
@@ -123,6 +122,19 @@
       <circle cx="410" cy="302" r="18" class="node-ok"/><text x="410" y="307" text-anchor="middle" class="vg-lbl">19</text>
       <circle cx="500" cy="302" r="18" class="node-ok"/><text x="500" y="307" text-anchor="middle" class="vg-lbl">7</text>
 
+
+      <!-- Per-node heights -->
+      <text x="431" y="78" class="vg-sm f-green" font-weight="700">h=4</text>
+      <text x="184" y="150" class="vg-sm f-green" font-weight="700">h=3</text>
+      <text x="408" y="150" class="vg-sm f-green" font-weight="700">h=3</text>
+      <text x="611" y="148" class="vg-sm f-green" font-weight="700">h=1</text>
+      <text x="251" y="218" class="vg-sm f-green" font-weight="700">h=2</text>
+      <text x="476" y="218" class="vg-sm f-green" font-weight="700">h=2</text>
+      <text x="201" y="288" class="vg-sm f-green" font-weight="700">h=1</text>
+      <text x="301" y="288" class="vg-sm f-green" font-weight="700">h=1</text>
+      <text x="431" y="288" class="vg-sm f-green" font-weight="700">h=1</text>
+      <text x="521" y="288" class="vg-sm f-green" font-weight="700">h=1</text>
+
       <!-- Callouts -->
       <text x="148" y="200" text-anchor="middle" class="vg-sm f-blue" font-weight="700">Path 14→13</text>
       <text x="148" y="214" text-anchor="middle" class="vg-sm f-blue">Length = 3 edges</text>
@@ -132,7 +144,7 @@
 
       <!-- Bottom Banner -->
       <rect x="20" y="370" width="780" height="36" rx="9" class="vg-banner"/>
-      <text x="410" y="393" text-anchor="middle" class="vg-txt" font-weight="700">⚠️ EXAM TRAP: Depth counts EDGES (tree depth = 3)  |  Height counts NODES (leaf = 1, tree = 4, empty = 0)!</text>
+      <text x="410" y="393" text-anchor="middle" class="vg-txt" font-weight="700">⚠️ EXAM TRAP: Depth counts EDGES (tree depth = 3)  |  Height is per NODE, counted in nodes (leaf 20 = 1 even at depth 1; tree = 4)!</text>
     </svg>
   </figure>
 

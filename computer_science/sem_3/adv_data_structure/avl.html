@@ -260,7 +260,7 @@ AVLNode* insertAVL(AVLNode* n, int key) {
   </div></details>
 
   <details class="study-optional"><summary>More detail: Fibonacci proof of why AVL height stays O(log n)</summary><div class="body">
-    <p>Fewest nodes for height h: <code>N(h) = N(h−1) + N(h−2) + 1</code> (Fibonacci-like, grows ~1.62ʰ → height is always <b>O(log n)</b>, at most ~44% taller than a perfect tree). Counting height H in edges: <code>S_H = F_{H+3} − 1</code> → H = 0..5 gives 1, 2, 4, 7, 12, 20 nodes. All operations (Search, Insert, Delete) are <b>O(log n) worst case</b>.</p>
+    <p>Fewest nodes for height h: <code>N(h) = N(h−1) + N(h−2) + 1</code> (Fibonacci-like, grows ~1.62ʰ → height is always <b>O(log n)</b>, at most ~44% taller than a perfect tree). Counting height H in <b>edges</b>: <code>S_H = F_{H+3} − 1</code> → H = 0..5 gives 1, 2, 4, 7, 12, 20 nodes. (With the lecture's leaf = 1 rule, add 1 to each height: heights 1..6 give 1, 2, 4, 7, 12, 20.) All operations (Search, Insert, Delete) are <b>O(log n) worst case</b>.</p>
   </div></details>
 
   <h2>🧪 Playground</h2>

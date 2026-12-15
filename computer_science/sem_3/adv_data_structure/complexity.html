@@ -451,13 +451,13 @@
   <div class="tbl"><table>
     <tr><th>Statement</th><th>Steps</th></tr>
     <tr><td><code>int n, x, i = 1;</code></td><td>1</td></tr>
-    <tr><td><code>while (i &lt;= n) {</code></td><td>1 + log₂n</td></tr>
-    <tr><td><code>&nbsp;&nbsp;x++;</code></td><td>1 + log₂n</td></tr>
-    <tr><td><code>&nbsp;&nbsp;i = i * 2;</code></td><td>1 + log₂n</td></tr>
+    <tr><td><code>while (i &lt;= n) {</code></td><td>⌊log₂n⌋ + 1</td></tr>
+    <tr><td><code>&nbsp;&nbsp;x++;</code></td><td>⌊log₂n⌋ + 1</td></tr>
+    <tr><td><code>&nbsp;&nbsp;i = i * 2;</code></td><td>⌊log₂n⌋ + 1</td></tr>
     <tr><td><code>}</code></td><td>0</td></tr>
-    <tr class="total"><td>Total</td><td>1 + 3(1 + log₂n) → <b>O(log n)</b></td></tr>
+    <tr class="total"><td>Total</td><td>1 + 3(⌊log₂n⌋ + 1) → <b>O(log n)</b></td></tr>
   </table></div>
-  <p class="small">Check n = 8: i takes values 1, 2, 4, 8 → <b>4 = 1 + log₂8</b> runs.</p>
+  <p class="small">Check n = 8: i takes values 1, 2, 4, 8 → <b>4 = ⌊log₂8⌋ + 1</b> runs. For n = 10 it is still 4 (⌊log₂10⌋ = 3), which is why the floor matters.</p>
 
   <h3>Example 3: two full nested loops → O(n²)</h3>
   <div class="tbl"><table>
@@ -497,10 +497,10 @@
   <div class="tbl"><table>
     <tr><th>Line</th><th>Steps</th></tr>
     <tr><td>1</td><td>n</td></tr>
-    <tr><td>2, 3</td><td>n(1 + log₂n) each</td></tr>
+    <tr><td>2, 3</td><td>n(⌊log₂n⌋ + 1) each</td></tr>
     <tr><td>4, 5</td><td>n² each</td></tr>
     <tr><td>6</td><td>0</td></tr>
-    <tr class="total"><td>Total</td><td>n + 2n(1 + log₂n) + 2n² = <b>2n² + 2n log₂n + 3n → O(n²)</b></td></tr>
+    <tr class="total"><td>Total</td><td>n + 2n(⌊log₂n⌋ + 1) + 2n² = <b>2n² + 2n⌊log₂n⌋ + 3n → O(n²)</b></td></tr>
   </table></div>
   <p class="small">The two inner loops sit <b>one after another</b> (not nested inside each other), so you <b>add</b> them. n² beats n log n.</p>
 

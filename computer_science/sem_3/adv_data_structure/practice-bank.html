@@ -216,6 +216,7 @@
     <p><b>(i) Cascading deletion:</b> Deleting 10 triggers <b>TWO separate repairs</b>! First, node <code>20</code> hits BF = −2 → <b>RL double rotation</b> (<code>25</code> rises, height shrinks from 3 → 2). Climbing up to root <code>50</code>, its BF now hits <code>2 − 4 = −2</code> → <b>RR single left rotation at 50</b> (<code>80</code> becomes the new root and <code>60(55,-)</code> hops across to 50's right!):</p>
     <div data-player data-type="avl" data-init="50(20(10,30(25,-)),80(60(55,-),90(85,95(92,-))))" data-ops="delete 10"></div>
     <p><b>(ii) Fibonacci minimum nodes:</b> With <code>F₁=1, F₂=1, F₃=2, F₄=3, F₅=5, F₆=8, F₇=13</code>: <code>S₄ = F₇ − 1 = 13 − 1 =</code> <span class="ans">12 nodes</span> — literally the exact 12-node starting tree above!</p>
+    <p class="small">⚠️ Height convention: this formula counts height in <b>edges</b> (H = 4). With your lecture's rule (leaf = 1, empty = 0) the same tree has height <b>5</b>. State which convention you use in the exam.</p>
   </div></details>
 
   <!-- ====================================================================== -->
@@ -260,7 +261,7 @@
   </div></details>
 
   <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q4.6</b> B-Tree Boss — Cascading Merge That Shrinks the Root! Build an Order-3 B-tree from <code>10, 20, 30, 40, 50, 60, 70</code>, then delete <b>70</b> and <b>60</b>. Watch the tree shrink by a full level!</span> <span class="marks">6 marks</span></summary><div class="body">
-    <p>After inserting 10..70, the Order-3 tree has 3 levels with root <code>[40]</code>. Deleting 70 and 60 empties the right branch with no spare siblings, triggering a <b>cascading merge</b> that pulls root <code>[40]</code> down and <b>reduces the tree from 3 levels to 2 levels</b>!</p>
+    <p>After inserting 10..70, the Order-3 tree has 3 levels with root <code>[40]</code>. Deleting <b>70</b> empties its leaf, and its sibling <code>[50]</code> has no spare key, so <code>[50 60]</code> merge. That empties the parent, whose sibling <code>[20]</code> also has no spare, so the underflow cascades: <code>[20 40]</code> merge, the root disappears and the tree <b>drops from 3 levels to 2</b>. Deleting <b>60</b> afterwards is a plain leaf removal (<code>[50 60]</code> → <code>[50]</code>). Final tree: <code>[20 40]([10],[30],[50])</code>.</p>
     <div data-player data-type="btree" data-order="3" data-pre="insert 10 20 30 40 50 60 70" data-ops="delete 70 60"></div>
   </div></details>
 

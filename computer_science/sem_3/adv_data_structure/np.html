@@ -127,14 +127,14 @@
     <p>Think about what happens tomorrow morning if someone proves <b>P = NP</b>:</p>
     <ul style="margin:0">
       <li><b>🔐 The bad news:</b> Modern internet banking &amp; RSA encryption rely on the bet that multiplying two huge primes is easy, while factoring them back apart is brutally hard. If P = NP, <b>every digital lock on Earth could crumble overnight</b>.</li>
-      <li><b>🧬 The incredible news:</b> Protein folding, drug discovery, delivery logistics, scheduling, and even automatically finding mathematical proofs are all NP problems — solving one fast would supercharge science and medicine instantly!</li>
+      <li><b>🧬 The incredible news:</b> Protein folding, drug discovery, delivery logistics, scheduling, and even automatically finding mathematical proofs contain NP-complete or NP-hard problems — if P = NP, many of them could be solved fast, which would supercharge science and medicine!</li>
     </ul>
   </div>
 
   <h3>Hold on — why does NP insist on YES/NO questions?</h3>
   <p>Look closely at the Travelling Salesman Problem in two slightly different disguises:</p>
   <div class="two">
-    <div class="panel"><h4>❌ Optimisation: "What is the SHORTEST tour?"</h4><p>Suppose someone hands you a tour of length 9. Sure, you can add up the roads and see it's 9 — <b>but how do you quickly check that no tour of length 8 exists?</b> You can't! That's why TSP-optimisation is <b>NP-hard</b>, not cleanly inside NP.</p></div>
+    <div class="panel"><h4>❌ Optimisation: "What is the SHORTEST tour?"</h4><p>Suppose someone hands you a tour of length 9. Sure, you can add up the roads and see it's 9 — <b>but how do you quickly check that no tour of length 8 exists?</b> Nobody knows a fast way! That's why TSP-optimisation is <b>NP-hard</b>, not cleanly inside NP.</p></div>
     <div class="panel"><h4>✔ Decision: "Is there a tour of length ≤ K?"</h4><p>Now someone hands you a tour of length 9 for K = 9. You verify it visits every city once and sums to ≤ 9 in O(n) steps — <b>YES proved!</b> That quick check puts TSP-decision squarely inside <b>NP</b>.</p></div>
   </div>
 
