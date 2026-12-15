@@ -29,7 +29,7 @@
   <div class="box mem"><span class="t">🗣️ Three plain words before we dive in</span>
     <ul>
       <li><b>Decision problem</b> = a question with a simple <b>YES</b> or <b>NO</b> answer (e.g. <i>"Can we visit all cities in ≤ 9 km?"</i>).</li>
-      <li><b>"Fast" (Polynomial time)</b> = steps grow like <code>n</code>, <code>n²</code>, or <code>n³</code> — manageable even when n gets huge. <b>"Slow" (Exponential)</b> = steps explode like <code>2ⁿ</code> or <code>n!</code>.</li>
+      <li><b>Polynomial time</b> = the number of steps is bounded by a power of <code>n</code>, such as <code>n</code>, <code>n²</code>, or <code>n³</code>. We call this "efficient" in theory, but a large power or constant can still be slow in practice. <b>Exponential time</b>, such as <code>2ⁿ</code>, usually grows much faster.</li>
       <li><b>Reduction (A ≤ₚ B)</b> = a fast translator that disguises any question about A as a question about B without changing its YES/NO answer.</li>
     </ul>
   </div>
@@ -124,10 +124,10 @@
   </figure>
 
   <div class="box twist"><span class="t">🤯 Wait — why do we care if P = NP? (The real-world stakes)</span>
-    <p>Think about what happens tomorrow morning if someone proves <b>P = NP</b>:</p>
+    <p>What might change if someone proved <b>P = NP</b>? The practical effects would depend on the algorithm they found:</p>
     <ul style="margin:0">
-      <li><b>🔐 The bad news:</b> Modern internet banking &amp; RSA encryption rely on the bet that multiplying two huge primes is easy, while factoring them back apart is brutally hard. If P = NP, <b>every digital lock on Earth could crumble overnight</b>.</li>
-      <li><b>🧬 The incredible news:</b> Protein folding, drug discovery, delivery logistics, scheduling, and even automatically finding mathematical proofs contain NP-complete or NP-hard problems — if P = NP, many of them could be solved fast, which would supercharge science and medicine!</li>
+      <li><b>🔐 Possible bad news:</b> RSA security relies on the difficulty of factoring large numbers. If P = NP, factoring would have a polynomial-time algorithm. That would threaten RSA <em>if the algorithm were fast enough to use in practice</em>; a proof alone would not break encryption overnight.</li>
+      <li><b>🧬 Possible good news:</b> Some questions in logistics, scheduling, drug discovery, and mathematical proof search are NP-hard. A <em>practical</em> fast algorithm for their hard parts could help these fields. P = NP by itself would not solve every real-world obstacle.</li>
     </ul>
   </div>
 

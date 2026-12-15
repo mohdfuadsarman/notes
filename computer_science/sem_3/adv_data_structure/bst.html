@@ -37,7 +37,7 @@
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one quick visual win</span>
     <h2 id="study-question">Why is a BST like a highway signpost at every fork?</h2>
-    <p>Every node acts like a signpost saying <i>"Smaller? Turn LEFT. Larger? Turn RIGHT."</i> One comparison eliminates an <b>entire half of the tree</b>!</p>
+    <p>Every node acts like a signpost saying <i>"Smaller? Turn LEFT. Larger? Turn RIGHT."</i> One comparison lets you ignore <b>one entire subtree</b>. In a balanced tree, that is roughly half the remaining keys. In a lopsided tree, the subtree you ignore might be tiny, so searching can still take <code>O(n)</code>.</p>
     <div class="study-example"><span class="study-label">See it</span>
       <div class="tree" data-bin="15(6,18)" data-hl="15,6"></div>
       <div class="visual-flow" aria-label="Search for 9: compare with 15 go left, compare with 6 go right, reach empty spot"><div class="flow-node">9 &lt; 15 → go LEFT</div><div class="flow-arrow">skip all of 18!</div><div class="flow-node">9 &gt; 6 → go RIGHT</div><div class="flow-arrow">empty spot</div><div class="flow-node">9 not here (insert here!)</div></div>

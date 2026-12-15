@@ -44,7 +44,7 @@
       <p class="visual-caption">3 rows × 3 squares = 9 steps. With n rows × n squares → <code>n × n = n²</code>.</p>
     </div>
     <details class="study-try"><summary>Quick check: 4 outer passes × 4 inner steps = how many squares?</summary><div class="body"><p><b>16 squares</b> (4 × 4). If the inner loop shrinks or grows each pass (like 1, 2, 3, 4), add the rows instead of multiplying.</p></div></details>
-    <p class="study-next">Next: see <a href="#constants">the Roof, Floor &amp; Sandwich visual guide</a> for Big-O, Big-Ω, and Big-Θ.</p>
+    <p class="study-next">Next: open <a href="#bounds-module">Part 1</a> to see why Big-O, Big-Ω, and Big-Θ use a roof, floor, and sandwich.</p>
   </section>
 
   <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
@@ -59,22 +59,18 @@
     </div>
   </div></details>
 
-  <details class="study-reference"><summary>Jump to a section</summary><div class="body"><div class="toc"><b>On this page</b><ol>
-    <li><a href="#constants">Big-O, Ω, Θ: Roof, Floor &amp; Sandwich</a></li>
-    <li><a href="#cases">Best, average &amp; worst case</a></li>
-    <li><a href="#case-vs-bound">Scenarios vs Bounds (visual map)</a></li>
-    <li><a href="#how">Practical vs theoretical</a></li>
-    <li><a href="#ladder">The Big-O ladder</a></li>
-    <li><a href="#simplify">Simplifying expressions</a></li>
-    <li><a href="#count">Counting steps (exam table method)</a></li>
-    <li><a href="#examples">Worked examples (1–8)</a></li>
-    <li><a href="#notation">Formal O, Ω, Θ definitions</a></li>
-    <li><a href="#facts">Big-O facts &amp; tutorial proofs</a></li>
-    <li><a href="#amortized">Amortized complexity &amp; 3 methods</a></li>
-    <li><a href="#extra">Recurrences &amp; P/NP link</a></li>
-  </ol></div></div></details>
+  <div class="box" aria-label="Complexity revision route"><span class="t">Choose one part to study now</span>
+    <p>Open one part, try an example before reading its answer, and explain why the answer works. You can come back for the next part later.</p>
+    <ol>
+      <li><a href="#bounds-module">Understand the growth rules</a>: learn the roof, floor, and growth ladder.</li>
+      <li><a href="#count-module">Count loops</a>: work through step tables and examples.</li>
+      <li><a href="#proof-module">Write a proof</a>: choose constants and check the inequality.</li>
+      <li><a href="#amortized-module">Spread out rare expensive steps</a>: learn amortized analysis.</li>
+    </ol>
+  </div>
 
   <!-- ==================== SECTION 1: c, N, ROOF, FLOOR, SANDWICH ==================== -->
+  <details class="study-optional" id="bounds-module"><summary>Part 1 · Understand the growth rules and Big-O bounds</summary><div class="body">
   <section class="concept-lesson" id="constants" aria-labelledby="constants-title">
     <h2 id="constants-title">Big-O, Big-Ω &amp; Big-Θ: Wait — why do proofs have c and N?!</h2>
     <p>If formal Big-O proofs ever felt backwards or pointless to you, you're in good company! Let's forget the formulas for ten seconds and ask a simpler question: <b>why are we allowed to ignore small inputs?</b></p>
@@ -409,6 +405,8 @@
   <div class="box trap"><span class="t">⚠️ Past-year trap!</span>In <code>log n + 5n − 10n + 5n + 10</code>, the n-terms <b>cancel to zero</b> → <b>O(log n)</b>, not O(n)! Always simplify before picking the biggest term.</div>
 
   <!-- ==================== SECTION 6: STEP COUNTING ==================== -->
+  </div></details>
+  <details class="study-optional" id="count-module"><summary>Part 2 · Count loops and try worked examples</summary><div class="body">
   <h2 id="count">Counting steps: the exam table method</h2>
   <div class="box ok"><span class="t">🐣 From 0: How to read &amp; trace a <code>for</code> loop by hand</span>
     <p style="margin:0 0 6px">A loop <code>for (i = 1; i &lt;= n; i++)</code> has three parts: <b>start</b> (<code>i = 1</code>), <b>keep going while</b> (<code>i &lt;= n</code>), and <b>step</b> (<code>i++</code> means add 1 each round). When you're unsure how many times an inner loop runs, plug in <b>n = 4</b> and write out each round:</p>
@@ -529,6 +527,8 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
   <div class="box exam"><span class="t">🎯 Exam tip</span>Always draw the step table even if they only ask for Big-O: the table carries ~5 marks, the final Big-O is 1 mark.</div>
 
   <!-- ==================== SECTION 8: FORMAL DEFINITIONS & PROOFS ==================== -->
+  </div></details>
+  <details class="study-optional" id="proof-module"><summary>Part 3 · Write Big-O, Big-Ω, and Big-Θ proofs</summary><div class="body">
   <h2 id="notation">O, Ω and Θ: formal definitions &amp; interactive graph</h2>
   <div class="three">
     <div class="panel"><h4>🏠 Big-O: ceiling ⬆</h4><p>∃ c &gt; 0, N such that<br><b>f(n) ≤ c·g(n)</b> for all n ≥ N.</p><p>“Grows <b>no faster</b> than g.”</p></div>
@@ -654,6 +654,8 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
   </table></div>
 
   <!-- ==================== SECTION 10: AMORTIZED COMPLEXITY ==================== -->
+  </div></details>
+  <details class="study-optional" id="amortized-module"><summary>Part 4 · Understand amortized cost and its three methods</summary><div class="body">
   <h2 id="amortized">Amortized complexity</h2>
 
   <div class="box analogy"><span class="t">☕ Real-life picture: Buying a $300 coffee machine</span>
@@ -810,6 +812,7 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
   <div class="box trap"><span class="t">⚠️ Amortized ≠ Average Case</span>Average case says <i>"you got lucky most days."</i> Amortized says <i>"the rules make it mathematically impossible to hit the expensive spike every time."</i></div>
 
   <!-- ==================== SECTION 11: EXTRA & QUICK CHECK ==================== -->
+  </div></details>
   <h2 id="extra">Also in this chapter</h2>
   <p><b>P, NP, NP-hard, NP-complete &amp; reducibility</b> have their own visual page: <a href="np.html">3 · P &amp; NP →</a></p>
   <details><summary>Recurrence equations (for recursive algorithms)</summary><div class="body">
@@ -828,5 +831,18 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
   <div class="pager"><a href="basic-ds.html"><small>← Previous</small>1 · Basic Data Structures</a><a class="next" href="np.html"><small>Next →</small>3 · P &amp; NP</a></div>
 </main>
 <footer>Personal study notes · MECS1023</footer>
+<script>
+  function openSectionFromLink() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    let parent = target.closest('details');
+    while (parent) {
+      parent.open = true;
+      parent = parent.parentElement.closest('details');
+    }
+  }
+  window.addEventListener('hashchange', openSectionFromLink);
+  openSectionFromLink();
+</script>
 </body>
 </html>

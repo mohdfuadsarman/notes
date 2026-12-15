@@ -118,7 +118,7 @@
 .study-reference > summary { color: var(--muted); font-size: 15px; }
 .study-reference .box { margin: 12px 0 0; }
 .study-optional { margin: 28px 0; }
-.study-optional > summary { color: var(--muted); }
+.study-optional > summary { color: var(--text); font-size: 1.05rem; font-weight: 700; }
 .study-optional .body > :first-child { margin-top: 14px; }
 .study-start :focus-visible, .study-reference :focus-visible,
 .study-optional :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
