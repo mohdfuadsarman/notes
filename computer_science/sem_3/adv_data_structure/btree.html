@@ -221,6 +221,48 @@
     Cross out <code>m, m², …, mʰ</code> from both rows → all that survives is <b><code>m<sup>h+1</sup> − 1</code></b>! ✔
   </div>
 
+  <details class="code-box"><summary>💻 How it looks in C++: B-Tree Node, Multiway Search &amp; Split</summary><div class="body">
+    <p>Picture one B-Tree node as a small sorted array of up to <code>M − 1</code> keys plus <code>M</code> child pointers:</p>
+<pre><code>const int M = 5;                       // Order 5: max 4 keys, max 5 children
+struct BNode {
+  int keys[M];                         // extra slot makes splitting easy!
+  BNode* child[M + 1];
+  int count = 0;                       // how many keys currently stored
+  bool leaf = true;
+};
+
+// 1. MULTIWAY SEARCH — scan keys inside the box, then drop into child[i]
+bool searchBTree(BNode* n, int k) {
+  int i = 0;
+  while (i &lt; n-&gt;count &amp;&amp; k &gt; n-&gt;keys[i]) i++;
+  if (i &lt; n-&gt;count &amp;&amp; k == n-&gt;keys[i]) return true;   // found in this box!
+  if (n-&gt;leaf) return false;                          // hit bottom, not here
+  return searchBTree(n-&gt;child[i], k);                 // follow slot between keys
+}
+
+// 2. SPLIT OVERFLOWED CHILD (when child has M keys, e.g. 5 keys in Order 5)
+void splitChild(BNode* parent, int idx, BNode* full) {
+  int mid = M / 2;                     // index 2 out of [0,1,2,3,4] = middle key!
+  BNode* right = new BNode();
+  right-&gt;leaf = full-&gt;leaf;
+
+  // Move right half of keys (and children) into the new right box
+  for (int j = mid + 1; j &lt; M; j++) right-&gt;keys[right-&gt;count++] = full-&gt;keys[j];
+  if (!full-&gt;leaf)
+    for (int j = mid + 1; j &lt;= M; j++) right-&gt;child[j - (mid + 1)] = full-&gt;child[j];
+  full-&gt;count = mid;                   // left box keeps keys 0..mid-1
+
+  // Make room in parent and promote the MIDDLE key UP!
+  for (int j = parent-&gt;count; j &gt; idx; j--) {
+    parent-&gt;keys[j] = parent-&gt;keys[j - 1];
+    parent-&gt;child[j + 1] = parent-&gt;child[j];
+  }
+  parent-&gt;keys[idx] = full-&gt;keys[mid]; // middle key rockets UP into parent ⬆
+  parent-&gt;child[idx + 1] = right;
+  parent-&gt;count++;
+}</code></pre>
+  </div></details>
+
   <h2>🧪 Playground</h2>
   <p>Pick order 3 or 5, insert and delete! <b style="color:var(--bad)">Red</b> = overflow · <b style="color:var(--warn)">Orange dashed</b> = underflow.</p>
   <div data-player data-type="btree" data-order="5" data-interactive></div>

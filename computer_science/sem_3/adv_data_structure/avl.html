@@ -220,6 +220,45 @@
   <div data-player data-type="avl" data-init="60(20(10(5,15),40(30,50(-,55))),70(65,85(80,90)))" data-ops="delete 60 55 50 40"></div>
   <p class="ds-caption">Uses successor (slides use predecessor, also valid — always state which one you use!).</p>
 
+  <details class="code-box"><summary>💻 How it looks in C++: Height, Balance Factor, Rotations &amp; AVL Insert</summary><div class="body">
+    <p>Watch how <code>rotateRight</code> moves middle subtree <code>T2</code> (like key 25 in our example above!) across in just 2 pointer lines:</p>
+<pre><code>struct AVLNode { int key, h; AVLNode *left, *right; };
+int H(AVLNode* n)  { return n ? n-&gt;h : 0; }             // empty = 0, leaf = 1
+int BF(AVLNode* n) { return H(n-&gt;left) - H(n-&gt;right); } // legal: -1, 0, +1
+void fixH(AVLNode* n) { n-&gt;h = 1 + max(H(n-&gt;left), H(n-&gt;right)); }
+
+AVLNode* rotateRight(AVLNode* y) {      // LL fix (e.g. y = 30, x = 20, T2 = 25)
+  AVLNode* x  = y-&gt;left;
+  AVLNode* T2 = x-&gt;right;               // middle subtree caught between x &amp; y
+  x-&gt;right = y;                         // x rises above y
+  y-&gt;left  = T2;                        // T2 hops over to y's left!
+  fixH(y); fixH(x);
+  return x;                             // x is the new top node
+}
+
+AVLNode* rotateLeft(AVLNode* x) {       // RR fix (exact mirror!)
+  AVLNode* y  = x-&gt;right;
+  AVLNode* T2 = y-&gt;left;
+  y-&gt;left  = x;
+  x-&gt;right = T2;
+  fixH(x); fixH(y);
+  return y;
+}
+
+AVLNode* insertAVL(AVLNode* n, int key) {
+  if (!n) return new AVLNode{key, 1, NULL, NULL};
+  if (key &lt; n-&gt;key) n-&gt;left  = insertAVL(n-&gt;left, key);
+  else              n-&gt;right = insertAVL(n-&gt;right, key);
+  fixH(n);
+  int b = BF(n);
+  if (b &gt; 1  &amp;&amp; key &lt; n-&gt;left-&gt;key)  return rotateRight(n);                    // LL
+  if (b &lt; -1 &amp;&amp; key &gt; n-&gt;right-&gt;key) return rotateLeft(n);                     // RR
+  if (b &gt; 1  &amp;&amp; key &gt; n-&gt;left-&gt;key)  { n-&gt;left  = rotateLeft(n-&gt;left);  return rotateRight(n); } // LR
+  if (b &lt; -1 &amp;&amp; key &lt; n-&gt;right-&gt;key) { n-&gt;right = rotateRight(n-&gt;right); return rotateLeft(n); } // RL
+  return n;
+}</code></pre>
+  </div></details>
+
   <details class="study-optional"><summary>More detail: Fibonacci proof of why AVL height stays O(log n)</summary><div class="body">
     <p>Fewest nodes for height h: <code>N(h) = N(h−1) + N(h−2) + 1</code> (Fibonacci-like, grows ~1.62ʰ → height is always <b>O(log n)</b>, at most ~44% taller than a perfect tree). Counting height H in edges: <code>S_H = F_{H+3} − 1</code> → H = 0..5 gives 1, 2, 4, 7, 12, 20 nodes. All operations (Search, Insert, Delete) are <b>O(log n) worst case</b>.</p>
   </div></details>

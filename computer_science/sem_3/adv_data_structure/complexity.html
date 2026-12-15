@@ -671,6 +671,26 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
   </div>
   <p>Total for 8 appends = <b>15 steps</b> (&lt; 2 steps each!). Copies happen at 1, 2, 4, 8, … whose sum is always &lt; 2n, so n appends take &lt; 3n total → <b>O(1) amortized</b>. Used for: <b>dynamic arrays</b>, <b>hash tables</b>, <b>disjoint sets</b>, and <b><a href="splay.html">splay trees</a></b>.</p>
 
+  <details class="code-box"><summary>💻 How it looks in C++: Dynamic Array Doubling (Amortized O(1) append)</summary><div class="body">
+    <p>Notice how <code>append()</code> takes 1 line almost every time, and only triggers the O(n) copy loop when <code>size == cap</code>:</p>
+<pre><code>struct DynamicArray {
+  int* data = new int[1];
+  int size = 0, cap = 1;
+
+  void append(int x) {
+    if (size == cap) {                 // RARE spike: array is full!
+      cap = cap * 2;                   // double capacity (1 → 2 → 4 → 8...)
+      int* bigger = new int[cap];
+      for (int i = 0; i &lt; size; i++)   // copy old items: O(n)
+        bigger[i] = data[i];
+      delete[] data;
+      data = bigger;
+    }
+    data[size++] = x;                  // NORMAL step: O(1) drop into slot!
+  }
+};</code></pre>
+  </div></details>
+
   <!-- VISUAL GUIDE 4: 3 Techniques for Amortized Complexity -->
   <figure class="vg">
     <svg class="vg-svg" viewBox="0 0 820 400" role="img" aria-label="Visual guide comparing the 3 amortized analysis methods: Aggregate (Total/n), Accounting (Piggy Bank credits), and Potential (Rubber Band stored energy Phi)">

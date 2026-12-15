@@ -355,6 +355,18 @@
 details.q.hidden { display: none; }
 .bank-count { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
 
+/* Collapsible C++ sample code drawer */
+details.code-box {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  margin: 18px 0;
+}
+details.code-box > summary {
+  color: var(--accent);
+}
+details.code-box pre {
+  margin: 10px 0;
+}
+
 /* Pass / Red-flag cheat rule box */
 .cheat-rule {
   display: grid;

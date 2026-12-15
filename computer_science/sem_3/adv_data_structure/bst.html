@@ -220,16 +220,42 @@
   </table></div>
   <p class="small">Plus multiway trees (<a href="btree.html">B-trees</a>) keep every leaf at the exact same level by putting multiple keys in each box.</p>
 
-  <details class="study-optional"><summary>More detail: C++ TreeNode, Insert &amp; TreeType class (from slides)</summary><div class="body">
-<pre><code>struct TreeNode { ItemType info; TreeNode* left; TreeNode* right; };
+  <details class="code-box"><summary>💻 How it looks in C++: BST Search, Insert, Delete (all 3 cases) &amp; TreeType</summary><div class="body">
+<pre><code>struct TreeNode { int info; TreeNode* left; TreeNode* right; };
 
-void Insert(TreeNode*&amp; tree, ItemType item) {
-  if (tree == NULL) { tree = new TreeNode{item, NULL, NULL}; }
-  else if (item &lt; tree-&gt;info) Insert(tree-&gt;left, item);
-  else                        Insert(tree-&gt;right, item);
+// 1. SEARCH — follow the signposts left or right: O(height)
+bool Search(TreeNode* t, int key) {
+  if (t == NULL) return false;
+  if (key == t-&gt;info) return true;
+  return key &lt; t-&gt;info ? Search(t-&gt;left, key) : Search(t-&gt;right, key);
 }
-void Destroy(TreeNode*&amp; tree) { // POSTORDER: kids before parent!
-  if (tree != NULL) { Destroy(tree-&gt;left); Destroy(tree-&gt;right); delete tree; }
+
+// 2. INSERT — walk to an empty spot and drop a new leaf
+void Insert(TreeNode*&amp; t, int item) {
+  if (t == NULL) { t = new TreeNode{item, NULL, NULL}; }
+  else if (item &lt; t-&gt;info) Insert(t-&gt;left, item);
+  else                     Insert(t-&gt;right, item);
+}
+
+// 3. DELETE — all 3 cases (leaf, 1 child, 2 children → inorder successor)
+TreeNode* findMin(TreeNode* t) { while (t-&gt;left) t = t-&gt;left; return t; }
+
+TreeNode* Delete(TreeNode* t, int key) {
+  if (t == NULL) return NULL;
+  if (key &lt; t-&gt;info)      t-&gt;left  = Delete(t-&gt;left, key);
+  else if (key &gt; t-&gt;info) t-&gt;right = Delete(t-&gt;right, key);
+  else {
+    if (!t-&gt;left)  { TreeNode* r = t-&gt;right; delete t; return r; } // Case ①/②
+    if (!t-&gt;right) { TreeNode* l = t-&gt;left;  delete t; return l; } // Case ②
+    TreeNode* succ = findMin(t-&gt;right);          // Case ③: right once, all left!
+    t-&gt;info = succ-&gt;info;                        // copy successor up
+    t-&gt;right = Delete(t-&gt;right, succ-&gt;info);     // delete old successor
+  }
+  return t;
+}
+
+void Destroy(TreeNode*&amp; t) { // POSTORDER: kids before parent!
+  if (t != NULL) { Destroy(t-&gt;left); Destroy(t-&gt;right); delete t; }
 }
 int CountNodes(TreeNode* t) { return t == NULL ? 0 : 1 + CountNodes(t-&gt;left) + CountNodes(t-&gt;right); }</code></pre>
     <p><code>TreeType</code> operations: Constructor &amp; <code>IsEmpty()</code> → O(1) · <code>Retrieve/Insert/Delete</code> → O(height) · <code>PrintTree()</code> (inorder), <code>Destroy()</code> (postorder), <code>NumberOfNodes()</code> → O(n).</p>

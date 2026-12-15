@@ -251,7 +251,13 @@
   </div>
 <pre><code>void preorder(TreeNode* t)  { if (t) { visit(t); preorder(t-&gt;left);  preorder(t-&gt;right); } }
 void inorder(TreeNode* t)   { if (t) { inorder(t-&gt;left);  visit(t); inorder(t-&gt;right);  } }
-void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;right); visit(t); } }</code></pre>
+void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;right); visit(t); } }
+
+// Lecture height convention: empty = 0, leaf = 1
+int height(TreeNode* t) {
+  if (t == NULL) return 0;
+  return 1 + max(height(t-&gt;left), height(t-&gt;right));
+}</code></pre>
 
   <details class="study-optional"><summary>More examples: expression trees &amp; decision trees</summary><div class="body">
     <h3>Expression trees</h3>

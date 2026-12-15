@@ -228,6 +228,42 @@
     </ol>
   </div>
 
+  <details class="code-box"><summary>💻 How it looks in C++: Stack, Queue, Array &amp; Doubly Linked List</summary><div class="body">
+    <p>Short, exam-friendly C++ skeletons so you can picture how each structure actually works in memory:</p>
+<pre><code>// 1. STACK (LIFO) — push &amp; pop at the same end: O(1)
+struct Stack {
+  int data[100], top = -1;
+  void push(int x) { data[++top] = x; }   // put on top
+  int  pop()       { return data[top--]; } // take from top
+};
+
+// 2. QUEUE (FIFO) — enter at rear, leave at front: O(1)
+struct Queue {
+  int data[100], front = 0, rear = 0;
+  void enqueue(int x) { data[rear++] = x; } // join back of line
+  int  dequeue()      { return data[front++]; } // serve front
+};
+
+// 3. ARRAY — instant index jump O(1), middle insert shifts O(n)
+int A[100] = {10, 20, 30, 40}; int n = 4;
+int x = A[2];                                // O(1) jump straight to 30!
+for (int i = n; i &gt; 2; i--) A[i] = A[i - 1]; // O(n) shove 30, 40 right
+A[2] = 25; n++;
+
+// 4. DOUBLY LINKED LIST — splice after a known node in O(1)
+struct Node {
+  int data;
+  Node* prev;
+  Node* next;
+};
+
+void insertAfter(Node* curr, int val) {
+  Node* box = new Node{val, curr, curr-&gt;next}; // wire new node's arrows
+  if (curr-&gt;next != NULL) curr-&gt;next-&gt;prev = box;
+  curr-&gt;next = box;                            // only 2–3 pointers changed!
+}</code></pre>
+  </div></details>
+
   <details class="study-optional"><summary>More detail: algorithm characteristics, 6 operations &amp; data structure family tree</summary><div class="body">
     <div class="two">
       <div class="panel"><h4>5 Algorithm Characteristics</h4><ol style="margin:0"><li><b>Finite</b> (must terminate)</li><li><b>Clear / Definite</b> (unambiguous)</li><li>Has <b>input</b></li><li>Has <b>output</b></li><li><b>Effective</b> (each step doable)</li></ol></div>

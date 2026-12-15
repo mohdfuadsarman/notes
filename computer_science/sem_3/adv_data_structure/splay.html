@@ -220,6 +220,41 @@
     </svg>
   </figure>
 
+  <details class="code-box"><summary>💻 How it looks in C++: Splay (Zig, Zig-Zig &amp; Zig-Zag)</summary><div class="body">
+    <p>Notice there is <b>no height or BF field</b> in <code>SplayNode</code>! And watch the exact line order in Zig-Zig vs Zig-Zag:</p>
+<pre><code>struct SplayNode { int key; SplayNode *left, *right; };
+
+SplayNode* rotR(SplayNode* y) { auto x = y-&gt;left;  y-&gt;left  = x-&gt;right; x-&gt;right = y; return x; }
+SplayNode* rotL(SplayNode* x) { auto y = x-&gt;right; x-&gt;right = y-&gt;left;  y-&gt;left  = x; return y; }
+
+// Brings key (or the last visited node if not found!) to the root
+SplayNode* splay(SplayNode* r, int key) {
+  if (!r || r-&gt;key == key) return r;
+
+  if (key &lt; r-&gt;key) {                       // Key is in LEFT subtree
+    if (!r-&gt;left) return r;                 // not found → stop at last visited!
+    if (key &lt; r-&gt;left-&gt;key) {               // ZIG-ZIG (Left-Left): rotate GRANDPARENT r first!
+      r-&gt;left-&gt;left = splay(r-&gt;left-&gt;left, key);
+      r = rotR(r);                          // 1st rotation at grandparent r
+    } else if (key &gt; r-&gt;left-&gt;key) {        // ZIG-ZAG (Left-Right): rotate PARENT first!
+      r-&gt;left-&gt;right = splay(r-&gt;left-&gt;right, key);
+      if (r-&gt;left-&gt;right) r-&gt;left = rotL(r-&gt;left); // 1st rotation at parent
+    }
+    return r-&gt;left ? rotR(r) : r;           // 2nd rotation (or final ZIG!)
+  } else {                                  // Key is in RIGHT subtree (exact mirror)
+    if (!r-&gt;right) return r;
+    if (key &gt; r-&gt;right-&gt;key) {              // ZIG-ZIG (Right-Right)
+      r-&gt;right-&gt;right = splay(r-&gt;right-&gt;right, key);
+      r = rotL(r);
+    } else if (key &lt; r-&gt;right-&gt;key) {       // ZIG-ZAG (Right-Left)
+      r-&gt;right-&gt;left = splay(r-&gt;right-&gt;left, key);
+      if (r-&gt;right-&gt;left) r-&gt;right = rotR(r-&gt;right);
+    }
+    return r-&gt;right ? rotL(r) : r;
+  }
+}</code></pre>
+  </div></details>
+
   <details><summary>Optional proof idea: why Splay trees are O(log n) amortized (Potential Method)</summary><div class="body">
     <p>Define each node's <b>rank</b> = <code>log₂(subtree size)</code> and tree potential <code>Φ = Σ rank(v)</code>. The access lemma bounds each splay's amortized cost by <b>3(rank(root) − rank(x)) + 1 ≤ 3 log₂n + 1</b>. Summing over m operations telescopes Φ, giving <b>O(m log n + n log n)</b> total → <b>O(log n) amortized per op</b>! See <a href="complexity.html#amortized">Amortized analysis</a>.</p>
   </div></details>

@@ -228,6 +228,30 @@
     <li><b>Show X is NP-hard:</b> Pick a <b>known NP-complete problem</b> (like <b>SAT</b> — the very first one proved by Cook–Levin in 1971 — or <b>Hamiltonian Cycle</b>) and reduce <b>Known ≤ₚ X</b>. Never flip the arrow: even a super easy problem can be disguised as a hard one, so <code>X ≤ₚ Hard</code> proves nothing!</li>
   </ol>
 
+  <details class="code-box"><summary>💻 How it looks in C++: Fast NP Verifier (O(n)) vs Brute-Force Solver (O(n!))</summary><div class="body">
+    <p>See the P vs NP gap directly in code for the Travelling Salesman Problem (<code>tour ≤ K</code>):</p>
+<pre><code>// 1. NP VERIFIER — Someone hands you a tour: checking it is O(n) (FAST!)
+bool verifyTour(int tour[], int n, int dist[][100], int K) {
+  bool seen[100] = {false};
+  int total = 0;
+  for (int i = 0; i &lt; n; i++) {
+    if (seen[tour[i]]) return false;            // visited a city twice!
+    seen[tour[i]] = true;
+    total += dist[tour[i]][tour[(i + 1) % n]];  // add road to next city
+  }
+  return total &lt;= K;                            // ✔ YES/NO check in O(n)!
+}
+
+// 2. BRUTE-FORCE SOLVER — Finding a tour from scratch tries all n! orders (EXPLODES!)
+bool solveTSP(int cities[], int n, int dist[][100], int K) {
+  sort(cities, cities + n);
+  do {
+    if (verifyTour(cities, n, dist, K)) return true; // found one!
+  } while (next_permutation(cities, cities + n));    // up to n! tries 💥
+  return false;
+}</code></pre>
+  </div></details>
+
   <details class="study-optional"><summary>More detail: Who's who table &amp; what engineers do in real life</summary><div class="body">
     <div class="tbl"><table>
       <tr><th>Problem</th><th>Question</th><th>Class</th></tr>
