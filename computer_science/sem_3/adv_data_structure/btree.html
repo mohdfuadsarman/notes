@@ -21,8 +21,8 @@
 
   <div class="story-hook">
     <span class="hook-kicker">💡 When your tree gets too big for RAM…</span>
-    <p>AVL and Splay trees work well in memory. Now suppose a bank stores <b>100 million accounts</b> on a drive. Reading a new storage block takes time, so a tree that reaches the answer in fewer levels can need fewer reads. A hard disk read can take milliseconds; an SSD read is usually much faster, but reading fewer blocks still helps.</p>
-    <p>A balanced binary tree with 20 million keys needs about 25 levels. <b>What if each node were a wide filing-cabinet drawer holding up to 100 sorted keys instead of 1?</b> An order-101 B-tree can hold 100 million keys in just 4 full levels. Following one path would then visit at most 4 nodes. The actual number of drive reads depends on which nodes are already in memory. That wide, shallow cabinet is a <b>B-tree</b>.</p>
+    <p>AVL and Splay trees work well in memory. Now suppose a bank stores <b>100 million accounts</b> on a drive. Reading a new storage block takes time, so a tree that reaches the answer in fewer levels can need fewer reads. A hard disk read can take milliseconds; an SSD read is usually much faster, but reading fewer blocks still helps. <b>Lecture figure:</b> one disk access takes about as long as <b>200,000 CPU instructions</b>.</p>
+    <p>A balanced binary tree with 100 million keys needs about 27 levels. <b>What if each node were a wide filing-cabinet drawer holding up to 100 sorted keys instead of 1?</b> An order-101 B-tree can hold 100 million keys in just 4 full levels. Following one path would then visit at most 4 nodes. The actual number of drive reads depends on which nodes are already in memory. That wide, shallow cabinet is a <b>B-tree</b>.</p>
   </div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
@@ -36,7 +36,7 @@
   <section class="study-start" id="start" aria-labelledby="study-question">
     <span class="study-kicker">Start here · one quick visual win</span>
     <h2 id="study-question">The "Wide Filing Cabinet" Idea: why pack many keys in one box?</h2>
-    <p>Picture searching 20 million keys: a balanced binary tree needs about 25 levels, while a wide B-tree can need far fewer. With order 101, four completely full levels can hold up to <code>101⁴ − 1</code> keys, which exceeds 100 million. Fewer levels mean fewer nodes to check and, when those nodes are on a drive, potentially fewer storage reads.</p>
+    <p>Picture searching 100 million keys: a balanced binary tree needs about 27 levels, while a wide B-tree can need far fewer. With order 101, four completely full levels can hold up to <code>101⁴ − 1</code> keys, which exceeds 100 million. Fewer levels mean fewer nodes to check and, when those nodes are on a drive, potentially fewer storage reads.</p>
     <div class="study-example"><span class="study-label">See an Order-5 Split</span>
       <p>Order 5 holds at most <b>4 keys</b>. Insert <b>25</b> into <code>[10 20 30 40]</code> → 5 keys (OVERFLOW!) → middle key <b>25</b> rockets UP:</p>
       <div class="tree" data-btree="[25]([10 20],[30 40])" data-order="5" data-hl="25"></div>

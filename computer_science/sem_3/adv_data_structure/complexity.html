@@ -840,8 +840,10 @@ for (i = 1; i &lt;= j; i++) { cout &lt;&lt; counter; counter++; }</code></pre>
       parent.open = true;
       parent = parent.parentElement.closest('details');
     }
+    target.scrollIntoView();
   }
   window.addEventListener('hashchange', openSectionFromLink);
+  window.addEventListener('load', openSectionFromLink);
   openSectionFromLink();
 </script>
 </body>
