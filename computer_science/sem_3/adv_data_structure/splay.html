@@ -12,151 +12,225 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Splay</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>🔝 Splay Tree</h1>
-  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Exam Q4</span></div>
+  <div class="meta"><span class="chip">Intuition-first story</span><span class="chip exam">Exam Q4</span></div>
+
+  <div class="story-hook">
+    <span class="hook-kicker">💡 What if we threw away ALL balance factors?!</span>
+    <p>AVL trees guarantee fast lookups, but they make every node carry extra height/BF baggage and require careful bookkeeping. So Sleator and Tarjan asked a wild question: <b>what if we delete ALL balance tracking and just follow one selfish habit — every time you touch a key, yank it straight up to the root?</b></p>
+    <p>Wait — wouldn't that sometimes leave the tree wildly lopsided?! <b>YES!</b> A single search can take <code>O(n)</code>. <i>Here's the magic plot twist:</i> using the special <b>Zig-Zig</b> move cuts long chains roughly in half as you climb, so any slow search secretly pays for future fast ones — guaranteeing <b>O(log n) amortized</b> across a sequence, AND making your hottest 10% of keys practically instant!</p>
+  </div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li>To <b>splay</b> a node means to move it to the root using rotations.</li><li>A <b>zig</b> move uses one rotation. <b>Zig-zig</b> and <b>zig-zag</b> use two rotations; you choose between them by looking at whether the path to the node is straight or bends.</li><li><b>Amortized cost</b> describes the cost per operation across a whole sequence. One search can still be slow even when the sequence has a low average cost.</li></ul>
+    <ul>
+      <li><b>Splaying</b> = rotating the node you just touched all the way up to the <b>root</b>.</li>
+      <li><b>90-10 rule</b> = ~90% of lookups hit ~10% of the data — keeping recent keys at the top makes repeat lookups instant!</li>
+      <li><b>Amortized O(log n)</b> = a single lookup can take <b>O(n)</b>, but over a sequence of operations the average cost is guaranteed <b>O(log n)</b>!</li>
+    </ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
-    <span class="study-kicker">Start here · one small task</span>
-    <h2 id="study-question">Why move a searched key to the root?</h2>
-    <p>A splay tree moves each accessed key to the root. If you use that key again soon, the next search can find it immediately.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="C(B(A,-),D)" data-hl="A"></div><figcaption>Before the search, A is two edges below the root.</figcaption></figure><figure><div class="tree" data-bin="A(-,B(-,C(-,D)))" data-hl="A"></div><figcaption>After splaying A, it becomes the root.</figcaption></figure></div><div class="visual-flow" aria-label="Find A, rotate at C and B, then A reaches the root"><div class="flow-node">Find A below B and C</div><div class="flow-arrow">rotate at C, then B</div><div class="flow-node">A reaches the root</div></div><p>The first search must travel down to A. The rotations then move A to the top, so a second search for A starts and ends at the root.</p></div>
-    <details class="study-try"><summary>Point to A in the new tree. If you search for A again immediately, how many nodes do you check?</summary><div class="body"><p><b>You check just one node.</b> A is now the root, so the second search finds it on its first comparison. The first search may have been slow because A started deeper in the tree.</p></div></details>
-    <p class="study-next">Next: step through <a href="#moves">the three moves</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+    <span class="study-kicker">Start here · one quick visual win</span>
+    <h2 id="study-question">The "Recent-Files Desk" Trick: whatever you touch jumps to the top!</h2>
+    <p>A splay tree stores <b>zero balance factors</b>. Instead, every time you search, insert, or delete, it pulls the active node straight to the root — and along the way, its <b>zig-zig</b> rotations roughly <b>cut the path depth in half</b>!</p>
+    <div class="study-example"><span class="study-label">See it</span>
+      <div class="tree-row">
+        <figure><div class="tree" data-bin="C(B(A,-),D)" data-hl="A"></div><figcaption>Before: A is deep down a straight path.</figcaption></figure>
+        <figure><div class="tree" data-bin="A(-,B(-,C(-,D)))" data-hl="A"></div><figcaption>After Zig-Zig (rotate C, then B): <b>A</b> is now root!</figcaption></figure>
+      </div>
+    </div>
+    <details class="study-try"><summary>Quick check: Search for A a second time right away. How many comparisons does it take?</summary><div class="body"><p><b>Just 1 comparison!</b> A is sitting right at the root now.</p></div></details>
+    <p class="study-next">Next: lock in <a href="#map">all 3 splay moves (and the #1 zig-zig trap!)</a>, then compare <a href="#avl-vs-splay">AVL vs Splay</a>.</p>
   </section>
 
-  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
-
-  <div class="box tldr"><span class="t">In short</span>
-    <ul>
-      <li>A splay tree is a <b>plain BST</b> with one habit: <b>every node you touch is rotated up to the root</b>. That is called <b>splaying</b>.</li>
-      <li>Choose a <b>zig</b> move when the node's parent is the root. Choose <b>zig-zig</b> when the node, its parent, and its grandparent form a straight path. Choose <b>zig-zag</b> when that path bends.</li>
-      <li>For <b>zig-zig</b>, rotate the grandparent first and then the parent. For <b>zig-zag</b>, rotate the parent first and then the grandparent.</li>
-      <li>A splay tree stores no balance information. One operation can take <b>O(n)</b> time, but the cost per operation over a long sequence is <b>O(log n) amortized</b>.</li>
-      <li>Splaying is useful when you access the same few items repeatedly, because recently used items are likely to stay near the root.</li>
-    </ul>
-  </div>
+  <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
+    <div class="box tldr"><span class="t">In short</span>
+      <ul>
+        <li><b>Zig</b> (parent is root): 1 rotation at parent. Only ever the final step.</li>
+        <li><b>Zig-Zig</b> (straight line <code>g → p → x</code>): rotate <b>GRANDPARENT first</b>, then parent!</li>
+        <li><b>Zig-Zag</b> (bent line): rotate <b>PARENT first</b>, then grandparent (same as AVL double rotation).</li>
+        <li><b>What gets splayed?</b> Search found → node · Not found → last visited · Insert → new node · Delete → parent of removed node.</li>
+        <li><b>Cost:</b> single op worst-case <b>O(n)</b>, sequence <b>O(log n) amortized</b> (no extra balance fields!).</li>
+      </ul>
+    </div>
   </div></details>
 
-  <h2 id="map">🗺️ Picture summary</h2>
-  <p>To splay x (yellow), repeat one of three moves until x is the root.</p>
-  <div class="flowchart">
-    <div class="fc-q">Is x already the root?</div>
-    <div class="fc-arrow">↓ no (yes → done ✔)</div>
-    <div class="fc-q">Is x's parent the root?</div>
-    <div class="fc-arrow">↓</div>
-    <div class="fc-branches">
-      <div class="fc-b end"><b>Yes: Zig</b>One rotation at the parent.</div>
-      <div class="fc-b end"><b>No, x and parent on the same side: Zig-zig</b>Rotate the <b>grandparent</b> first, then the parent.</div>
-      <div class="fc-b end"><b>No, opposite sides: Zig-zag</b>Rotate the <b>parent</b> first, then the grandparent.</div>
-    </div>
+  <!-- VISUAL GUIDE 1: The 3 Splay Moves -->
+  <h2 id="map">The 3 Splay Moves on One Visual Sheet</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 390" role="img" aria-label="Visual guide of the 3 Splay tree moves: Zig (1 rotation at root parent), Zig-Zig (straight line: rotate grandparent FIRST then parent), and Zig-Zag (bent line: rotate parent FIRST then grandparent)">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: THE 3 SPLAY MOVES (MOVE x TO ROOT)</text>
+      <text x="410" y="46" text-anchor="middle" class="vg-sub">Repeat until yellow node x hits the root — watch the rotation ORDER closely!</text>
+
+      <!-- PANEL 1: ZIG -->
+      <rect x="20" y="62" width="246" height="266" rx="12" class="vg-box"/>
+      <rect x="20" y="62" width="246" height="34" rx="12" class="bg-blue"/>
+      <text x="143" y="84" text-anchor="middle" class="vg-sec f-blue">1. ZIG (Parent = Root)</text>
+
+      <!-- Before -->
+      <text x="72" y="114" text-anchor="middle" class="vg-sm">Before</text>
+      <line x1="82" y1="136" x2="54" y2="176" class="s-blue" stroke-width="2.4"/>
+      <circle cx="82" cy="136" r="14" class="node-c"/><text x="82" y="141" text-anchor="middle" class="vg-lbl">p</text>
+      <circle cx="54" cy="176" r="14" class="node-hl"/><text x="54" y="181" text-anchor="middle" class="vg-lbl f-amber">x</text>
+
+      <path d="M 112 156 L 154 156" class="vg-arrow s-blue" stroke-width="2"/>
+      <text x="133" y="148" text-anchor="middle" class="vg-sm f-blue" font-weight="700">1 rot</text>
+
+      <!-- After -->
+      <text x="204" y="114" text-anchor="middle" class="vg-sm">After</text>
+      <line x1="194" y1="136" x2="222" y2="176" class="s-ink" stroke-width="1.8"/>
+      <circle cx="194" cy="136" r="14" class="node-hl"/><text x="194" y="141" text-anchor="middle" class="vg-lbl f-amber">x</text>
+      <circle cx="222" cy="176" r="14" class="node-c"/><text x="222" y="181" text-anchor="middle" class="vg-lbl">p</text>
+
+      <text x="143" y="230" text-anchor="middle" class="vg-lbl">Rotate once at parent p.</text>
+      <text x="143" y="250" text-anchor="middle" class="vg-sm">Only happens as the</text>
+      <text x="143" y="265" text-anchor="middle" class="vg-sm">FINAL step (depth 1)!</text>
+
+      <!-- PANEL 2: ZIG-ZIG -->
+      <rect x="287" y="62" width="246" height="266" rx="12" class="vg-box"/>
+      <rect x="287" y="62" width="246" height="34" rx="12" class="bg-red"/>
+      <text x="410" y="84" text-anchor="middle" class="vg-sec f-red">2. ZIG-ZIG (Straight / or \)</text>
+
+      <!-- Before: g -> p -> x straight -->
+      <line x1="364" y1="120" x2="338" y2="156" class="s-red" stroke-width="2.6"/>
+      <line x1="338" y1="156" x2="312" y2="192" class="s-red" stroke-width="2.6"/>
+      <circle cx="364" cy="120" r="13" class="node-bad"/><text x="364" y="124" text-anchor="middle" class="vg-sm f-red" font-weight="800">g</text>
+      <circle cx="338" cy="156" r="13" class="node-c"/><text x="338" y="160" text-anchor="middle" class="vg-sm" font-weight="700">p</text>
+      <circle cx="312" cy="192" r="13" class="node-hl"/><text x="312" y="196" text-anchor="middle" class="vg-sm f-amber" font-weight="800">x</text>
+
+      <path d="M 384 156 L 424 156" class="vg-arrow s-red" stroke-width="2"/>
+      <text x="404" y="146" text-anchor="middle" class="vg-sm f-red" font-weight="800">g then p</text>
+
+      <!-- After: x -> p -> g flipped chain! -->
+      <line x1="454" y1="120" x2="480" y2="156" class="s-ink" stroke-width="1.8"/>
+      <line x1="480" y1="156" x2="506" y2="192" class="s-ink" stroke-width="1.8"/>
+      <circle cx="454" cy="120" r="13" class="node-hl"/><text x="454" y="124" text-anchor="middle" class="vg-sm f-amber" font-weight="800">x</text>
+      <circle cx="480" cy="156" r="13" class="node-c"/><text x="480" y="160" text-anchor="middle" class="vg-sm" font-weight="700">p</text>
+      <circle cx="506" cy="192" r="13" class="node-c"/><text x="506" y="196" text-anchor="middle" class="vg-sm" font-weight="700">g</text>
+
+      <rect x="301" y="216" width="218" height="96" rx="8" class="bg-red"/>
+      <text x="410" y="238" text-anchor="middle" class="vg-lbl f-red">⚠️ #1 EXAM TRAP!</text>
+      <text x="410" y="257" text-anchor="middle" class="vg-txt" font-weight="700">Rotate GRANDPARENT (g) FIRST,</text>
+      <text x="410" y="274" text-anchor="middle" class="vg-txt" font-weight="700">then parent (p)!</text>
+      <text x="410" y="294" text-anchor="middle" class="vg-sm">Chain flips — roughly halves depth!</text>
+
+      <!-- PANEL 3: ZIG-ZAG -->
+      <rect x="554" y="62" width="246" height="266" rx="12" class="vg-box"/>
+      <rect x="554" y="62" width="246" height="34" rx="12" class="bg-green"/>
+      <text x="677" y="84" text-anchor="middle" class="vg-sec f-green">3. ZIG-ZAG (Bent &lt; or &gt;)</text>
+
+      <!-- Before: g -> p -> x bent -->
+      <line x1="622" y1="120" x2="584" y2="156" class="s-green" stroke-width="2.6"/>
+      <line x1="584" y1="156" x2="618" y2="192" class="s-green" stroke-width="2.6"/>
+      <circle cx="622" cy="120" r="13" class="node-c"/><text x="622" y="124" text-anchor="middle" class="vg-sm" font-weight="700">g</text>
+      <circle cx="584" cy="156" r="13" class="node-ok"/><text x="584" y="160" text-anchor="middle" class="vg-sm f-green" font-weight="800">p</text>
+      <circle cx="618" cy="192" r="13" class="node-hl"/><text x="618" y="196" text-anchor="middle" class="vg-sm f-amber" font-weight="800">x</text>
+
+      <path d="M 642 156 L 682 156" class="vg-arrow s-green" stroke-width="2"/>
+      <text x="662" y="146" text-anchor="middle" class="vg-sm f-green" font-weight="800">p then g</text>
+
+      <!-- After: x(p, g) split both sides! -->
+      <line x1="742" y1="132" x2="708" y2="180" class="s-ink" stroke-width="1.8"/>
+      <line x1="742" y1="132" x2="776" y2="180" class="s-ink" stroke-width="1.8"/>
+      <circle cx="742" cy="132" r="14" class="node-hl"/><text x="742" y="137" text-anchor="middle" class="vg-lbl f-amber">x</text>
+      <circle cx="708" cy="180" r="13" class="node-c"/><text x="708" y="184" text-anchor="middle" class="vg-sm" font-weight="700">p</text>
+      <circle cx="776" cy="180" r="13" class="node-c"/><text x="776" y="184" text-anchor="middle" class="vg-sm" font-weight="700">g</text>
+
+      <text x="677" y="232" text-anchor="middle" class="vg-lbl f-green">Rotate PARENT (p) FIRST,</text>
+      <text x="677" y="250" text-anchor="middle" class="vg-lbl f-green">then grandparent (g)!</text>
+      <text x="677" y="274" text-anchor="middle" class="vg-sm">Same as AVL double rotation:</text>
+      <text x="677" y="290" text-anchor="middle" class="vg-sm">splits p and g to BOTH sides of x!</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="342" width="780" height="36" rx="9" class="vg-banner"/>
+      <text x="410" y="365" text-anchor="middle" class="vg-txt" font-weight="700">🎯 What to splay? Found → node  |  Not found → last visited  |  Insert → new node  |  Delete → parent</text>
+    </svg>
+  </figure>
+
+  <h2 id="moves">Wait — why does Zig-Zig insist on rotating GRANDPARENT first?!</h2>
+  <div class="box twist"><span class="t">🤯 Try rotating the parent first in your head…</span>
+    If you just lifted <code>x</code> up one single rotation at a time (parent first), a tall chain of 10 nodes would turn into… <i>another tall chain of 9 nodes!</i> Nothing would flatten out! Rotating the <b>grandparent FIRST</b> (Zig-Zig) flips pairs of nodes together, roughly <b>halving the tree's height</b> on every deep access — that's the entire mathematical reason Splay trees achieve <code>O(log n)</code> amortized!
   </div>
-  <div class="pics" style="grid-template-columns:1fr">
-<div class="pic c1"><div class="pic-t">Zig (parent is root)</div><div class="tree-row"><figure><div class="tree" data-bin="y(x(A,B),C)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow"><span class="ar"></span>rotate at y</div><figure><div class="tree" data-bin="x(A,y(B,C))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
-<div class="pic c3"><div class="pic-t">Zig-zig (straight line)</div><div class="tree-row"><figure><div class="tree" data-bin="z(y(x(A,B),C),D)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow"><span class="ar"></span>rotate z, then y</div><figure><div class="tree" data-bin="x(A,y(B,z(C,D)))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
-<div class="pic c2"><div class="pic-t">Zig-zag (bent line)</div><div class="tree-row"><figure><div class="tree" data-bin="z(y(A,x(B,C)),D)" data-hl="x"></div><figcaption>before</figcaption></figure><div class="fc-arrow"><span class="ar"></span>rotate y, then z</div><figure><div class="tree" data-bin="x(y(A,B),z(C,D))" data-hl="x"></div><figcaption>after</figcaption></figure></div></div>
-  </div>
-  <div class="box mem"><span class="t">🧠 Picture to remember</span>Zig-zig keeps the chain shape but flips it, so x ends with y and z hanging down one side. Zig-zag splits y and z to <b>both</b> sides of x.</div>
-
-
-  <h2>Why splay?</h2>
-  <ul>
-    <li><b>90-10 rule:</b> about 90% of accesses go to 10% of the data. Keeping popular items near the root makes them fast.</li>
-    <li>Balanced trees (AVL) need <b>extra storage</b> for balance info and are <b>complicated</b> to code. A splay tree needs neither.</li>
-    <li>Single rotations alone are <b>not enough</b>: they can turn a chain into another chain. The zig-zig move is what roughly halves the depth.</li>
-  </ul>
-
-  <h2 id="moves">The 3 moves</h2>
-  <p>Let <b>x</b> be the node being splayed, <b>p</b> its parent and <b>g</b> its grandparent. Repeat until x is the root:</p>
-  <div class="tbl"><table>
-    <tr><th>Move</th><th>When</th><th>What to do</th></tr>
-    <tr><td><b>Zig</b></td><td>p is the <b>root</b></td><td>One rotation at p. (This only happens as the <b>last</b> step.)</td></tr>
-    <tr><td><b>Zig-zig</b></td><td>x and p are both left children (or both right): <b>a straight line</b></td><td>Rotate at <b>g first</b>, then at p</td></tr>
-    <tr><td><b>Zig-zag</b></td><td>x is a left child and p a right child (or the other way): <b>a bend</b></td><td>Rotate at <b>p first</b>, then at g (same as an AVL double rotation)</td></tr>
-  </table></div>
-  <div class="box trap"><span class="t">⚠️ The #1 mistake</span>In <b>zig-zig</b> you rotate the <b>grandparent first</b>. If you rotate the parent first (x up twice), you get a different and wrong tree.</div>
-  <div class="box ok"><span class="t">Why is the order different?</span>In a straight line, rotating the grandparent first moves the whole three-node chain into the splay shape before x rises again. In a bend, rotating the parent first straightens the bend; the grandparent rotation then lifts x. Predict the shape after the <b>first</b> rotation before pressing Next.</div>
-
-  <p class="player-title">▶ Search for A. Because its parent B is the root, one zig rotation moves A to the root.</p>
+  <p class="small"><b>Paper-drawing tip when subtrees are attached:</b> every rotation follows the exact same middle-subtree hop as <a href="avl.html">AVL</a> — when a node moves up and its old parent drops down, any child caught in between simply hops across to the old parent's empty side so inorder stays sorted!</p>
+  <p class="player-title">▶ Zig: Search A (parent B is root → 1 rotation)</p>
   <div data-player data-type="splay" data-init="B(A,C)" data-ops="search A"></div>
-  <p class="player-title">▶ Search for A. The path C → B → A is straight, so move A up with zig-zig rotations.</p>
+  <p class="player-title">▶ Zig-Zig: Search A (straight C → B → A → rotate C first, then B!)</p>
   <div data-player data-type="splay" data-init="C(B(A,-),D)" data-ops="search A"></div>
-  <p class="player-title">▶ Search for B. The path C → A → B bends, so move B up with zig-zag rotations.</p>
+  <p class="player-title">▶ Zig-Zag: Search B (bent C → A → B → rotate A first, then C!)</p>
   <div data-player data-type="splay" data-init="C(A(-,B),D)" data-ops="search B"></div>
 
-  <h2>When to splay what</h2>
-  <div class="tbl"><table>
-    <tr><th>Operation</th><th>Splay this node</th></tr>
-    <tr><td><b>Search, found</b></td><td>The found node</td></tr>
-    <tr><td><b>Search, not found</b></td><td>The <b>last node visited</b></td></tr>
-    <tr><td><b>Insert</b></td><td>The <b>new</b> node (insert it as a BST leaf first)</td></tr>
-    <tr><td><b>Delete</b></td><td>The <b>parent of the removed node</b> (delete as in a BST first)</td></tr>
-  </table></div>
-
-  <h2>Past-year Q4: the starting tree</h2>
+  <h2>Past-year Q4: Worked Splay Tree</h2>
   <div class="tree" data-bin="C(B(A,-),I(G,J(-,K)))"></div>
-  <p class="player-title">▶ Insert H as a BST leaf, then use zig-zag and zig rotations to move it to the root.</p>
+  <p class="player-title">▶ Insert H (BST leaf, then zig-zag + zig to root)</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="insert H"></div>
-  <p class="player-title">▶ Search for A, then use zig-zig because the path C → B → A is straight.</p>
+  <p class="player-title">▶ Search A (straight C → B → A → zig-zig!)</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="search A"></div>
-  <p class="player-title">▶ Delete J by connecting its child K to I, then splay I, which was J's parent.</p>
+  <p class="player-title">▶ Delete J (connect K to I, then splay J's parent I)</p>
   <div data-player data-type="splay" data-init="C(B(A,-),I(G,J(-,K)))" data-ops="delete J"></div>
-  <details><summary>Another delete method you may see</summary><div class="body">
-    <p>Some books splay J to the root <b>first</b>, remove it, then join the two halves by splaying the <b>largest key of the left half</b> to its top and hanging the right half under it. For this question it gives the <b>same answer</b>: I at the root, C(B(A), G) on the left and K on the right.</p></div></details>
-
-  <details class="study-optional"><summary>Extra practice: access 1 in a chain of 10 nodes</summary><div class="body">
-  <h2>Lecture example: chain 1…10, then access 1</h2>
-  <p>Inserting 1, 2, …, 10 in order gives a chain with 10 at the root. Accessing the deepest node (1) uses repeated zig-zigs and roughly <b>halves the height</b>:</p>
-  <div data-player data-type="splay" data-pre="insert 1 2 3 4 5 6 7 8 9 10" data-ops="search 1"></div>
+  <details><summary>Alternative delete method (top-down split/join)</summary><div class="body">
+    <p>Splay J to root → delete J → splay the largest key in the left half (I) to its top and attach the right half (K) as its right child. Gives the exact same final tree here!</p>
   </div></details>
 
-  <h2>Cost (amortized)</h2>
-  <div class="box ok"><span class="t">Why can a slow search still be useful?</span>Reaching a deep node may take many steps, but splaying moves it to the root. If you use that key again soon, it is near the top. The amortized bound describes the <b>whole sequence</b>, not a promise that every search is fast.</div>
-  <ul>
-    <li>Each zig, zig-zig or zig-zag is O(1), so a splay costs <b>O(height)</b>, which can be <b>O(n)</b> for a single operation.</li>
-    <li>Over a sequence, the cost is <b>O(log n) amortized</b> per operation. Starting from an arbitrary n-node tree, m operations can take <b>O(m log n + n log n)</b> in total; the extra term accounts for the starting shape.</li>
-    <li>Expensive operations make the tree shallower, which “pays” for later cheap ones (see <a href="complexity.html#amortized">amortized analysis</a>).</li>
-  </ul>
-
-  <details><summary>Optional proof idea: why the cost is O(log n) across a sequence</summary><div class="body">
-    <p>Let the <b>size</b> of a node be the number of nodes in its subtree, and let its <b>rank</b> be log₂(size). Add the ranks of all nodes to get a potential value for the whole tree. The potential tracks how the tree's shape changes.</p>
-    <p>A zig uses one rotation, while a zig-zig or zig-zag uses two. The access lemma bounds the cost of splaying node x by <b>3(rank(root) − rank(x)) + 1</b> after accounting for the change in potential. The root's rank is log₂n, and every node's rank is at least 0, so this is at most <b>3 log₂n + 1</b> amortized cost for that access.</p>
-    <p>When you add the amortized costs across many accesses, the potential changes cancel between operations. This gives the balance theorem: starting with an arbitrary n-node tree, m operations take <b>O(m log n + n log n)</b> total time. This bound applies to the sequence even though one individual operation may take O(n).</p>
-    <p>The full algebra is beyond the exam route; the key distinction is between one operation's cost and a bound on the whole sequence.</p>
+  <details class="study-optional"><summary>Extra practice: chain 1…10, then access 1 (watch height halve!)</summary><div class="body">
+    <div data-player data-type="splay" data-pre="insert 1 2 3 4 5 6 7 8 9 10" data-ops="search 1"></div>
   </div></details>
 
-  <h2>AVL vs Splay (a past-year question)</h2>
-  <div class="tbl"><table>
-    <tr><th></th><th>AVL</th><th>Splay</th></tr>
-    <tr><td><b>Balance rule</b></td><td>Strict: |BF| ≤ 1 at every node</td><td>None: the tree may become unbalanced</td></tr>
-    <tr><td><b>Extra storage</b></td><td>Height or BF in each node</td><td>None</td></tr>
-    <tr><td><b>When it restructures</b></td><td>Only after an insert or delete that breaks the balance</td><td>On <b>every</b> access, even a search</td></tr>
-    <tr><td><b>Rotations</b></td><td>LL, RR, LR, RL</td><td>Zig, zig-zig, zig-zag</td></tr>
-    <tr><td><b>Guarantee</b></td><td>O(log n) <b>worst case</b> per operation</td><td>O(log n) <b>amortized</b>. A single operation can be O(n).</td></tr>
-    <tr><td><b>Best for</b></td><td>Real-time systems, predictable timing</td><td>Skewed access: the same items used often (caches)</td></tr>
-    <tr><td><b>Coding</b></td><td>More complex</td><td>Simpler</td></tr>
-  </table></div>
-  <div class="two">
-    <div class="panel"><h4>👍 Pros</h4><p>Frequently used items stay near the top · no balance info · simpler code · good amortized bounds.</p></div>
-    <div class="panel"><h4>👎 Cons</h4><p>Restructures even on look-ups · individual operations can be slow (bad for real-time) · can become temporarily unbalanced.</p></div>
-  </div>
+  <!-- VISUAL GUIDE 2: AVL vs Splay Scorecard -->
+  <h2 id="avl-vs-splay">AVL vs Splay (Past-year Exam Favorite!)</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 300" role="img" aria-label="Side-by-side scorecard comparing AVL Tree (strict balance, worst-case O(log n), real-time) vs Splay Tree (no balance info, moves touched node to root, amortized O(log n), caches)">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">AVL TREE vs SPLAY TREE — EXAM SCORECARD</text>
+
+      <!-- AVL Card -->
+      <rect x="20" y="46" width="376" height="202" rx="12" class="vg-box"/>
+      <rect x="20" y="46" width="376" height="36" rx="12" class="bg-blue"/>
+      <text x="208" y="70" text-anchor="middle" class="vg-sec f-blue">⚖️ AVL TREE — Strict Balance Scale</text>
+      <g class="vg-txt">
+        <text x="36" y="106">• <tspan font-weight="700">Rule:</tspan> |BF| ≤ 1 at EVERY node</text>
+        <text x="36" y="128">• <tspan font-weight="700">Extra storage:</tspan> Height or BF per node</text>
+        <text x="36" y="150">• <tspan font-weight="700">Restructures:</tspan> Only on insert / delete</text>
+        <text x="36" y="172">• <tspan font-weight="700">Rotations:</tspan> LL, RR, LR, RL</text>
+        <text x="36" y="196" font-weight="800" class="f-green">✔ Guarantee: O(log n) WORST CASE every op</text>
+        <text x="36" y="220" class="vg-sm">Best for: Real-time systems, predictable latency</text>
+      </g>
+
+      <!-- VS Badge -->
+      <circle cx="410" cy="148" r="18" class="node-hl"/><text x="410" y="153" text-anchor="middle" class="vg-lbl f-amber">VS</text>
+
+      <!-- Splay Card -->
+      <rect x="424" y="46" width="376" height="202" rx="12" class="vg-box"/>
+      <rect x="424" y="46" width="376" height="36" rx="12" class="bg-purple"/>
+      <text x="612" y="70" text-anchor="middle" class="vg-sec f-purple">🔝 SPLAY TREE — VIP Recent-Access Desk</text>
+      <g class="vg-txt">
+        <text x="440" y="106">• <tspan font-weight="700">Rule:</tspan> NONE — may temporarily look skewed!</text>
+        <text x="440" y="128">• <tspan font-weight="700">Extra storage:</tspan> ZERO (simpler code!)</text>
+        <text x="440" y="150">• <tspan font-weight="700">Restructures:</tspan> On EVERY access (even search!)</text>
+        <text x="440" y="172">• <tspan font-weight="700">Rotations:</tspan> Zig, Zig-Zig, Zig-Zag</text>
+        <text x="440" y="196" font-weight="800" class="f-amber">⚡ Guarantee: O(log n) AMORTIZED (1 op can be O(n)!)</text>
+        <text x="440" y="220" class="vg-sm">Best for: Caches &amp; 90-10 skewed lookups</text>
+      </g>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="260" width="780" height="30" rx="9" class="vg-banner"/>
+      <text x="410" y="280" text-anchor="middle" class="vg-lbl">Need strict safety on EVERY single lookup? → AVL  |  Same 10% of items queried over &amp; over? → Splay!</text>
+    </svg>
+  </figure>
+
+  <details><summary>Optional proof idea: why Splay trees are O(log n) amortized (Potential Method)</summary><div class="body">
+    <p>Define each node's <b>rank</b> = <code>log₂(subtree size)</code> and tree potential <code>Φ = Σ rank(v)</code>. The access lemma bounds each splay's amortized cost by <b>3(rank(root) − rank(x)) + 1 ≤ 3 log₂n + 1</b>. Summing over m operations telescopes Φ, giving <b>O(m log n + n log n)</b> total → <b>O(log n) amortized per op</b>! See <a href="complexity.html#amortized">Amortized analysis</a>.</p>
+  </div></details>
 
   <h2>🧪 Playground</h2>
-  <p>Insert, search and delete. Each splay step is shown separately, so you can check your exam working.</p>
   <div data-player data-type="splay" data-interactive></div>
 
   <h2 id="quick-check">Quick check</h2>
-  <details><summary>Why does O(log n) amortized not promise that the next search is quick?</summary><div class="body"><p><span class="ans">It describes many operations together.</span> The next key could be deep and take O(n) steps; splaying then moves it to the root for a later access.</p></div></details>
-  <details><summary>x is the right child of p, and p is the right child of g. Which move, and which rotation comes first?</summary><div class="body"><p><span class="ans">Zig-zig (right-right).</span> Left-rotate at <b>g first</b>, then left-rotate at p.</p></div></details>
-  <details><summary>You search for a key that isn’t in the tree. What gets splayed?</summary><div class="body"><p><span class="ans">The last node visited</span> on the search path.</p></div></details>
-  <details><summary>Is a splay tree O(log n) per operation in the worst case?</summary><div class="body"><p><span class="ans">No.</span> One operation can be O(n). Across a sequence it has O(log n) <b>amortized</b> cost per operation, with an initial-shape cost when the starting tree is arbitrary.</p></div></details>
+  <details><summary>x is the right child of p, and p is the right child of g. Which move, and which rotation FIRST?</summary><div class="body"><p><span class="ans">Zig-zig (right-right)</span> → left-rotate at <b>grandparent g FIRST</b>, then left-rotate at parent p!</p></div></details>
+  <details><summary>You search for a key that isn't in the tree. What gets splayed?</summary><div class="body"><p><span class="ans">The last node visited</span> before hitting NULL.</p></div></details>
+  <details><summary>Is a splay tree O(log n) worst case for a single search?</summary><div class="body"><p><span class="ans">No!</span> One search can take <b>O(n)</b>. It is <b>O(log n) amortized</b> over a sequence of operations.</p></div></details>
 
   <div class="pager"><a href="avl.html"><small>← Previous</small>6 · AVL Tree</a><a class="next" href="btree.html"><small>Next →</small>8 · B-Tree</a></div>
 </main>

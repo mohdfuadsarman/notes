@@ -12,182 +12,236 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>BST</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>🌳 Binary Search Tree (BST)</h1>
-  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Exam Q3</span></div>
+  <div class="meta"><span class="chip">Intuition-first story</span><span class="chip exam">Exam Q3</span></div>
+
+  <div class="story-hook">
+    <span class="hook-kicker">💡 The "Higher or Lower" guessing superpower</span>
+    <p>Remember playing <b>Guess My Number (1 to 1,000)</b>? You don't guess 1, 2, 3, 4… You guess <b>500</b> right in the middle! The instant someone says <i>"Lower!"</i>, you throw away 500 numbers in a single breath.</p>
+    <p>A <b>Binary Search Tree (BST)</b> freezes that exact guessing game into a data structure — every node is a signpost splitting smaller keys left and bigger keys right. <b>Hold on, though:</b> later on this page, we'll see one sneaky input order that completely wrecks this superpower (and sets up the plot twist for AVL trees!).</p>
+  </div>
 
   <p class="ds-caption">New to trees? Read <a href="tree-basics.html">4 · Tree basics &amp; traversals</a> first.</p>
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li>A <b>key</b> is the value stored in a node, such as 30.</li><li>The <b>height</b> of a node is the number of nodes on its longest downward path to a leaf. In these notes, a leaf has height 1.</li><li>The <b>inorder successor</b> of a key is the next larger key in the tree. For a node with a right subtree, find the successor by moving right once and then moving left as far as possible.</li></ul>
+    <ul>
+      <li><b>BST Signpost Rule</b> = at <i>every</i> node, the <b>entire left subtree &lt; node &lt; entire right subtree</b>.</li>
+      <li><b>Height</b> = nodes on longest downward path (leaf = 1, empty = 0).</li>
+      <li><b>Inorder Successor</b> = the next larger key: step <b>RIGHT once, then LEFT all the way</b>.</li>
+    </ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
-    <span class="study-kicker">Start here · one small task</span>
-    <h2 id="study-question">Why can a BST search skip a whole side?</h2>
-    <p>At every node, all keys in the left subtree are smaller than the node's key, and all keys in the right subtree are larger. Once you compare your target with a node, you know which entire side cannot contain it.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="15(6,18)" data-hl="15,6"></div><div class="visual-flow" aria-label="Searching for 9 compares with 15, then 6, then reaches an empty right child"><div class="flow-node">9 &lt; 15: go left</div><div class="flow-arrow">compare again</div><div class="flow-node">9 &gt; 6: go right</div><div class="flow-arrow">reach empty spot</div><div class="flow-node">9 is not here</div></div><p>You never check 18 because every key on that side is larger than 15, while 9 is smaller.</p></div>
-    <details class="study-try"><summary>Draw a root labelled 15 and an arrow for a search for 20. Which side can you ignore?</summary><div class="body"><p><b>You can ignore the left subtree.</b> Every key there is smaller than 15. Because 20 is larger than 15, it can only be in the right subtree.</p></div></details>
-    <p class="study-next">Next: step through <a href="#search">a search</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+    <span class="study-kicker">Start here · one quick visual win</span>
+    <h2 id="study-question">Why is a BST like a highway signpost at every fork?</h2>
+    <p>Every node acts like a signpost saying <i>"Smaller? Turn LEFT. Larger? Turn RIGHT."</i> One comparison eliminates an <b>entire half of the tree</b>!</p>
+    <div class="study-example"><span class="study-label">See it</span>
+      <div class="tree" data-bin="15(6,18)" data-hl="15,6"></div>
+      <div class="visual-flow" aria-label="Search for 9: compare with 15 go left, compare with 6 go right, reach empty spot"><div class="flow-node">9 &lt; 15 → go LEFT</div><div class="flow-arrow">skip all of 18!</div><div class="flow-node">9 &gt; 6 → go RIGHT</div><div class="flow-arrow">empty spot</div><div class="flow-node">9 not here (insert here!)</div></div>
+    </div>
+    <details class="study-try"><summary>Quick check: Searching for 20 starting at root 15 — which entire side do you ignore immediately?</summary><div class="body"><p><b>Ignore the entire left subtree!</b> Every key there is &lt; 15, so 20 can only live on the right.</p></div></details>
+    <p class="study-next">Next: dodge the <a href="#rule">grandparent subtree trap</a>, then master the <a href="#map">3 BST Delete cases</a>.</p>
   </section>
 
-  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
-  <div class="box tldr"><span class="t">In short</span>
-    <ul>
-      <li>At <b>every</b> node, smaller keys belong in the left subtree and larger keys belong in the right subtree.</li>
-      <li>To <b>search or insert</b>, start at the root and choose left or right after each comparison. Insert a new key at the empty position where the search ends, so the new node starts as a <b>leaf</b>.</li>
-      <li>When you <b>delete</b> a leaf, remove it. When the node has one child, connect its parent directly to that child. When it has two children, replace its key with the next larger key, called the <b>inorder successor</b>, and then remove the successor from its old position.</li>
-      <li>Search, insertion, and deletion follow one path, so their time depends on the tree's height. A bushy tree takes <b>O(log n)</b> time; a chain can take <b>O(n)</b> time.</li>
-      <li>An <b>inorder traversal</b> visits left, then the node, then right. This prints BST keys from smallest to largest.</li>
-    </ul>
-  </div>
+  <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
+    <div class="box tldr"><span class="t">In short</span>
+      <ul>
+        <li><b>Search / Insert:</b> follow signposts left/right from root. New key always lands as a <b>leaf</b> at the empty spot.</li>
+        <li><b>Delete:</b> 0 kids → snip · 1 kid → bypass bridge · 2 kids → replace with <b>inorder successor</b> (right once, then leftmost).</li>
+        <li><b>Speed = O(height):</b> bushy tree = <b>O(log n)</b>, but sorted input builds a chain = <b>O(n)</b>!</li>
+      </ul>
+    </div>
   </div></details>
 
-  <h2 id="map">🗺️ Picture summary</h2>
-  <p>Look at the flowchart first, then match it to the pictures. Yellow = the key being deleted.</p>
-  <div class="flowchart">
-    <div class="fc-q">Delete key k. How many children does k have?</div>
-    <div class="fc-arrow">↓</div>
-    <div class="fc-branches">
-      <div class="fc-b end"><b>0 children (leaf)</b>Just remove it.</div>
-      <div class="fc-b end"><b>1 child</b>The child moves up into k's place.</div>
-      <div class="fc-b end"><b>2 children</b>Copy the <b>inorder successor</b> (smallest key on the right side) into k, then delete the successor.</div>
-    </div>
-  </div>
-  <div class="pics" style="grid-template-columns:1fr">
-<div class="pic c3"><div class="pic-t">Leaf: delete 20</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,40),70(60,80))" data-hl="20"></div><figcaption>before</figcaption></figure><div class="fc-arrow"><span class="ar"></span>remove</div><figure><div class="tree" data-bin="50(30(-,40),70(60,80))"></div><figcaption>after</figcaption></figure></div></div>
-<div class="pic c1"><div class="pic-t">One child: delete 30</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,-),70(60,80))" data-hl="30"></div><figcaption>before</figcaption></figure><div class="fc-arrow"><span class="ar"></span>child moves up</div><figure><div class="tree" data-bin="50(20,70(60,80))" data-hl="20"></div><figcaption>after</figcaption></figure></div></div>
-<div class="pic c5"><div class="pic-t">Two children: delete 50</div><div class="tree-row"><figure><div class="tree" data-bin="50(30(20,40),70(60,80))" data-hl="50,60"></div><figcaption>before: successor is 60</figcaption></figure><div class="fc-arrow"><span class="ar"></span>60 replaces 50</div><figure><div class="tree" data-bin="60(30(20,40),70(-,80))" data-hl="60"></div><figcaption>after</figcaption></figure></div></div>
-  </div>
+  <!-- VISUAL GUIDE 1: BST Signpost Rule & The #1 Trap -->
+  <h2 id="rule">The BST Rule &amp; The #1 Exam Trap</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 310" role="img" aria-label="Visual guide comparing a valid BST against the classic grandparent subtree trap where node 8 is under 6's left subtree">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: THE BST RULE (AND THE #1 TRAP!)</text>
 
+      <!-- Left: Valid BST -->
+      <rect x="20" y="46" width="380" height="214" rx="12" class="vg-box"/>
+      <rect x="20" y="46" width="380" height="32" rx="12" class="bg-green"/>
+      <text x="210" y="67" text-anchor="middle" class="vg-sec f-green">✔ VALID BST: Entire Left &lt; Node &lt; Entire Right</text>
 
-  <h2>The rule</h2>
-  <div class="rule">left subtree &nbsp;&lt;&nbsp; node &nbsp;&lt;&nbsp; right subtree &nbsp;&nbsp;(at every node)</div>
-  <p>These drawings use distinct keys. The C++ example from the slides sends an equal key to the right, while the interactive tree rejects duplicate keys. State which convention you use if an exam question includes duplicates.</p>
-  <div class="tree-row">
-    <figure><div class="tree" data-bin="15(6(3(2,4),7(-,13(9,-))),18(17,20))"></div><figcaption>✔ A BST. Inorder: 2 3 4 6 7 9 13 15 17 18 20 (sorted!)</figcaption></figure>
-    <figure><div class="tree" data-bin="6(2(1,8),9)" data-hl="8"></div><figcaption>✘ Not a BST: 8 is in 6’s <b>left</b> subtree but 8 &gt; 6.</figcaption></figure>
-  </div>
-  <div class="box trap"><span class="t">⚠️ Trap</span>Check the rule against the <b>whole subtree</b>, not just the direct parent. 8 sits on the right of 2, which is fine for its parent, but it is inside 6’s <b>left</b> subtree, so it breaks the rule for its grandparent.</div>
-  <div class="box ok"><span class="t">Why does a BST search go only one way?</span>At 15, a search for 9 can ignore the entire right side: every value there is greater than 15. The same choice happens at each next node. This is why a bushy tree needs far fewer checks than a chain.</div>
+      <!-- Shaded zones -->
+      <rect x="38" y="132" width="142" height="114" rx="10" fill="var(--vg-blue-bg)" fill-opacity="0.55" class="s-blue vg-dash"/>
+      <text x="109" y="240" text-anchor="middle" class="vg-sm f-blue" font-weight="700">ALL &lt; 15</text>
+      <rect x="234" y="132" width="146" height="114" rx="10" fill="var(--vg-green-bg)" fill-opacity="0.55" class="s-green vg-dash"/>
+      <text x="307" y="240" text-anchor="middle" class="vg-sm f-green" font-weight="700">ALL &gt; 15</text>
 
-  <h2 id="search">Search</h2>
-  <p>Compare the target with the key in the current node. If they are equal, you have found it. If the target is smaller, continue on the left; if it is larger, continue on the right. If that side is empty, the key is not in the tree.</p>
+      <!-- Edges -->
+      <g class="s-ink" stroke-width="1.8" opacity="0.7">
+        <line x1="208" y1="104" x2="109" y2="156"/><line x1="208" y1="104" x2="307" y2="156"/>
+        <line x1="109" y1="156" x2="66" y2="206"/><line x1="109" y1="156" x2="152" y2="206"/>
+        <line x1="307" y1="156" x2="264" y2="206"/><line x1="307" y1="156" x2="350" y2="206"/>
+      </g>
+      <circle cx="208" cy="104" r="16" class="node-hl"/><text x="208" y="109" text-anchor="middle" class="vg-lbl">15</text>
+      <circle cx="109" cy="156" r="15" class="node-blue"/><text x="109" y="161" text-anchor="middle" class="vg-lbl">6</text>
+      <circle cx="307" cy="156" r="15" class="node-ok"/><text x="307" y="161" text-anchor="middle" class="vg-lbl">18</text>
+      <circle cx="66" cy="206" r="14" class="node-c"/><text x="66" y="210" text-anchor="middle" class="vg-sm" font-weight="700">3</text>
+      <circle cx="152" cy="206" r="14" class="node-c"/><text x="152" y="210" text-anchor="middle" class="vg-sm" font-weight="700">13</text>
+      <circle cx="264" cy="206" r="14" class="node-c"/><text x="264" y="210" text-anchor="middle" class="vg-sm" font-weight="700">17</text>
+      <circle cx="350" cy="206" r="14" class="node-c"/><text x="350" y="210" text-anchor="middle" class="vg-sm" font-weight="700">20</text>
+
+      <!-- Right: Invalid Trap BST -->
+      <rect x="420" y="46" width="380" height="214" rx="12" class="vg-box"/>
+      <rect x="420" y="46" width="380" height="32" rx="12" class="bg-red"/>
+      <text x="610" y="67" text-anchor="middle" class="vg-sec f-red">✘ NOT A BST: Grandparent Subtree Trap!</text>
+
+      <rect x="444" y="132" width="166" height="114" rx="10" fill="var(--vg-red-bg)" fill-opacity="0.45" class="s-red vg-dash"/>
+      <text x="527" y="240" text-anchor="middle" class="vg-sm f-red" font-weight="700">Must ALL be &lt; 6!</text>
+
+      <g class="s-ink" stroke-width="1.8" opacity="0.7">
+        <line x1="600" y1="104" x2="520" y2="156"/><line x1="600" y1="104" x2="684" y2="156"/>
+        <line x1="520" y1="156" x2="472" y2="206"/><line x1="520" y1="156" x2="572" y2="206"/>
+      </g>
+      <circle cx="600" cy="104" r="16" class="node-hl"/><text x="600" y="109" text-anchor="middle" class="vg-lbl">6</text>
+      <circle cx="520" cy="156" r="15" class="node-c"/><text x="520" y="161" text-anchor="middle" class="vg-lbl">2</text>
+      <circle cx="684" cy="156" r="15" class="node-c"/><text x="684" y="161" text-anchor="middle" class="vg-lbl">9</text>
+      <circle cx="472" cy="206" r="14" class="node-c"/><text x="472" y="210" text-anchor="middle" class="vg-sm" font-weight="700">1</text>
+      <circle cx="572" cy="206" r="16" class="node-bad"/><text x="572" y="211" text-anchor="middle" class="vg-lbl f-red">8!</text>
+
+      <!-- Red callout arrow from 8 to 6 -->
+      <path d="M 590 202 Q 630 184 612 124" class="vg-arrow s-red" stroke-width="2"/>
+      <text x="634" y="198" class="vg-lbl f-red">💥 8 &gt; 6!</text>
+      <text x="634" y="213" class="vg-sm">Fine for parent 2,</text>
+      <text x="634" y="226" class="vg-sm">ILLEGAL under 6!</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="270" width="780" height="30" rx="9" class="vg-banner"/>
+      <text x="410" y="290" text-anchor="middle" class="vg-lbl">Quick Sanity Check: Run INORDER — if the output is strictly sorted, it's a valid BST! ✔</text>
+    </svg>
+  </figure>
+
+  <h2 id="search">Search &amp; Insert</h2>
+  <p>Both follow the exact same signpost walk down the tree. Insert simply drops the new key as a <b>leaf</b> at the empty spot where the search stops. (Slides send equal keys right; the interactive player below rejects duplicates — always state your convention in exams!)</p>
   <p class="player-title">▶ Search for 9 <small>(click Next)</small></p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="search 9"></div>
-
-  <h2>Insert</h2>
-  <ol class="steps">
-    <li>Search for the key as usual.</li>
-    <li>When you fall off the tree (reach an empty spot), put the new node <b>there</b>, as a <b>leaf</b>.</li>
-  </ol>
   <p class="player-title">▶ Insert 5, 10, 8, 3, 4, 15 into an empty tree</p>
   <div data-player data-type="bst" data-ops="insert 5 10 8 3 4 15"></div>
 
-  <h2>Delete: the 3 cases</h2>
-  <div class="three">
-    <div class="panel"><h4>① Leaf</h4><p>If the node has no children, remove it and leave its position empty.</p></div>
-    <div class="panel"><h4>② One child</h4><p>If the node has one child, connect its parent directly to that child. This bypasses the node you are deleting.</p></div>
-    <div class="panel"><h4>③ Two children</h4><p>Copy in the <b>inorder successor</b> (the <b>leftmost</b> node of the <b>right</b> subtree), then delete that successor. It has at most one child, so that is case ① or ②.</p></div>
-  </div>
+  <!-- VISUAL GUIDE 2: The 3 Delete Cases -->
+  <h2 id="map">Delete: All 3 Cases on One Visual Sheet</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 350" role="img" aria-label="Visual guide of the 3 BST Deletion cases: Leaf (snip), One child (bypass bridge), and Two children (promote inorder successor: right once then leftmost)">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: BST DELETION — THE 3 CASES</text>
+      <text x="410" y="46" text-anchor="middle" class="vg-sub">Count how many children the doomed node has → pick the exact move!</text>
+
+      <!-- CASE 1: 0 Children (Leaf) -->
+      <rect x="20" y="62" width="246" height="236" rx="12" class="vg-box"/>
+      <rect x="20" y="62" width="246" height="34" rx="12" class="bg-green"/>
+      <text x="143" y="84" text-anchor="middle" class="vg-sec f-green">① LEAF (0 kids): Snip!</text>
+
+      <line x1="143" y1="124" x2="96" y2="174" class="s-red vg-dash" stroke-width="2"/>
+      <line x1="143" y1="124" x2="190" y2="174" class="s-ink" stroke-width="1.8"/>
+      <circle cx="143" cy="124" r="15" class="node-c"/><text x="143" y="129" text-anchor="middle" class="vg-lbl">30</text>
+      <circle cx="96" cy="174" r="16" class="node-bad"/><text x="96" y="179" text-anchor="middle" class="vg-lbl f-red">20</text>
+      <circle cx="190" cy="174" r="15" class="node-c"/><text x="190" y="179" text-anchor="middle" class="vg-lbl">40</text>
+      <text x="108" y="148" class="vg-sm f-red" font-weight="800">✂</text>
+      <text x="143" y="220" text-anchor="middle" class="vg-lbl">Just remove it!</text>
+      <text x="143" y="238" text-anchor="middle" class="vg-sm">Set parent's pointer to NULL.</text>
+      <text x="143" y="256" text-anchor="middle" class="vg-sm">Nothing else changes.</text>
+
+      <!-- CASE 2: 1 Child -->
+      <rect x="287" y="62" width="246" height="236" rx="12" class="vg-box"/>
+      <rect x="287" y="62" width="246" height="34" rx="12" class="bg-blue"/>
+      <text x="410" y="84" text-anchor="middle" class="vg-sec f-blue">② 1 CHILD: Bypass Bridge</text>
+
+      <line x1="410" y1="118" x2="364" y2="162" class="s-red vg-dash" stroke-width="1.8"/>
+      <line x1="364" y1="162" x2="332" y2="208" class="s-red vg-dash" stroke-width="1.8"/>
+      <!-- Green bypass bridge -->
+      <path d="M 396 116 Q 320 130 330 190" class="vg-arrow s-green" stroke-width="2.6"/>
+      <circle cx="410" cy="118" r="15" class="node-c"/><text x="410" y="123" text-anchor="middle" class="vg-lbl">50</text>
+      <circle cx="364" cy="162" r="15" class="node-bad"/><text x="364" y="167" text-anchor="middle" class="vg-lbl f-red">30</text>
+      <circle cx="332" cy="208" r="15" class="node-ok"/><text x="332" y="213" text-anchor="middle" class="vg-lbl f-green">20</text>
+      <text x="454" y="166" text-anchor="middle" class="vg-sm f-green" font-weight="700">20 moves up</text>
+      <text x="454" y="180" text-anchor="middle" class="vg-sm f-green">into 30's seat!</text>
+      <text x="410" y="246" text-anchor="middle" class="vg-lbl">Link grandparent → child</text>
+      <text x="410" y="264" text-anchor="middle" class="vg-sm">Skips right over deleted node.</text>
+
+      <!-- CASE 3: 2 Children -->
+      <rect x="554" y="62" width="246" height="236" rx="12" class="vg-box"/>
+      <rect x="554" y="62" width="246" height="34" rx="12" class="bg-purple"/>
+      <text x="677" y="84" text-anchor="middle" class="vg-sec f-purple">③ 2 KIDS: Promote Successor</text>
+
+      <line x1="654" y1="120" x2="604" y2="168" class="s-ink" stroke-width="1.8"/>
+      <line x1="654" y1="120" x2="714" y2="168" class="s-purple" stroke-width="2.4"/>
+      <line x1="714" y1="168" x2="678" y2="212" class="s-purple" stroke-width="2.4"/>
+      <line x1="714" y1="168" x2="754" y2="212" class="s-ink" stroke-width="1.8"/>
+      <!-- Curved promotion arrow 60 -> 50 -->
+      <path d="M 664 202 Q 626 164 642 134" class="vg-arrow s-amber" stroke-width="2.4"/>
+      <circle cx="654" cy="120" r="16" class="node-bad"/><text x="654" y="125" text-anchor="middle" class="vg-lbl f-red">50</text>
+      <circle cx="604" cy="168" r="14" class="node-c"/><text x="604" y="172" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <circle cx="714" cy="168" r="14" class="node-c"/><text x="714" y="172" text-anchor="middle" class="vg-sm" font-weight="700">70</text>
+      <circle cx="678" cy="212" r="16" class="node-hl"/><text x="678" y="217" text-anchor="middle" class="vg-lbl f-amber">60</text>
+      <circle cx="754" cy="212" r="14" class="node-c"/><text x="754" y="216" text-anchor="middle" class="vg-sm" font-weight="700">80</text>
+      <text x="677" y="246" text-anchor="middle" class="vg-lbl f-purple">Step RIGHT once, then LEFT!</text>
+      <text x="677" y="264" text-anchor="middle" class="vg-sm">Copy 60 into 50's seat, then</text>
+      <text x="677" y="279" text-anchor="middle" class="vg-sm">delete 60's old spot (case ①/②).</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="308" width="780" height="32" rx="9" class="vg-banner"/>
+      <text x="410" y="329" text-anchor="middle" class="vg-txt" font-weight="700">Why Successor works: 60 is the SMALLEST right key → still &gt; left (30) and &lt; rest of right (70, 80)! ✔</text>
+    </svg>
+  </figure>
+
   <p class="player-title">▶ Case ①: delete leaf 4</p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 4"></div>
-  <p class="player-title">▶ Case ②: delete 7 (it has one child, 13)</p>
+  <p class="player-title">▶ Case ②: delete 7 (one child: 13)</p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 7"></div>
   <p class="player-title">▶ Case ③: delete 6 (two children → successor 7)</p>
   <div data-player data-type="bst" data-init="15(6(3(2,4),7(-,13(9,-))),18(17,20))" data-ops="delete 6"></div>
-  <div class="box mem"><span class="t">🧠 Successor vs predecessor</span>The <b>successor</b> is the smallest key in the right subtree: go right once, then left as far as possible. The <b>predecessor</b> is the largest key in the left subtree: go left once, then right as far as possible. Either can replace a deleted key without breaking the BST order. These notes use the successor.</div>
-  <div class="box ok"><span class="t">Why does the successor work for deletion?</span>Suppose 30 has children 20 and 40. Replacing 30 with 40 keeps 20 on the smaller side. In a larger tree, the successor is the <b>smallest</b> key on the right, so it can take the deleted key’s place without putting a smaller right-side key above it.</div>
+  <div class="box mem"><span class="t">🧠 Successor vs Predecessor</span><b>Successor</b> = smallest on the right (right once, then all the way left). <b>Predecessor</b> = largest on the left (left once, then all the way right). Both are valid — state which one you use! (Past-year answers use <b>successor</b>.)</div>
 
-  <h2>Why BSTs can be slow: lack of balance</h2>
-  <p>The <b>shape depends on the insertion order</b>. The same keys can give a bushy tree or a straight line:</p>
+  <h2>Plot twist: The hidden flaw that breaks plain BSTs!</h2>
+  <div class="box twist"><span class="t">😱 Try inserting 3, 4, 5, 8, 10, 15 in already-sorted order…</span>
+    Wait a second — what happens if your data arrives <i>already sorted</i>? Every single new key is larger than the last, so it keeps turning right, right, right… Your clever tree silently collapses into a <b>plain linked list of height n</b>, and your fast <code>O(log n)</code> search crashes all the way back to <b><code>O(n)</code></b>!
+  </div>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="8(4(3,5),10(-,15))"></div><figcaption>Insert 8, 4, 10, 3, 5, 15: height 3, search ≈ <b>log n</b></figcaption></figure>
-    <figure><div class="tree" data-bin="3(-,4(-,5(-,8(-,10(-,15)))))"></div><figcaption>Insert 3, 4, 5, 8, 10, 15 (sorted!): a “linked list”, search = <b>n</b></figcaption></figure>
+    <figure><div class="tree" data-bin="8(4(3,5),10(-,15))"></div><figcaption>Random order (8, 4, 10, 3, 5, 15): bushy → <b>O(log n)</b> ✔</figcaption></figure>
+    <figure><div class="tree" data-bin="3(-,4(-,5(-,8(-,10(-,15)))))"></div><figcaption>Sorted order (3, 4, 5, 8, 10, 15): chain → <b>O(n)</b> ✘</figcaption></figure>
   </div>
   <div class="tbl"><table>
-    <tr><th>Operation</th><th>Average (random order)</th><th>Worst (sorted order)</th></tr>
-    <tr><td>Search / Insert / Delete</td><td>O(log n)</td><td>O(n)</td></tr>
-    <tr><td>Traversal (visit all)</td><td>O(n)</td><td>O(n)</td></tr>
+    <tr><th>Height range (n nodes)</th><th>Average (random)</th><th>Worst (sorted chain)</th></tr>
+    <tr><td><b>⌈log₂(n+1)⌉</b> to <b>n</b></td><td>Search / Insert / Delete: <b>O(log n)</b></td><td>Search / Insert / Delete: <b>O(n)</b></td></tr>
   </table></div>
-  <p>The height of a BST with n nodes ranges from <b>⌈log₂(n+1)⌉</b> (perfectly bushy) up to <b>n</b> (a chain).</p>
 
-  <h3>4 approaches to the balance problem</h3>
+  <h3>4 approaches to the balance problem (exam Q3 classic!)</h3>
   <div class="tbl"><table>
-    <tr><th>Approach</th><th>Meaning</th><th>Example</th></tr>
-    <tr><td>Don’t balance</td><td>Hope for random input; some nodes may end up very deep</td><td>Plain BST</td></tr>
-    <tr><td>Strict (perfect) balance</td><td>Rebuild a complete tree after every change. Too expensive.</td><td>n/a</td></tr>
-    <tr><td><b>Pretty good balance</b></td><td>Allow a <b>little</b> imbalance (height difference ≤ 1)</td><td><a href="avl.html"><b>AVL tree</b></a></td></tr>
-    <tr><td><b>Adjust on access</b></td><td>Self-adjusting: move whatever you used to the top</td><td><a href="splay.html"><b>Splay tree</b></a></td></tr>
+    <tr><th>Approach</th><th>Idea</th><th>Example</th></tr>
+    <tr><td>Don't balance</td><td>Hope for random input</td><td>Plain BST</td></tr>
+    <tr><td>Strict (perfect) balance</td><td>Rebuild completely after every edit (way too expensive!)</td><td>n/a</td></tr>
+    <tr><td><b>Pretty good balance</b></td><td>Allow slight tilt (|height diff| ≤ 1) via rotations</td><td><a href="avl.html"><b>AVL tree</b></a></td></tr>
+    <tr><td><b>Adjust on access</b></td><td>Move whatever you touch to the root</td><td><a href="splay.html"><b>Splay tree</b></a></td></tr>
   </table></div>
-  <p>A third family, <b>multiway trees</b> like the <a href="btree.html">B-tree</a>, stays balanced by keeping every leaf on the same level.</p>
+  <p class="small">Plus multiway trees (<a href="btree.html">B-trees</a>) keep every leaf at the exact same level by putting multiple keys in each box.</p>
 
-  <details class="study-optional"><summary>More detail: C++ node, insert and TreeType code</summary><div class="body">
-  <h2>C++ node and insert (from the slides)</h2>
-<pre><code>struct TreeNode {
-  ItemType info;
-  TreeNode* left;
-  TreeNode* right;
-};
+  <details class="study-optional"><summary>More detail: C++ TreeNode, Insert &amp; TreeType class (from slides)</summary><div class="body">
+<pre><code>struct TreeNode { ItemType info; TreeNode* left; TreeNode* right; };
 
 void Insert(TreeNode*&amp; tree, ItemType item) {
-  if (tree == NULL) {            // empty spot found → new leaf
-    tree = new TreeNode;
-    tree-&gt;left = tree-&gt;right = NULL;
-    tree-&gt;info = item;
-  }
+  if (tree == NULL) { tree = new TreeNode{item, NULL, NULL}; }
   else if (item &lt; tree-&gt;info) Insert(tree-&gt;left, item);
-  else                         Insert(tree-&gt;right, item);
-}</code></pre>
-
-  <h2>The <code>TreeType</code> class (from the slides)</h2>
-<pre><code>class TreeType {
-public:
-  TreeType();                      // constructor: root = NULL (empty tree)
-  ~TreeType();                     // destructor: delete every node
-  bool IsEmpty() const;            // root == NULL ?
-  int  NumberOfNodes() const;      // count the nodes
-  void RetrieveItem(ItemType&amp; item, bool&amp; found);   // search
-  void InsertItem(ItemType item);
-  void DeleteItem(ItemType item);
-  void PrintTree() const;          // inorder → sorted output
-private:
-  TreeNode* root;
-};</code></pre>
-  <div class="tbl"><table>
-    <tr><th>Operation</th><th>How it works</th><th>Cost</th></tr>
-    <tr><td>Constructor</td><td><code>root = NULL;</code></td><td>O(1)</td></tr>
-    <tr><td>Destructor / <code>Destroy()</code></td><td>Recursively destroy the <b>left</b> subtree, then the <b>right</b>, then delete the node itself. That’s a <b>postorder</b> traversal (children before the parent).</td><td>O(n)</td></tr>
-    <tr><td><code>IsEmpty()</code></td><td>Return <code>root == NULL</code></td><td>O(1)</td></tr>
-    <tr><td><code>NumberOfNodes()</code></td><td>count(t) = 0 if t is NULL, else 1 + count(left) + count(right)</td><td>O(n)</td></tr>
-    <tr><td><code>RetrieveItem()</code></td><td>Search: compare and go left or right; set <code>found</code></td><td>O(height)</td></tr>
-    <tr><td><code>InsertItem()</code> / <code>DeleteItem()</code></td><td>See above</td><td>O(height)</td></tr>
-    <tr><td><code>PrintTree()</code></td><td><b>Inorder</b> traversal (left, node, right), which prints the keys sorted</td><td>O(n)</td></tr>
-  </table></div>
-<pre><code>void Destroy(TreeNode*&amp; tree) {          // postorder
-  if (tree != NULL) {
-    Destroy(tree-&gt;left);
-    Destroy(tree-&gt;right);
-    delete tree;
-  }
+  else                        Insert(tree-&gt;right, item);
 }
-int CountNodes(TreeNode* tree) {
-  if (tree == NULL) return 0;
-  return CountNodes(tree-&gt;left) + CountNodes(tree-&gt;right) + 1;
-}</code></pre>
-  <p class="ds-caption">Note: the slides’ insert sends <b>equal</b> keys to the right (n’s value ≤ everything in its right subtree). The animations here simply reject duplicates.</p>
-
+void Destroy(TreeNode*&amp; tree) { // POSTORDER: kids before parent!
+  if (tree != NULL) { Destroy(tree-&gt;left); Destroy(tree-&gt;right); delete tree; }
+}
+int CountNodes(TreeNode* t) { return t == NULL ? 0 : 1 + CountNodes(t-&gt;left) + CountNodes(t-&gt;right); }</code></pre>
+    <p><code>TreeType</code> operations: Constructor &amp; <code>IsEmpty()</code> → O(1) · <code>Retrieve/Insert/Delete</code> → O(height) · <code>PrintTree()</code> (inorder), <code>Destroy()</code> (postorder), <code>NumberOfNodes()</code> → O(n).</p>
   </div></details>
+
   <h2>🧪 Playground</h2>
-  <p>Build any BST and watch every step. Use it to check your hand drawings.</p>
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
   <h2 id="quick-check">Quick check</h2>
-  <details><summary>Why do we choose the smallest key on the right when deleting a node with two children?</summary><div class="body"><p><span class="ans">It is the next larger key.</span> It can replace the deleted key while keeping every left-side key smaller and every remaining right-side key larger.</p></div></details>
-  <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span>. 30 has two children, and its inorder successor (the smallest key in its right subtree) is 40.</p></div></details>
-  <details><summary>Why is inserting already-sorted data into a BST bad?</summary><div class="body"><p><span class="ans">Every new key goes to the right</span>, so the tree becomes a chain of height n and every operation is O(n) instead of O(log n).</p></div></details>
+  <details><summary>Insert 50, 30, 70, 20, 40 and then delete 30. What replaces 30?</summary><div class="body"><p><span class="ans">40</span> (30 has two children; its inorder successor is 40).</p></div></details>
+  <details><summary>Why is inserting sorted data 1, 2, 3, 4, 5 into a plain BST bad?</summary><div class="body"><p><span class="ans">Every key turns right</span>, building a chain of height n → every operation degrades from O(log n) to O(n).</p></div></details>
+  <details><summary>Why does the inorder successor work without breaking BST order?</summary><div class="body"><p><span class="ans">It is the very next larger key</span> — larger than everything in the left subtree and smaller than everything left in the right subtree.</p></div></details>
 
   <div class="pager"><a href="tree-basics.html"><small>← Previous</small>4 · Tree Basics</a><a class="next" href="avl.html"><small>Next →</small>6 · AVL Tree</a></div>
 </main>

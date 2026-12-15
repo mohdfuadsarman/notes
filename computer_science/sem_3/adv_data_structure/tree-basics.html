@@ -12,145 +12,274 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Tree basics</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>🌲 Tree Basics &amp; Traversals</h1>
-  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Foundation for Q3 &amp; Q4</span></div>
+  <div class="meta"><span class="chip">Intuition-first story</span><span class="chip exam">Foundation for Q3 &amp; Q4</span></div>
+
+  <div class="story-hook">
+    <span class="hook-kicker">💡 Why leave flat lists behind?</span>
+    <p>Imagine trying to find one file among <b>1,000,000 files</b> dumped into a single giant list — you'd have to scroll past up to a million items! Now put them into branching folders (a <b>tree</b>), where every choice splits the remaining work in half: suddenly you reach any of 1,000,000 files in just <b>~20 hops</b>.</p>
+    <p><b>Wait — once data branches out in two directions, how do you even "read it in order"?</b> There's no single "start to finish" anymore! That's why trees invent <b>three different walking rules</b> (Preorder, Inorder, Postorder) — each designed for a real job.</p>
+  </div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li>A <b>node</b> is one box in a tree, and an <b>edge</b> is a line connecting two nodes.</li><li>A <b>subtree</b> contains one node and every node below it.</li><li>A <b>traversal</b> is a rule that tells you the order in which to visit the nodes.</li></ul>
+    <ul>
+      <li><b>Node</b> = one circle/box in a tree; <b>edge</b> = a line connecting parent to child.</li>
+      <li><b>Tree rule</b> = starts at one top <b>root</b>, and has <b>exactly ONE path</b> between any two nodes (no loops!).</li>
+      <li><b>Traversal</b> = a fixed walking order to visit every node once (Pre, In, or Post).</li>
+    </ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
-    <span class="study-kicker">Start here · one small task</span>
-    <h2 id="study-question">Why does inorder give sorted BST keys?</h2>
-    <p>An <b>inorder traversal</b> visits the left subtree, then the current node, and then the right subtree. In a BST, every key in the left subtree is smaller than the current key, and every key in the right subtree is larger. Visiting in that order therefore prints the keys from smallest to largest.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree" data-bin="20(10,30)"></div><div class="visual-flow" aria-label="Inorder visits the left key 10, the root key 20, then the right key 30"><div class="flow-node">1 · Left: 10</div><div class="flow-arrow">then</div><div class="flow-node">2 · Root: 20</div><div class="flow-arrow">then</div><div class="flow-node">3 · Right: 30</div></div><p>The output is 10, 20, 30, which is sorted because the BST stores smaller keys on the left and larger keys on the right.</p></div>
-    <details class="study-try"><summary>Sketch root 5 with left child 2 and right child 8. In what order does inorder visit them?</summary><div class="body"><p><b>Inorder prints 2, 5, 8.</b> It visits the left child first, the root second, and the right child last.</p></div></details>
-    <p class="study-next">Next: follow the <a href="#traversals">three traversal rules</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+    <span class="study-kicker">Start here · one quick visual win</span>
+    <h2 id="study-question">Why does Inorder print a BST in sorted order?</h2>
+    <p>Inorder always follows <b>Left → Node → Right</b>. Because a BST puts smaller keys on the left and larger keys on the right, visiting Left → Node → Right naturally lists keys from smallest to largest!</p>
+    <div class="study-example"><span class="study-label">See it</span>
+      <div class="tree" data-bin="20(10,30)"></div>
+      <div class="visual-flow" aria-label="Inorder visits Left 10, then Root 20, then Right 30"><div class="flow-node">1 · Left: <b>10</b></div><div class="flow-arrow">then</div><div class="flow-node">2 · Node: <b>20</b></div><div class="flow-arrow">then</div><div class="flow-node">3 · Right: <b>30</b></div></div>
+    </div>
+    <details class="study-try"><summary>Quick check: Root 5, left child 2, right child 8. What do Preorder, Inorder, and Postorder print?</summary><div class="body"><p><b>Preorder (N, L, R):</b> 5, 2, 8 · <b>Inorder (L, N, R):</b> 2, 5, 8 (sorted!) · <b>Postorder (L, R, N):</b> 2, 8, 5.</p></div></details>
+    <p class="study-next">Next: see <a href="#anatomy">every tree term on one annotated diagram</a>, then master the <a href="#traversals">Perimeter Walk trick</a>.</p>
   </section>
 
-  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
-
-  <div class="box tldr"><span class="t">In short</span>
-    <ul>
-      <li>A <b>tree</b> is boxes (nodes) joined by lines (edges), starting from a top box called the <b>root</b>. There is exactly <b>one route</b> between any two boxes.</li>
-      <li>The top node is the <b>root</b>, and a node with no children is a <b>leaf</b>. The picture below explains the other family words, including parent, child, sibling, ancestor, and descendant.</li>
-      <li>In a <b>binary tree</b>, each node has at most two children. A <b>perfect</b> tree fills every level. A <b>full</b> tree gives every node either zero or two children. A <b>complete</b> tree fills each level from left to right, with only the last level allowed to be unfinished.</li>
-      <li>In <b>preorder</b>, you visit the node before its left and right subtrees. In <b>inorder</b>, you visit it between those subtrees. In <b>postorder</b>, you visit it after both subtrees.</li>
-      <li>On an <b>expression tree</b>, these three traversal orders produce the prefix, infix, and postfix ways of writing the expression.</li>
-    </ul>
-  </div>
+  <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
+    <div class="box tldr"><span class="t">In short</span>
+      <ul>
+        <li><b>Depth / Level</b> counts <b>edges</b> from root (root = 0). <b>Height</b> counts <b>nodes</b> on longest path (leaf = 1, empty = 0).</li>
+        <li><b>Perfect</b> = every level full (<code>2ʰ − 1</code> nodes). <b>Full</b> = 0 or 2 children per node. <b>Complete</b> = filled left-to-right.</li>
+        <li><b>Preorder</b> (N, L, R) → copy tree / prefix · <b>Inorder</b> (L, N, R) → sorted BST / infix · <b>Postorder</b> (L, R, N) → delete tree / postfix.</li>
+      </ul>
+    </div>
   </div></details>
 
-  <h2>What is a tree?</h2>
-  <ul>
-    <li>A tree contains <b>nodes</b> connected by <b>edges</b>. A non-empty tree has one top node called the <b>root</b>, with subtrees below it.</li>
-    <li>There is exactly <b>one path</b> between any two nodes. If there are two, it’s a graph, not a tree.</li>
-    <li>You can use a tree to represent an organisation chart, folders, or the parts of an expression such as (1+2)*3.</li>
-  </ul>
+  <!-- VISUAL GUIDE 1: Tree Anatomy & Depth vs Height -->
+  <h2 id="anatomy">Tree anatomy on one annotated diagram</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 420" role="img" aria-label="Annotated general tree from the lecture showing Root 14, Siblings, Leaves, Subtree, Depth counting edges from 0 to 3 on the left, and Height counting nodes from 1 to 4 on the right">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: TREE ANATOMY — DEPTH vs HEIGHT</text>
+      <text x="410" y="46" text-anchor="middle" class="vg-sub">Your lecture's general tree (root has 3 children → not binary) with every exam term labelled</text>
 
-  <h2>Terminology on one picture</h2>
-  <div class="tree" data-gen="14(17(9(13,53)),11(4(19,7)),20)"></div>
-  <p class="ds-caption" style="text-align:center">The general tree from the lecture. The root has 3 children, so it is not binary.</p>
-  <div class="tbl"><table>
-    <tr><th>Term</th><th>Meaning</th><th>In this tree</th></tr>
-    <tr><td><b>Root</b></td><td>The only node with no parent</td><td>14</td></tr>
-    <tr><td><b>Parent / Child</b></td><td>The node directly above / directly below</td><td>14 is the parent of 17, 11 and 20</td></tr>
-    <tr><td><b>Leaf</b></td><td>A node with no children</td><td>13, 53, 19, 7, 20</td></tr>
-    <tr><td><b>Sibling</b></td><td>Nodes with the same parent</td><td>17, 11, 20 · 19 and 7</td></tr>
-    <tr><td><b>Ancestor</b></td><td>Any node on the path from the root down to it</td><td>Ancestors of 13: 9, 17, 14</td></tr>
-    <tr><td><b>Descendant</b></td><td>Any node below it</td><td>Descendants of 11: 4, 19, 7</td></tr>
-    <tr><td><b>Subtree</b></td><td>A node plus all its descendants</td><td>11 → 4 → 19, 7</td></tr>
-    <tr><td><b>Path</b></td><td>A sequence of connected nodes</td><td>Root to 13: 14, 17, 9, 13</td></tr>
-    <tr><td><b>Length</b></td><td>The number of <b>edges</b> on a path</td><td>14 → 13 has length 3</td></tr>
-    <tr><td><b>Depth</b> of a node</td><td>Edges from the root to that node</td><td>Depth of 4 = 2 · Depth of the tree = 3</td></tr>
-    <tr><td><b>Level</b></td><td>Same as depth: the root is at <b>level 0</b></td><td>13 is at level 3</td></tr>
-    <tr><td><b>Height</b> of the tree</td><td>The number of <b>nodes</b> on the longest root-to-leaf path. An empty tree has height 0.</td><td>4</td></tr>
-  </table></div>
-  <div class="box trap"><span class="t">⚠️ Depth counts edges, height counts nodes</span>This tree has <b>depth 3</b> (edges) but <b>height 4</b> (nodes). It’s the same convention as AVL, where a leaf has height 1. If a question is ambiguous, write down which one you mean.</div>
+      <!-- Horizontal level guide lines -->
+      <g stroke="var(--vg-border)" stroke-width="1" stroke-dasharray="4 4">
+        <line x1="95" y1="92" x2="725" y2="92"/>
+        <line x1="95" y1="162" x2="725" y2="162"/>
+        <line x1="95" y1="232" x2="725" y2="232"/>
+        <line x1="95" y1="302" x2="725" y2="302"/>
+      </g>
 
-  <h2>Kinds of tree</h2>
-  <div class="two">
-    <div class="panel"><h4>General tree</h4><p>In a general tree, each node can have any number of children. An organisation chart is one example.</p></div>
-    <div class="panel"><h4>Binary tree</h4><p>In a binary tree, each node can have at most <b>two</b> children, called left and right. A yes/no decision tree is one example because each question has at most two answers.</p></div>
+      <!-- Left Ruler: DEPTH / LEVEL (edges) -->
+      <text x="52" y="72" text-anchor="middle" class="vg-lbl f-blue">DEPTH</text>
+      <text x="52" y="84" text-anchor="middle" class="vg-sm f-blue">(edges)</text>
+      <text x="52" y="96" text-anchor="middle" class="vg-mono f-blue">0</text>
+      <text x="52" y="166" text-anchor="middle" class="vg-mono f-blue">1</text>
+      <text x="52" y="236" text-anchor="middle" class="vg-mono f-blue">2</text>
+      <text x="52" y="306" text-anchor="middle" class="vg-mono f-blue">3</text>
+
+      <!-- Right Ruler: HEIGHT (nodes) -->
+      <text x="768" y="72" text-anchor="middle" class="vg-lbl f-green">HEIGHT</text>
+      <text x="768" y="84" text-anchor="middle" class="vg-sm f-green">(nodes)</text>
+      <text x="768" y="96" text-anchor="middle" class="vg-mono f-green">4</text>
+      <text x="768" y="166" text-anchor="middle" class="vg-mono f-green">3</text>
+      <text x="768" y="236" text-anchor="middle" class="vg-mono f-green">2</text>
+      <text x="768" y="306" text-anchor="middle" class="vg-mono f-green">1 (leaf)</text>
+
+      <!-- Dashed Subtree box around 11(4(19,7)) -->
+      <rect x="372" y="138" width="166" height="190" rx="14" fill="var(--vg-purple-bg)" fill-opacity="0.45" class="s-purple vg-dash" stroke-width="1.8"/>
+      <text x="455" y="344" text-anchor="middle" class="vg-sm f-purple" font-weight="700">Subtree rooted at 11</text>
+
+      <!-- Siblings bracket around 17, 11, 20 -->
+      <text x="645" y="166" class="vg-sm f-amber" font-weight="700">← Siblings (same parent 14)</text>
+
+      <!-- Tree Edges -->
+      <!-- Highlighted path 14 -> 17 -> 9 -> 13 -->
+      <line x1="410" y1="92" x2="230" y2="162" class="s-blue" stroke-width="3.4"/>
+      <line x1="230" y1="162" x2="230" y2="232" class="s-blue" stroke-width="3.4"/>
+      <line x1="230" y1="232" x2="180" y2="302" class="s-blue" stroke-width="3.4"/>
+      <!-- Normal edges -->
+      <line x1="230" y1="232" x2="280" y2="302" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+      <line x1="410" y1="92" x2="455" y2="162" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+      <line x1="410" y1="92" x2="590" y2="162" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+      <line x1="455" y1="162" x2="455" y2="232" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+      <line x1="455" y1="232" x2="410" y2="302" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+      <line x1="455" y1="232" x2="500" y2="302" class="s-ink" stroke-width="1.8" opacity="0.65"/>
+
+      <!-- Nodes -->
+      <!-- Root 14 -->
+      <circle cx="410" cy="92" r="19" class="node-hl"/><text x="410" y="97" text-anchor="middle" class="vg-lbl">14</text>
+      <text x="462" y="88" class="vg-lbl f-amber">← ROOT (no parent)</text>
+      <!-- Level 1: 17, 11, 20 -->
+      <circle cx="230" cy="162" r="18" class="node-blue"/><text x="230" y="167" text-anchor="middle" class="vg-lbl">17</text>
+      <circle cx="455" cy="162" r="18" class="node-purple"/><text x="455" y="167" text-anchor="middle" class="vg-lbl">11</text>
+      <circle cx="590" cy="162" r="18" class="node-ok"/><text x="590" y="167" text-anchor="middle" class="vg-lbl">20</text>
+      <!-- Level 2: 9, 4 -->
+      <circle cx="230" cy="232" r="18" class="node-blue"/><text x="230" y="237" text-anchor="middle" class="vg-lbl">9</text>
+      <circle cx="455" cy="232" r="18" class="node-c"/><text x="455" y="237" text-anchor="middle" class="vg-lbl">4</text>
+      <!-- Level 3 Leaves: 13, 53, 19, 7 -->
+      <circle cx="180" cy="302" r="18" class="node-ok"/><text x="180" y="307" text-anchor="middle" class="vg-lbl">13</text>
+      <circle cx="280" cy="302" r="18" class="node-ok"/><text x="280" y="307" text-anchor="middle" class="vg-lbl">53</text>
+      <circle cx="410" cy="302" r="18" class="node-ok"/><text x="410" y="307" text-anchor="middle" class="vg-lbl">19</text>
+      <circle cx="500" cy="302" r="18" class="node-ok"/><text x="500" y="307" text-anchor="middle" class="vg-lbl">7</text>
+
+      <!-- Callouts -->
+      <text x="148" y="200" text-anchor="middle" class="vg-sm f-blue" font-weight="700">Path 14→13</text>
+      <text x="148" y="214" text-anchor="middle" class="vg-sm f-blue">Length = 3 edges</text>
+      <text x="148" y="228" text-anchor="middle" class="vg-sm">Ancestors of 13:</text>
+      <text x="148" y="241" text-anchor="middle" class="vg-sm">9, 17, 14</text>
+      <text x="230" y="344" text-anchor="middle" class="vg-sm f-green" font-weight="700">Green nodes = LEAVES (0 children: 13, 53, 19, 7, 20)</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="370" width="780" height="36" rx="9" class="vg-banner"/>
+      <text x="410" y="393" text-anchor="middle" class="vg-txt" font-weight="700">⚠️ EXAM TRAP: Depth counts EDGES (tree depth = 3)  |  Height counts NODES (leaf = 1, tree = 4, empty = 0)!</text>
+    </svg>
+  </figure>
+
+  <h2>Kinds of binary tree (spot the shape!)</h2>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Perfect:</b> every level 100% filled → <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B(D,E),C(F,-))"></div><figcaption><b>Complete:</b> filled left-to-right; only last level may have gaps on right. Fits cleanly in an array (<code>2i+1</code>, <code>2i+2</code>)!</figcaption></figure>
   </div>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="A(B(D,E),C(F,G))"></div><figcaption><b>Perfect</b>: every level is filled. With height h counted in nodes, it has <b>2ʰ − 1</b> nodes (h = 3 gives 7).</figcaption></figure>
-    <figure><div class="tree" data-bin="A(B(D,E),C(F,-))"></div><figcaption><b>Complete</b>: every level except possibly the last is filled; the last fills <b>from the left</b>.</figcaption></figure>
+    <figure><div class="tree" data-bin="A(B,C(F,G))"></div><figcaption><b>Full (not complete):</b> every node has 0 or 2 children, even if there's a gap on the left.</figcaption></figure>
+    <figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption><b>Skewed:</b> a straight chain (depth n − 1). Worst-case nightmare!</figcaption></figure>
   </div>
-  <div class="tree-row">
-    <figure><div class="tree" data-bin="A(B,C(F,G))"></div><figcaption><b>Full, not complete</b>: each node has either 0 or 2 children, but the bottom level has a gap on the left. It is also balanced.</figcaption></figure>
-    <figure><div class="tree" data-bin="A(-,B(-,C(-,D)))"></div><figcaption><b>Skewed</b> to the right: depth n − 1. This is the worst case.</figcaption></figure>
-  </div>
-  <ul>
-    <li><b>Balanced (the AVL meaning):</b> at <b>every</b> node, the heights of the two subtrees differ by at most 1. See <a href="avl.html">AVL trees</a>.</li>
-    <li><b>Perfect ⇒ complete and full.</b> Complete trees are balanced, but a full tree does not have to be complete or balanced.</li>
-    <li>A complete binary tree can be stored efficiently in an <b>array</b>: the children of index i are at 2i+1 and 2i+2.</li>
-  </ul>
+  <p class="small"><b>Shortcut:</b> Perfect ⇒ Complete AND Full. Complete ⇒ Balanced. Full does <i>not</i> guarantee complete or balanced.</p>
 
-  <h2 id="traversals">Traversals</h2>
+  <!-- VISUAL GUIDE 2: Perimeter Walk Trick for Traversals -->
+  <h2 id="traversals">Wait — why on Earth do we need THREE different traversals?</h2>
+  <p>Think about what you're actually <i>doing</i> to a tree: to <b>copy</b> a folder structure, you must create the parent folder <i>before</i> its files (<b>Preorder</b>). To <b>delete</b> a folder safely without leaving orphaned files behind, you must delete the children <i>before</i> the parent (<b>Postorder</b>). And to print a BST <b>sorted</b>, you visit left, then parent, then right (<b>Inorder</b>)!</p>
   <div class="rule">PREorder = Node, L, R &nbsp;·&nbsp; INorder = L, Node, R &nbsp;·&nbsp; POSTorder = L, R, Node</div>
-  <div class="box ok"><span class="t">Why does inorder print a BST in order?</span>Everything in the left subtree is smaller than its parent; everything on the right is bigger. Inorder prints <b>left first, then parent, then right</b>, and repeats that rule inside each subtree. The result goes from smallest to largest.</div>
-  <div class="box mem"><span class="t">🧠 Fast trick for doing it by hand</span>Draw a line that walks around the outside of the tree, starting left of the root. Each node is visited at a different moment:
-    <b>pre</b>order when you pass its <b>left</b> side, <b>in</b>order when you pass <b>underneath</b> it, and <b>post</b>order when you pass its <b>right</b> side.</div>
 
-  <p>Use this tree from the lecture to compare the three traversal orders:</p>
-  <div class="tree" data-bin="A(B(C,F(D,E)),G)"></div>
-  <div class="tbl"><table>
-    <tr><th>Traversal</th><th>Result</th></tr>
-    <tr><td>Preorder</td><td><code>A B C F D E G</code></td></tr>
-    <tr><td>Inorder</td><td><code>C B D F E A G</code></td></tr>
-    <tr><td>Postorder</td><td><code>C D E F B G A</code></td></tr>
-  </table></div>
-  <p class="player-title">▶ Preorder, step by step <small>(the blue ring is the node being visited)</small></p>
+  <div class="box analogy"><span class="t">🚶 Walking around the tree (never mess up a traversal by hand again!)</span>
+    Imagine shrinking down and <b>walking counter-clockwise around the outside</b> of the tree, starting just to the left of the root. Put 3 colored dots on every node — write a node down when your walk passes its dot:
+    <b>Blue dot (LEFT side) = Preorder</b> · <b>Green dot (BOTTOM) = Inorder</b> · <b>Purple dot (RIGHT side) = Postorder</b>!
+  </div>
+
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 390" role="img" aria-label="Visual guide illustrating the Perimeter Walk Trick on tree A(B(C,F(D,E)),G) with blue left dots for Preorder, green bottom dots for Inorder, and purple right dots for Postorder">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: THE PERIMETER WALK TRICK</text>
+      <text x="410" y="46" text-anchor="middle" class="vg-sub">Walk counter-clockwise hugging the tree — touch the dot, write the letter!</text>
+
+      <!-- Left: Mini 3-dot Node Legend -->
+      <rect x="20" y="64" width="276" height="256" rx="12" class="vg-box"/>
+      <text x="158" y="88" text-anchor="middle" class="vg-sec">ONE NODE = 3 DOTS</text>
+
+      <!-- Big Demo Node -->
+      <circle cx="158" cy="158" r="28" class="node-c"/>
+      <text x="158" y="164" text-anchor="middle" class="vg-title">N</text>
+      <!-- Blue Left Dot -->
+      <circle cx="124" cy="158" r="7" class="f-blue"/>
+      <text x="110" y="154" text-anchor="end" class="vg-lbl f-blue">PRE</text>
+      <text x="110" y="168" text-anchor="end" class="vg-sm f-blue">(left side)</text>
+      <!-- Green Bottom Dot -->
+      <circle cx="158" cy="192" r="7" class="f-green"/>
+      <text x="158" y="213" text-anchor="middle" class="vg-lbl f-green">IN (underneath)</text>
+      <!-- Purple Right Dot -->
+      <circle cx="192" cy="158" r="7" class="f-purple"/>
+      <text x="206" y="154" class="vg-lbl f-purple">POST</text>
+      <text x="206" y="168" class="vg-sm f-purple">(right side)</text>
+
+      <line x1="36" y1="230" x2="280" y2="230" class="s-muted" opacity="0.3"/>
+      <text x="36" y="252" class="vg-txt"><tspan class="f-blue" font-weight="800">● PRE</tspan>  = Copy tree / Prefix</text>
+      <text x="36" y="274" class="vg-txt"><tspan class="f-green" font-weight="800">● IN</tspan>   = Sorted BST / Infix</text>
+      <text x="36" y="296" class="vg-txt"><tspan class="f-purple" font-weight="800">● POST</tspan> = Delete tree / Postfix</text>
+
+      <!-- Right: Lecture Tree with Perimeter Path -->
+      <rect x="312" y="64" width="488" height="256" rx="12" class="vg-box"/>
+      <text x="556" y="86" text-anchor="middle" class="vg-sec">LECTURE TREE: A(B(C, F(D, E)), G)</text>
+
+      <!-- Perimeter dashed walk path around A(B(C,F(D,E)),G) -->
+      <path d="M 526 98 L 414 148 L 354 206 C 344 238, 396 244, 412 220 L 444 190 L 478 214 L 442 262 C 432 292, 476 294, 488 272 L 502 252 L 516 272 C 528 294, 572 292, 562 262 L 534 206 L 494 158 L 556 144 L 636 184 C 668 194, 684 166, 666 146 L 588 98" fill="none" class="s-amber vg-dash" stroke-width="2.2"/>
+      <text x="486" y="102" class="vg-sm f-amber" font-weight="800">START ↙</text>
+
+      <!-- Tree edges -->
+      <g class="s-ink" stroke-width="2" opacity="0.65">
+        <line x1="556" y1="112" x2="452" y2="162"/>
+        <line x1="556" y1="112" x2="652" y2="162"/>
+        <line x1="452" y1="162" x2="384" y2="216"/>
+        <line x1="452" y1="162" x2="504" y2="216"/>
+        <line x1="504" y1="216" x2="464" y2="268"/>
+        <line x1="504" y1="216" x2="544" y2="268"/>
+      </g>
+
+      <!-- Nodes + tiny 3 dots -->
+      <!-- A -->
+      <circle cx="556" cy="112" r="16" class="node-c"/><text x="556" y="117" text-anchor="middle" class="vg-lbl">A</text>
+      <circle cx="537" cy="112" r="3.5" class="f-blue"/><circle cx="556" cy="131" r="3.5" class="f-green"/><circle cx="575" cy="112" r="3.5" class="f-purple"/>
+      <!-- B -->
+      <circle cx="452" cy="162" r="16" class="node-c"/><text x="452" y="167" text-anchor="middle" class="vg-lbl">B</text>
+      <circle cx="433" cy="162" r="3.5" class="f-blue"/><circle cx="452" cy="181" r="3.5" class="f-green"/><circle cx="471" cy="162" r="3.5" class="f-purple"/>
+      <!-- G -->
+      <circle cx="652" cy="162" r="16" class="node-c"/><text x="652" y="167" text-anchor="middle" class="vg-lbl">G</text>
+      <circle cx="633" cy="162" r="3.5" class="f-blue"/><circle cx="652" cy="181" r="3.5" class="f-green"/><circle cx="671" cy="162" r="3.5" class="f-purple"/>
+      <!-- C -->
+      <circle cx="384" cy="216" r="16" class="node-c"/><text x="384" y="221" text-anchor="middle" class="vg-lbl">C</text>
+      <circle cx="365" cy="216" r="3.5" class="f-blue"/><circle cx="384" cy="235" r="3.5" class="f-green"/><circle cx="403" cy="216" r="3.5" class="f-purple"/>
+      <!-- F -->
+      <circle cx="504" cy="216" r="16" class="node-c"/><text x="504" y="221" text-anchor="middle" class="vg-lbl">F</text>
+      <circle cx="485" cy="216" r="3.5" class="f-blue"/><circle cx="504" cy="235" r="3.5" class="f-green"/><circle cx="523" cy="216" r="3.5" class="f-purple"/>
+      <!-- D -->
+      <circle cx="464" cy="268" r="16" class="node-c"/><text x="464" y="273" text-anchor="middle" class="vg-lbl">D</text>
+      <circle cx="445" cy="268" r="3.5" class="f-blue"/><circle cx="464" cy="287" r="3.5" class="f-green"/><circle cx="483" cy="268" r="3.5" class="f-purple"/>
+      <!-- E -->
+      <circle cx="544" cy="268" r="16" class="node-c"/><text x="544" y="273" text-anchor="middle" class="vg-lbl">E</text>
+      <circle cx="525" cy="268" r="3.5" class="f-blue"/><circle cx="544" cy="287" r="3.5" class="f-green"/><circle cx="563" cy="268" r="3.5" class="f-purple"/>
+
+      <!-- Results strip inside right panel -->
+      <text x="615" y="232" class="vg-sm f-blue" font-weight="800">PRE:  A B C F D E G</text>
+      <text x="615" y="254" class="vg-sm f-green" font-weight="800">IN:   C B D F E A G</text>
+      <text x="615" y="276" class="vg-sm f-purple" font-weight="800">POST: C D E F B G A</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="334" width="780" height="42" rx="9" class="vg-banner"/>
+      <text x="410" y="352" text-anchor="middle" class="vg-lbl">🎯 Exam Shortcut: First item of PREorder = ROOT  |  Last item of POSTorder = ROOT</text>
+      <text x="410" y="369" text-anchor="middle" class="vg-sm">Then locate that root inside INorder to split the LEFT subtree from the RIGHT subtree!</text>
+    </svg>
+  </figure>
+
+  <p class="player-title">▶ Preorder, step by step <small>(blue ring = node being visited)</small></p>
   <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="preorder"></div>
   <p class="player-title">▶ Inorder</p>
   <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="inorder"></div>
   <p class="player-title">▶ Postorder</p>
   <div data-player data-type="bst" data-init="A(B(C,F(D,E)),G)" data-ops="postorder"></div>
 
+  <div class="box ok"><span class="t">🐣 From 0: How to read the 1-line recursive code below</span>
+    In C++, <code>t-&gt;left</code> just means “follow the arrow to node <code>t</code>'s left child,” and <code>if (t)</code> means “stop if you hit an empty spot (<code>NULL</code>).” <b>Recursion</b> is like Russian nesting dolls: the function runs the exact same rule on the smaller left subtree and right subtree until it hits empty leaves!
+  </div>
 <pre><code>void preorder(TreeNode* t)  { if (t) { visit(t); preorder(t-&gt;left);  preorder(t-&gt;right); } }
 void inorder(TreeNode* t)   { if (t) { inorder(t-&gt;left);  visit(t); inorder(t-&gt;right);  } }
 void postorder(TreeNode* t) { if (t) { postorder(t-&gt;left); postorder(t-&gt;right); visit(t); } }</code></pre>
-  <div class="box exam"><span class="t">🎯 Remember which is which</span>
-    <ul style="margin:0">
-      <li><b>Inorder</b> of a <b>BST</b> = keys in <b>sorted order</b> (it’s how <code>PrintTree()</code> works).</li>
-      <li><b>Postorder</b> = children before the parent, so use it to <b>delete or destroy</b> a tree (the BST destructor does this).</li>
-      <li><b>Preorder</b> = parent before the children, so use it to <b>copy</b> a tree or print a folder listing.</li>
-    </ul></div>
 
-  <details class="study-optional"><summary>More examples: expression and decision trees</summary><div class="body">
-  <h2>Expression trees</h2>
-  <p><b>Leaves</b> are operands (numbers or variables) and <b>internal nodes</b> are operators. Below is the tree for <code>(5 * (10 − 3)) + ((8 * 2 + 4) * 6)</code>:</p>
-  <div class="tree" data-bin="+(*(5,−(10,3)),*(+(*(8,2),4),6))"></div>
-  <div class="tbl"><table>
-    <tr><th>Traversal</th><th>Gives</th><th>Result</th></tr>
-    <tr><td>Preorder</td><td><b>Prefix</b> (operator first)</td><td><code>+ * 5 − 10 3 * + * 8 2 4 6</code></td></tr>
-    <tr><td>Inorder</td><td><b>Infix</b> (normal maths; add brackets to preserve the tree)</td><td><code>(5 * (10 − 3)) + (((8 * 2) + 4) * 6)</code></td></tr>
-    <tr><td>Postorder</td><td><b>Postfix</b> (operator last, no brackets needed)</td><td><code>5 10 3 − * 8 2 * 4 + 6 * +</code></td></tr>
-  </table></div>
-  <p class="player-title">▶ Postorder of the expression tree (gives postfix)</p>
-  <div data-player data-type="bst" data-init="+(*(5,−(10,3)),*(+(*(8,2),4),6))" data-ops="postorder"></div>
-  <p>Evaluating it: 5 × 7 = 35, then (16 + 4) × 6 = 120, so the answer is <b>155</b>.</p>
-
-  <h2>Decision trees</h2>
-  <p>A binary tree for a yes/no decision process. <b>Internal nodes</b> are questions and <b>leaves</b> are decisions. For example: “Want a fast meal?” → yes → “On a budget?” → yes → “Food court”.</p>
-
+  <details class="study-optional"><summary>More examples: expression trees &amp; decision trees</summary><div class="body">
+    <h3>Expression trees</h3>
+    <p><b>Leaves</b> = operands (numbers), <b>internal nodes</b> = operators. Tree for <code>(5 * (10 − 3)) + ((8 * 2 + 4) * 6)</code>:</p>
+    <div class="tree" data-bin="+(*(5,−(10,3)),*(+(*(8,2),4),6))"></div>
+    <div class="tbl"><table>
+      <tr><th>Traversal</th><th>Gives</th><th>Result</th></tr>
+      <tr><td>Preorder</td><td><b>Prefix</b></td><td><code>+ * 5 − 10 3 * + * 8 2 4 6</code></td></tr>
+      <tr><td>Inorder</td><td><b>Infix</b> (add brackets)</td><td><code>(5 * (10 − 3)) + (((8 * 2) + 4) * 6)</code></td></tr>
+      <tr><td>Postorder</td><td><b>Postfix</b> (no brackets!)</td><td><code>5 10 3 − * 8 2 * 4 + 6 * +</code></td></tr>
+    </table></div>
+    <p class="player-title">▶ Postorder of the expression tree (evaluates to 155)</p>
+    <div data-player data-type="bst" data-init="+(*(5,−(10,3)),*(+(*(8,2),4),6))" data-ops="postorder"></div>
+    <h3>Decision trees</h3>
+    <p>Internal nodes = yes/no questions; leaves = final decisions (e.g. "Want fast meal?" → yes → "On a budget?" → "Food court").</p>
   </div></details>
+
   <h2>🧪 Playground</h2>
-  <p>Build a BST, then press <b>Preorder</b>, <b>Inorder</b> or <b>Postorder</b> to animate a traversal.</p>
+  <p>Build a BST, then press <b>Preorder</b>, <b>Inorder</b>, or <b>Postorder</b> to animate.</p>
   <div data-player data-type="bst" data-interactive data-ops="insert 50 30 70 20 40 60 80"></div>
 
   <h2 id="quick-check">Quick check</h2>
-  <details><summary>Why does inorder give sorted values for a BST?</summary><div class="body"><p><span class="ans">It visits smaller values, then the parent, then larger values.</span> The BST rule holds again inside each left and right subtree.</p></div></details>
-  <details><summary>Preorder is <code>A B D E C F</code> and inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
-    <p>The first preorder item is the root: <b>A</b>. In the inorder list, everything left of A (D B E) is in its left subtree and F C is in its right subtree. Repeat the idea: B is the root of the left part (D on its left, E on its right), and C is the root of the right part with F on its left.</p>
-    <div class="tree" data-bin="A(B(D,E),C(F,-))"></div></div></details>
-  <details><summary>How many nodes does a perfect binary tree of height 4 have?</summary><div class="body"><p><span class="ans">2⁴ − 1 = 15</span> (1 + 2 + 4 + 8). This formula needs every level filled.</p></div></details>
-  <details><summary>Which traversal prints a BST in sorted order?</summary><div class="body"><p><span class="ans">Inorder.</span></p></div></details>
+  <details><summary>Preorder is <code>A B D E C F</code> and Inorder is <code>D B E A F C</code>. Draw the tree.</summary><div class="body">
+    <p>Preorder starts with <b>A</b> → root! In Inorder, <code>D B E</code> sits left of A (root B, children D &amp; E) and <code>F C</code> sits right of A (root C, left child F).</p>
+    <div class="tree" data-bin="A(B(D,E),C(F,-))"></div>
+  </div></details>
+  <details><summary>How many nodes does a perfect binary tree of height 4 (counted in nodes) have?</summary><div class="body"><p><span class="ans">2⁴ − 1 = 15</span> (1 + 2 + 4 + 8).</p></div></details>
+  <details><summary>Which traversal prints a BST sorted, and which destroys/deletes a tree safely?</summary><div class="body"><p><span class="ans">Inorder</span> prints sorted; <span class="ans">Postorder</span> deletes children before their parent.</p></div></details>
 
   <div class="pager"><a href="np.html"><small>← Previous</small>3 · P &amp; NP</a><a class="next" href="bst.html"><small>Next →</small>5 · Binary Search Tree</a></div>
 </main>

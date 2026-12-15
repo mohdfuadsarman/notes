@@ -12,162 +12,225 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>AVL</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>⚖️ AVL Tree</h1>
-  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Exam Q3</span></div>
+  <div class="meta"><span class="chip">Intuition-first story</span><span class="chip exam">Exam Q3</span></div>
+
+  <div class="story-hook">
+    <span class="hook-kicker">💡 Fixing the BST's fatal flaw — without starting over!</span>
+    <p>Remember how inserting sorted keys <code>10, 20, 30, 40…</code> wrecked a plain BST and turned it into a slow stick? Your first instinct might be: <i>"Easy! Just rebuild the whole tree perfectly after every insert!"</i> — <b>wait, that would cost O(n) every single time!</b></p>
+    <p>In 1962, Adelson-Velskii and Landis found a genius compromise: allow a <i>tiny</i> tilt (at most 1 level difference), and the instant any node tips to <b>±2</b>, snap just 3 local nodes back into place with an <b>O(1) rotation</b>. That keeps the height strictly <b>O(log n)</b> forever!</p>
+  </div>
 
   <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li>A node is <b>balanced</b> when neither of its two sides is more than one level taller than the other.</li><li>The <b>balance factor (BF)</b> is the left subtree's height minus the right subtree's height. A BF of +2 means the left side is two levels taller.</li><li>A <b>rotation</b> rearranges a few connected nodes to shorten the taller side while preserving the BST search order.</li></ul>
+    <ul>
+      <li><b>Height (lecture rule)</b> = <b>leaf = 1</b>, <b>empty = 0</b>, node = <code>1 + max(left, right)</code>.</li>
+      <li><b>Balance Factor (BF)</b> = <code>height(left) − height(right)</code>. Legal AVL values: <b>−1, 0, +1</b>.</li>
+      <li><b>BF = +2</b> → left side is too heavy! <b>BF = −2</b> → right side is too heavy!</li>
+    </ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
-    <span class="study-kicker">Start here · one small task</span>
-    <h2 id="study-question">Why does an AVL tree rotate?</h2>
-    <p>An AVL tree rotates when one side of a node becomes too tall. The rotation makes the tree shorter without breaking the rule that smaller keys belong on the left and larger keys belong on the right.</p>
-    <div class="study-example"><span class="study-label">See it</span><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)"></div><figcaption>Before: 30, 20, and 10 form a long left chain.</figcaption></figure><figure><div class="tree" data-bin="20(10,30)"></div><figcaption>After: 20 becomes the root.</figcaption></figure></div><div class="visual-flow" aria-label="Left side becomes two levels taller, rotate right at 30, then 20 becomes the root"><div class="flow-node">Left side is too tall</div><div class="flow-arrow">rotate right at 30</div><div class="flow-node">20 becomes the root</div></div><p>The rotation moves 20 above 30. Key 10 is still to the left of 20, and key 30 is still to the right. The longest path is now shorter, so searching needs fewer steps.</p></div>
-    <details class="study-try"><summary>Sketch the tree after inserting 10, 20, 30. Which key should become the root?</summary><div class="body"><p><b>Key 20 should become the root.</b> The three keys form a long right chain. A left rotation places 20 between 10 and 30, keeps them in search order, and shortens the longest path.</p></div></details>
-    <p class="study-next">Next: see <a href="#cases">the four rotation cases</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+    <span class="study-kicker">Start here · one quick visual win</span>
+    <h2 id="study-question">Picture a weighing scale at every node</h2>
+    <p>An AVL tree is a BST that refuses to turn into a lopsided stick. Whenever one side gets <b>2 levels taller</b> than the other, it performs a quick <b>rotation</b> that puts the <b>middle key on top</b> while keeping BST order intact!</p>
+    <div class="study-example"><span class="study-label">See it</span>
+      <div class="tree-row">
+        <figure><div class="tree" data-bin="30(20(10,-),-)" data-bf data-bad="30"></div><figcaption>Before: 30 tips left (BF = +2)</figcaption></figure>
+        <figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>After 1 right rotation: middle key <b>20</b> rises!</figcaption></figure>
+      </div>
+    </div>
+    <details class="study-try"><summary>Quick check: Insert 10, 20, 30 into an empty AVL tree. Which key becomes root, and which rotation?</summary><div class="body"><p><b>Key 20 becomes root via 1 left rotation at 10 (RR case).</b> Notice that 20 is the middle of {10, 20, 30}!</p></div></details>
+    <p class="study-next">Next: see <a href="#map">all 4 rotation cases on one graph-paper guide</a>, then step through the <a href="#cases">interactive animations</a>.</p>
   </section>
 
-  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
-
-  <div class="box tldr"><span class="t">In short</span>
-    <ul>
-      <li>An AVL tree is a <b>BST that keeps itself balanced</b> (named after Adelson-Velskii and Landis).</li>
-      <li>A node's <b>balance factor</b> is its left height minus its right height. In an AVL tree, each node's factor must be <b>−1, 0, or +1</b>.</li>
-      <li>Insert or delete as you would in a BST, then check the nodes on the path back toward the root. If a node's factor becomes +2 or −2, use rotations to restore its balance.</li>
-      <li>If the new path bends in the same direction twice, the case is <b>LL or RR</b> and one rotation fixes it. If the path changes direction, the case is <b>LR or RL</b> and two rotations fix it.</li>
-      <li>Because AVL rotations keep the tree's height proportional to <b>log n</b>, searching, inserting, and deleting each take <b>O(log n)</b> time even in the worst case.</li>
-    </ul>
-  </div>
+  <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
+    <div class="box tldr"><span class="t">In short</span>
+      <ul>
+        <li><b>AVL rule:</b> every node has <code>BF = h(L) − h(R) ∈ {−1, 0, +1}</code> (leaf height = 1, empty = 0).</li>
+        <li><b>Identify the case:</b> from the <i>first (deepest)</i> node with BF = ±2, take <b>2 steps toward the heavy/inserted path</b> → LL, RR, LR, or RL.</li>
+        <li><b>Straight line (LL / RR)</b> = 1 rotation · <b>Bent zig-zag (LR / RL)</b> = 2 rotations. All 4 put the <b>middle key on top</b>!</li>
+        <li><b>Insert:</b> 1 repair fixes the whole tree. <b>Delete:</b> keep checking all the way up to the root!</li>
+        <li><b>Worst-case guarantee:</b> Search, Insert, Delete are all <b>O(log n)</b>.</li>
+      </ul>
+    </div>
   </div></details>
 
-  <h2 id="map">🗺️ Picture summary</h2>
-  <p>Every AVL repair starts with the same two questions. Red = the first unbalanced node; numbers next to nodes are balance factors.</p>
-  <div class="flowchart">
-    <div class="fc-q">After insert/delete, walk up from the change. Is some node's BF +2 or −2?</div>
-    <div class="fc-arrow">↓ yes (no → done ✔)</div>
-    <div class="fc-q">Which side is too tall? Then, inside that child, which side is taller?</div>
-    <div class="fc-arrow">↓</div>
-    <div class="fc-branches">
-      <div class="fc-b end"><b>Left, then left: LL</b>One right rotation at the red node.</div>
-      <div class="fc-b end"><b>Right, then right: RR</b>One left rotation at the red node.</div>
-      <div class="fc-b end"><b>Left, then right: LR</b>Left-rotate the child, then right-rotate the red node.</div>
-      <div class="fc-b end"><b>Right, then left: RL</b>Right-rotate the child, then left-rotate the red node.</div>
-    </div>
-  </div>
-  <div class="pics">
-<div class="pic c1"><div class="pic-t">LL</div><div class="tree-row"><figure><div class="tree" data-bin="30(20(10,-),-)" data-bf data-bad="30"></div><figcaption>BF +2, straight line</figcaption></figure><div class="fc-arrow"><span class="ar"></span>rotate right</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
-<div class="pic c3"><div class="pic-t">RR</div><div class="tree-row"><figure><div class="tree" data-bin="10(-,20(-,30))" data-bf data-bad="10"></div><figcaption>BF −2, straight line</figcaption></figure><div class="fc-arrow"><span class="ar"></span>rotate left</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
-<div class="pic c2"><div class="pic-t">LR</div><div class="tree-row"><figure><div class="tree" data-bin="30(10(-,20),-)" data-bf data-bad="30"></div><figcaption>BF +2, bent line</figcaption></figure><div class="fc-arrow"><span class="ar"></span>2 rotations</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
-<div class="pic c5"><div class="pic-t">RL</div><div class="tree-row"><figure><div class="tree" data-bin="10(-,30(20,-))" data-bf data-bad="10"></div><figcaption>BF −2, bent line</figcaption></figure><div class="fc-arrow"><span class="ar"></span>2 rotations</div><figure><div class="tree" data-bin="20(10,30)" data-bf data-hl="20"></div><figcaption>balanced</figcaption></figure></div></div>
-  </div>
-  <div class="box mem"><span class="t">🧠 Picture to remember</span>All four cases end in the <b>same shape</b>: the middle key on top. A straight line needs one rotation; a bent line needs two.</div>
+  <!-- VISUAL GUIDE 1: All 4 AVL Rotation Cases -->
+  <h2 id="map">All 4 AVL Rotation Cases on One Visual Sheet</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 445" role="img" aria-label="Visual guide of all 4 AVL rotation cases LL, RR, LR, RL showing straight paths take 1 rotation, bent zig-zag paths take 2 rotations, and all 4 place the middle key 20 on top">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">VISUAL GUIDE: THE 4 AVL ROTATION CASES</text>
+      <text x="410" y="46" text-anchor="middle" class="vg-sub">From the red ±2 node, walk 2 steps down the heavy side — Straight = 1 rotation, Bent = 2 rotations!</text>
 
+      <!-- CASE 1: LL (top-left) -->
+      <rect x="20" y="60" width="382" height="154" rx="12" class="vg-box"/>
+      <rect x="20" y="60" width="382" height="30" rx="12" class="bg-blue"/>
+      <text x="34" y="80" class="vg-lbl f-blue">1. LL (Straight /) → 1 RIGHT rot at 30</text>
+      <!-- Before tree: 30(20(10,-),-) -->
+      <line x1="116" y1="112" x2="82" y2="146" class="s-red" stroke-width="2.6"/>
+      <line x1="82" y1="146" x2="48" y2="180" class="s-red" stroke-width="2.6"/>
+      <circle cx="116" cy="112" r="14" class="node-bad"/><text x="116" y="116" text-anchor="middle" class="vg-sm f-red" font-weight="800">30</text>
+      <text x="148" y="115" class="vg-sm f-red" font-weight="800">+2</text>
+      <circle cx="82" cy="146" r="14" class="node-hl"/><text x="82" y="150" text-anchor="middle" class="vg-sm" font-weight="800">20</text>
+      <circle cx="48" cy="180" r="14" class="node-c"/><text x="48" y="184" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <!-- Arrow -->
+      <path d="M 164 148 L 222 148" class="vg-arrow s-blue" stroke-width="2.2"/>
+      <text x="193" y="140" text-anchor="middle" class="vg-sm f-blue" font-weight="700">rotate R</text>
+      <!-- After tree: 20(10,30) -->
+      <line x1="308" y1="126" x2="266" y2="174" class="s-ink" stroke-width="1.8"/>
+      <line x1="308" y1="126" x2="350" y2="174" class="s-ink" stroke-width="1.8"/>
+      <circle cx="308" cy="126" r="15" class="node-ok"/><text x="308" y="131" text-anchor="middle" class="vg-lbl f-green">20</text>
+      <circle cx="266" cy="174" r="14" class="node-c"/><text x="266" y="178" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <circle cx="350" cy="174" r="14" class="node-c"/><text x="350" y="178" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <text x="308" y="203" text-anchor="middle" class="vg-sm f-green" font-weight="700">All BFs = 0 ✔</text>
 
-  <h2>Height and balance factor</h2>
-  <div class="box trap"><span class="t">⚠️ Your lecture’s convention</span>A <b>leaf has height 1</b> and an <b>empty subtree has height 0</b>. Node height = 1 + max(height of its children).</div>
-  <p>The small number next to each node is its <b>BF</b>:</p>
+      <!-- CASE 2: RR (top-right) -->
+      <rect x="418" y="60" width="382" height="154" rx="12" class="vg-box"/>
+      <rect x="418" y="60" width="382" height="30" rx="12" class="bg-green"/>
+      <text x="432" y="80" class="vg-lbl f-green">2. RR (Straight \) → 1 LEFT rot at 10</text>
+      <!-- Before tree: 10(-,20(-,30)) -->
+      <line x1="466" y1="112" x2="500" y2="146" class="s-red" stroke-width="2.6"/>
+      <line x1="500" y1="146" x2="534" y2="180" class="s-red" stroke-width="2.6"/>
+      <circle cx="466" cy="112" r="14" class="node-bad"/><text x="466" y="116" text-anchor="middle" class="vg-sm f-red" font-weight="800">10</text>
+      <text x="444" y="115" text-anchor="end" class="vg-sm f-red" font-weight="800">−2</text>
+      <circle cx="500" cy="146" r="14" class="node-hl"/><text x="500" y="150" text-anchor="middle" class="vg-sm" font-weight="800">20</text>
+      <circle cx="534" cy="180" r="14" class="node-c"/><text x="534" y="184" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <!-- Arrow -->
+      <path d="M 556 148 L 614 148" class="vg-arrow s-green" stroke-width="2.2"/>
+      <text x="585" y="140" text-anchor="middle" class="vg-sm f-green" font-weight="700">rotate L</text>
+      <!-- After tree -->
+      <line x1="704" y1="126" x2="662" y2="174" class="s-ink" stroke-width="1.8"/>
+      <line x1="704" y1="126" x2="746" y2="174" class="s-ink" stroke-width="1.8"/>
+      <circle cx="704" cy="126" r="15" class="node-ok"/><text x="704" y="131" text-anchor="middle" class="vg-lbl f-green">20</text>
+      <circle cx="662" cy="174" r="14" class="node-c"/><text x="662" y="178" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <circle cx="746" cy="174" r="14" class="node-c"/><text x="746" y="178" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <text x="704" y="203" text-anchor="middle" class="vg-sm f-green" font-weight="700">All BFs = 0 ✔</text>
+
+      <!-- CASE 3: LR (bottom-left) -->
+      <rect x="20" y="226" width="382" height="162" rx="12" class="vg-box"/>
+      <rect x="20" y="226" width="382" height="30" rx="12" class="bg-amber"/>
+      <text x="34" y="246" class="vg-lbl f-amber">3. LR (Left-Right) — Bent &lt; → L at 10, then R at 30</text>
+      <!-- Before: 30(10(-,20),-) -->
+      <line x1="108" y1="278" x2="64" y2="314" class="s-amber" stroke-width="2.6"/>
+      <line x1="64" y1="314" x2="104" y2="348" class="s-amber" stroke-width="2.6"/>
+      <circle cx="108" cy="278" r="14" class="node-bad"/><text x="108" y="282" text-anchor="middle" class="vg-sm f-red" font-weight="800">30</text>
+      <text x="138" y="281" class="vg-sm f-red" font-weight="800">+2</text>
+      <circle cx="64" cy="314" r="14" class="node-c"/><text x="64" y="318" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <circle cx="104" cy="348" r="14" class="node-hl"/><text x="104" y="352" text-anchor="middle" class="vg-sm" font-weight="800">20</text>
+      <!-- Arrow -->
+      <path d="M 152 316 L 226 316" class="vg-arrow s-amber" stroke-width="2.2"/>
+      <text x="189" y="306" text-anchor="middle" class="vg-sm f-amber" font-weight="700">2 rotations</text>
+      <text x="189" y="331" text-anchor="middle" class="vg-sm">straighten → fix</text>
+      <!-- After -->
+      <line x1="308" y1="292" x2="266" y2="340" class="s-ink" stroke-width="1.8"/>
+      <line x1="308" y1="292" x2="350" y2="340" class="s-ink" stroke-width="1.8"/>
+      <circle cx="308" cy="292" r="15" class="node-ok"/><text x="308" y="297" text-anchor="middle" class="vg-lbl f-green">20</text>
+      <circle cx="266" cy="340" r="14" class="node-c"/><text x="266" y="344" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <circle cx="350" cy="340" r="14" class="node-c"/><text x="350" y="344" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <text x="308" y="372" text-anchor="middle" class="vg-sm f-green" font-weight="700">Middle key 20 on top! ✔</text>
+
+      <!-- CASE 4: RL (bottom-right) -->
+      <rect x="418" y="226" width="382" height="162" rx="12" class="vg-box"/>
+      <rect x="418" y="226" width="382" height="30" rx="12" class="bg-purple"/>
+      <text x="432" y="246" class="vg-lbl f-purple">4. RL (Right-Left) — Bent &gt; → R at 30, then L at 10</text>
+      <!-- Before: 10(-,30(20,-)) -->
+      <line x1="472" y1="278" x2="516" y2="314" class="s-purple" stroke-width="2.6"/>
+      <line x1="516" y1="314" x2="476" y2="348" class="s-purple" stroke-width="2.6"/>
+      <circle cx="472" cy="278" r="14" class="node-bad"/><text x="472" y="282" text-anchor="middle" class="vg-sm f-red" font-weight="800">10</text>
+      <text x="450" y="281" text-anchor="end" class="vg-sm f-red" font-weight="800">−2</text>
+      <circle cx="516" cy="314" r="14" class="node-c"/><text x="516" y="318" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <circle cx="476" cy="348" r="14" class="node-hl"/><text x="476" y="352" text-anchor="middle" class="vg-sm" font-weight="800">20</text>
+      <!-- Arrow -->
+      <path d="M 552 316 L 626 316" class="vg-arrow s-purple" stroke-width="2.2"/>
+      <text x="589" y="306" text-anchor="middle" class="vg-sm f-purple" font-weight="700">2 rotations</text>
+      <text x="589" y="331" text-anchor="middle" class="vg-sm">straighten → fix</text>
+      <!-- After -->
+      <line x1="704" y1="292" x2="662" y2="340" class="s-ink" stroke-width="1.8"/>
+      <line x1="704" y1="292" x2="746" y2="340" class="s-ink" stroke-width="1.8"/>
+      <circle cx="704" cy="292" r="15" class="node-ok"/><text x="704" y="297" text-anchor="middle" class="vg-lbl f-green">20</text>
+      <circle cx="662" cy="340" r="14" class="node-c"/><text x="662" y="344" text-anchor="middle" class="vg-sm" font-weight="700">10</text>
+      <circle cx="746" cy="340" r="14" class="node-c"/><text x="746" y="344" text-anchor="middle" class="vg-sm" font-weight="700">30</text>
+      <text x="704" y="372" text-anchor="middle" class="vg-sm f-green" font-weight="700">Middle key 20 on top! ✔</text>
+
+      <!-- Bottom Shortcut Banner -->
+      <rect x="20" y="400" width="780" height="34" rx="9" class="vg-banner"/>
+      <text x="410" y="422" text-anchor="middle" class="vg-txt" font-weight="700">🧠 UNIVERSAL SHORTCUT: Sort the 3 keys (small, MIDDLE, big) → MIDDLE goes on top, subtrees keep inorder!</text>
+    </svg>
+  </figure>
+
+  <h2>Height &amp; Balance Factor Check</h2>
+  <div class="box trap"><span class="t">⚠️ Lecture convention</span>A <b>leaf has height 1</b> and an <b>empty subtree has height 0</b>. <code>BF = height(left) − height(right)</code>. Plus = left-heavy, Minus = right-heavy.</div>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="6(4(1,5),9)" data-bf></div><figcaption>✔ AVL: all BFs are in {−1, 0, +1}</figcaption></figure>
-    <figure><div class="tree" data-bin="6(4(1,5),9(8(7,-),-))" data-bf data-bad="9"></div><figcaption>✘ Not AVL: after inserting 7, node 9 has BF = 2 − 0 = +2</figcaption></figure>
+    <figure><div class="tree" data-bin="6(4(1,5),9)" data-bf></div><figcaption>✔ Legal AVL: every BF ∈ {−1, 0, +1}</figcaption></figure>
+    <figure><div class="tree" data-bin="6(4(1,5),9(8(7,-),-))" data-bf data-bad="9"></div><figcaption>✘ Broken AVL: after inserting 7, node 9 has BF = 2 − 0 = <b>+2</b></figcaption></figure>
   </div>
-  <p>The sign tells you which side is heavy: <b>+ means the left is taller</b>, <b>− means the right is taller</b>.</p>
 
-  <h2>Insertion</h2>
+  <h2 id="cases">Insertion &amp; Interactive Rotations</h2>
   <ol class="steps">
-    <li>Insert the key as a new <b>leaf</b>, exactly as in a <a href="bst.html">BST</a>.</li>
-    <li>Walk from the new leaf <b>up</b> towards the root, updating heights and BFs.</li>
-    <li>At the <b>first (deepest)</b> node with BF = ±2, work out the <b>case</b> and rotate. One rotation fixes the whole tree after an insert.</li>
+    <li>Insert as a normal BST <b>leaf</b>.</li>
+    <li>Walk <b>up</b> toward the root updating heights and BFs.</li>
+    <li>At the <b>first (deepest)</b> ±2 node, take 2 steps toward the new node to name the case (LL, RR, LR, RL) and rotate. <b>Stop — 1 repair fixes the entire tree!</b></li>
   </ol>
 
-  <h2 id="cases">The 4 cases: how to identify them</h2>
-  <div class="rule">From the unbalanced node, take 2 steps toward the new node. The two directions name the case.</div>
-  <div class="tbl"><table>
-    <tr><th>Case</th><th>Path from the bad node</th><th>Shape</th><th>Fix</th></tr>
-    <tr><td><b>LL</b> (Case 1)</td><td>Left, then Left</td><td>/ straight</td><td>Single <b>right</b> rotation at the bad node</td></tr>
-    <tr><td><b>RR</b> (Case 4)</td><td>Right, then Right</td><td>\ straight</td><td>Single <b>left</b> rotation at the bad node</td></tr>
-    <tr><td><b>LR</b> (Case 2)</td><td>Left, then Right</td><td>&lt; zig-zag</td><td>Double: <b>left</b>-rotate the child, then <b>right</b>-rotate the bad node</td></tr>
-    <tr><td><b>RL</b> (Case 3)</td><td>Right, then Left</td><td>&gt; zig-zag</td><td>Double: <b>right</b>-rotate the child, then <b>left</b>-rotate the bad node</td></tr>
-  </table></div>
-  <div class="box mem"><span class="t">🧠 Shortcut for every case</span>Take the 3 nodes involved (bad node, child, grandchild) and sort them. The <b>middle value becomes the new parent</b>, the smallest goes on its left and the largest on its right. The leftover subtrees keep their inorder positions.</div>
-  <div class="box ok"><span class="t">Why rotate instead of moving keys at random?</span>Insert 30, 20, 10: the three nodes make a left-leaning chain. A right rotation puts <b>20 in the middle</b>, with 10 left and 30 right. The search order is still correct, and the longest path is shorter. A bend such as 30, 10, 20 needs two rotations to put 20 in the middle.</div>
-
-  <p class="player-title">▶ Insert 3, 2, and 1. Their left-left path needs one right rotation.</p>
+  <p class="player-title">▶ LL: Insert 3, 2, 1 (1 right rotation)</p>
   <div data-player data-type="avl" data-ops="insert 3 2 1"></div>
-  <p class="player-title">▶ Insert 1, 2, and 3. Their right-right path needs one left rotation.</p>
+  <p class="player-title">▶ RR: Insert 1, 2, 3 (1 left rotation)</p>
   <div data-player data-type="avl" data-ops="insert 1 2 3"></div>
-  <p class="player-title">▶ Insert 3, 1, and 2. Their left-right path needs two rotations.</p>
+  <p class="player-title">▶ LR: Insert 3, 1, 2 (2 rotations: L then R)</p>
   <div data-player data-type="avl" data-ops="insert 3 1 2"></div>
-  <p class="player-title">▶ Insert 1, 3, and 2. Their right-left path needs two rotations.</p>
+  <p class="player-title">▶ RL: Insert 1, 3, 2 (2 rotations: R then L)</p>
   <div data-player data-type="avl" data-ops="insert 1 3 2"></div>
 
-  <h3>The general picture (with subtrees)</h3>
+  <h3>Where do subtrees move during a rotation? (Don't freeze on paper!)</h3>
+  <p>Watch a concrete numbered example first: rotating right at <b>30</b> when <b>20</b> already has a right child <b>25</b>. Since <code>20 &lt; 25 &lt; 30</code>, the middle child <b>25</b> simply hops from 20's right arm over to 30's left arm!</p>
   <div class="tree-row">
-    <figure><div class="tree" data-bin="k2(k1(X,Y),Z)" data-hl="k1,k2"></div><figcaption>LL: X is too deep. Right-rotate at k2…</figcaption></figure>
-    <figure><div class="tree" data-bin="k1(X,k2(Y,Z))" data-hl="k1,k2"></div><figcaption>…k1 goes up and Y moves across to k2.</figcaption></figure>
+    <figure><div class="tree" data-bin="30(20(10,25),40)" data-hl="25"></div><figcaption>Before right-rotate at 30: <b>25</b> hangs off 20's right.</figcaption></figure>
+    <figure><div class="tree" data-bin="20(10,30(25,40))" data-hl="25"></div><figcaption>After: 20 rises, 30 drops right, and <b>25</b> hops onto 30's left!</figcaption></figure>
   </div>
-  <p class="ds-caption" style="text-align:center">(X, Y and Z stand for whole subtrees. Rotation keeps the inorder order X &lt; k1 &lt; Y &lt; k2 &lt; Z.)</p>
+  <div class="tree-row">
+    <figure><div class="tree" data-bin="k2(k1(X,Y),Z)" data-hl="k1,k2"></div><figcaption>General LL picture: right-rotate at k2…</figcaption></figure>
+    <figure><div class="tree" data-bin="k1(X,k2(Y,Z))" data-hl="k1,k2"></div><figcaption>…k1 rises; middle subtree <b>Y</b> slides cleanly across to k2's left!</figcaption></figure>
+  </div>
+  <p class="ds-caption" style="text-align:center">Inorder order is preserved: <code>10 &lt; 20 &lt; 25 &lt; 30 &lt; 40</code> (general: <code>X &lt; k1 &lt; Y &lt; k2 &lt; Z</code>) ✔</p>
 
-  <details class="study-optional"><summary>Extra practice: the long lecture insertion sequence</summary><div class="body">
-  <h2>Lecture sequence: insert 3, 2, 1, 4, 5, 6, 7, 16, 15, 14, 13, 12, 11, 10, 8, 9</h2>
-  <p>This shows every kind of rotation. Click through it, or press <b>▶▶ Auto</b>.</p>
-  <div data-player data-type="avl" data-ops="insert 3 2 1 4 5 6 7 16 15 14 13 12 11 10 8 9"></div>
+  <details class="study-optional"><summary>Extra practice: long lecture sequence (insert 3, 2, 1, 4, 5, 6, 7, 16, 15, 14, 13, 12, 11, 10, 8, 9)</summary><div class="body">
+    <div data-player data-type="avl" data-ops="insert 3 2 1 4 5 6 7 16 15 14 13 12 11 10 8 9"></div>
   </div></details>
 
-  <h2>Deletion</h2>
-  <ol class="steps">
-    <li>Delete as in a BST (leaf, one child, or two children → inorder successor).</li>
-    <li>Walk from the removed node’s parent <b>all the way up to the root</b>.</li>
-    <li>Rotate at <b>every</b> node with BF = ±2. Unlike insertion, <b>one rotation may not be enough</b>, so keep checking upward.</li>
-  </ol>
-  <div class="box trap"><span class="t">⚠️ New case that only happens in deletion</span>If the heavy child has <b>BF = 0</b> (both its subtrees are equally tall), use a <b>single</b> rotation.</div>
-  <div class="box ok"><span class="t">Why can deletion need more rotations than insertion?</span>After an insertion, fixing the first unbalanced node restores that part of the tree to its earlier height, so nodes above it stay balanced. After a deletion, fixing one node may leave that part <b>shorter</b>. A higher node may then become unbalanced, so keep walking upward.</div>
+  <!-- VISUAL GUIDE 2: Insert vs Delete Repair -->
+  <h2>Wait — why can Deletion need MULTIPLE rotations when Insert only needs ONE?</h2>
+  <p>Here's the sneaky difference that trips students up in Exam Q3: after an <b>insertion</b>, rotating the first ±2 node shrinks that subtree right back to its <i>original</i> height — so every ancestor above it feels nothing and you can stop immediately! After a <b>deletion</b>, fixing a ±2 node can leave that subtree <b>1 level shorter</b> than before, which sends a shockwave upward and can tip a grandparent to ±2 too!</p>
+  <div class="cheat-rule">
+    <div class="pass"><strong>✔ AFTER INSERT: Stop at the 1st fix!</strong>Fixing the deepest ±2 node restores its exact pre-insert height, so higher ancestors stay balanced.</div>
+    <div class="fail"><strong>⚠️ AFTER DELETE: Keep climbing to the ROOT!</strong>Fixing one node can make that subtree <b>shorter</b>, triggering another ±2 higher up! Also: if the heavy child has <b>BF = 0</b>, use a <b>single rotation</b>.</div>
+  </div>
 
-  <h3>Past-year Q3(d): the starting tree</h3>
+  <h3>Past-year Q3(d): Starting tree</h3>
   <div class="tree" data-bin="78(61(54,62),89)" data-bf></div>
-  <p class="player-title">▶ Insert 68. It makes a left-right path below 78, so a double rotation restores balance.</p>
+  <p class="player-title">▶ Insert 68 → LR bend under 78 → double rotation</p>
   <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="insert 68"></div>
-  <p class="player-title">▶ Delete 78 and replace it with its successor, 89. The new root becomes too heavy on the left, so rotate it right once.</p>
+  <p class="player-title">▶ Delete 78 → replace with successor 89 → left-heavy → single right rotation</p>
   <div data-player data-type="avl" data-init="78(61(54,62),89)" data-ops="delete 78"></div>
 
-  <h3>Lecture exercise: delete 60, 55, 50, 40</h3>
+  <h3>Lecture deletion exercise: delete 60, 55, 50, 40</h3>
   <div data-player data-type="avl" data-init="60(20(10(5,15),40(30,50(-,55))),70(65,85(80,90)))" data-ops="delete 60 55 50 40"></div>
-  <p class="ds-caption">This uses the successor. The AVL slides use the <b>predecessor</b> for this exercise, which gives a different (but equally valid) tree. In the exam, state which one you use.</p>
+  <p class="ds-caption">Uses successor (slides use predecessor, also valid — always state which one you use!).</p>
 
-  <details class="study-optional"><summary>More detail: why AVL height stays O(log n)</summary><div class="body">
-  <h2>Why the height stays O(log n)</h2>
-  <ul>
-    <li>Let N(h) be the <b>fewest</b> nodes an AVL tree of height h can have. Then <b>N(h) = N(h−1) + N(h−2) + 1</b>: a root, one subtree of height h−1 and one of height h−2 (Fibonacci-like).</li>
-    <li>That grows exponentially (φ ≈ 1.62), so the height grows only as <b>O(log n)</b>. A more precise bound includes an added constant; the simple inequality h &lt; 1.44 log₂n does not hold for very small trees.</li>
-    <li>The slides also write this with Fibonacci numbers. If height is counted in <b>edges</b> (one node = height 0), call the minimum S<sub>H</sub>: S₀ = 1, S₁ = 2, S<sub>H</sub> = S<sub>H−1</sub> + S<sub>H−2</sub> + 1, which works out to <b>S<sub>H</sub> = F<sub>H+3</sub> − 1</b> (with F₁ = F₂ = 1).</li>
-    <li>So in the worst case an AVL tree is at most about <b>44% taller</b> than a perfect tree, which is still O(log n).</li>
-  </ul>
-  <div class="tbl"><table>
-    <tr><th>Height H (edges)</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
-    <tr><td>Fewest nodes S<sub>H</sub> = F<sub>H+3</sub> − 1</td><td class="c">1</td><td class="c">2</td><td class="c">4</td><td class="c">7</td><td class="c">12</td><td class="c">20</td></tr>
-  </table></div>
-  <p class="ds-caption">Check: S₃ = S₂ + S₁ + 1 = 4 + 2 + 1 = 7 = F₆ − 1 = 8 − 1 ✔</p>
-  <div class="tbl"><table>
-    <tr><th>Operation</th><th>AVL worst case</th></tr>
-    <tr><td>Search</td><td>O(log n)</td></tr>
-    <tr><td>Insert (one repair using one or two O(1) rotations)</td><td>O(log n)</td></tr>
-    <tr><td>Delete (may rotate on the way up)</td><td>O(log n)</td></tr>
-  </table></div>
-
+  <details class="study-optional"><summary>More detail: Fibonacci proof of why AVL height stays O(log n)</summary><div class="body">
+    <p>Fewest nodes for height h: <code>N(h) = N(h−1) + N(h−2) + 1</code> (Fibonacci-like, grows ~1.62ʰ → height is always <b>O(log n)</b>, at most ~44% taller than a perfect tree). Counting height H in edges: <code>S_H = F_{H+3} − 1</code> → H = 0..5 gives 1, 2, 4, 7, 12, 20 nodes. All operations (Search, Insert, Delete) are <b>O(log n) worst case</b>.</p>
   </div></details>
+
   <h2>🧪 Playground</h2>
-  <p>Insert keys and watch the balance factors. Bad nodes turn <b style="color:var(--bad)">red</b> just before a rotation.</p>
   <div data-player data-type="avl" data-interactive></div>
 
   <h2 id="quick-check">Quick check</h2>
-  <details><summary>Why do we keep checking upward after an AVL deletion?</summary><div class="body"><p><span class="ans">The repaired subtree may still be shorter.</span> That height change can make a higher node unbalanced. After insertion, repairing the first bad node restores its previous height.</p></div></details>
-  <details><summary>Insert 10, 20, 30 into an empty AVL tree. Which case, and what is the result?</summary><div class="body"><p><span class="ans">RR case → single left rotation at 10.</span> The result has 20 at the root, 10 on the left and 30 on the right.</p></div></details>
-  <details><summary>Insert 30, 10, 20. Which case?</summary><div class="body"><p><span class="ans">LR (zig-zag)</span>: double rotation. Left-rotate at 10, then right-rotate at 30. 20 becomes the root.</p></div></details>
-  <details><summary>After an insertion, can you need rotations at two different nodes?</summary><div class="body"><p><span class="ans">No.</span> After an insertion, one (single or double) rotation at the deepest unbalanced node restores the whole tree. After a <b>deletion</b>, you may need more than one.</p></div></details>
+  <details><summary>Why must we keep checking upward after an AVL deletion, unlike insertion?</summary><div class="body"><p><span class="ans">A deletion repair can shrink the subtree's height by 1</span>, which can tip a higher ancestor to ±2.</p></div></details>
+  <details><summary>Insert 30, 10, 20. Which case, and which key ends on top?</summary><div class="body"><p><span class="ans">LR (zig-zag)</span> → double rotation (left at 10, then right at 30). Middle key <b>20</b> ends on top!</p></div></details>
+  <details><summary>In deletion, the heavy child has BF = 0. Single or double rotation?</summary><div class="body"><p><span class="ans">Single rotation!</span></p></div></details>
 
   <div class="pager"><a href="bst.html"><small>← Previous</small>5 · BST</a><a class="next" href="splay.html"><small>Next →</small>7 · Splay Tree</a></div>
 </main>

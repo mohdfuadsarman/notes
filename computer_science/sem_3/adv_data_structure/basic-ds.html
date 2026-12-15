@@ -12,114 +12,190 @@
 <body>
 <header class="topbar">
   <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Basic DS</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
-  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
 </header>
 
 <main>
   <h1>🧱 Basic Data Structures</h1>
-  <div class="meta"><span class="chip">Start with one picture and one question</span><span class="chip exam">Exam Q1 · 25 marks</span></div>
+  <div class="meta"><span class="chip">Intuition-first story</span><span class="chip exam">Exam Q1 · 25 marks</span></div>
 
-  <div class="box mem"><span class="t">🗣️ Words first</span>
-    <ul><li><b>Data</b> means the values a program stores, such as names, marks, or numbers.</li><li>An <b>index</b> tells you an item's numbered position in an array. The first position is usually index 0.</li><li>A <b>pointer</b> stores a link to another item. A linked list uses these links to connect its items.</li></ul>
+  <div class="story-hook">
+    <span class="hook-kicker">💡 Why one tiny design choice makes apps fast or laggy</span>
+    <p>Imagine you're building a music app with <b>1,000 songs</b> in a playlist, and the user taps <b>"Play Next"</b> to slip a new track into slot #2. Or imagine hitting <b>Ctrl+Z (Undo)</b> in a text editor.</p>
+    <p>Depending on how you lay those items out in computer memory, that single tap either takes <b>1 instant step</b> — or forces your CPU to shove <b>998 songs down the hallway one by one</b>! Data structures are just clever blueprints for arranging data so the operations you care about stay effortless.</p>
+  </div>
+
+  <div class="box mem"><span class="t">🗣️ Words first (from 0!)</span>
+    <ul>
+      <li><b>Data structure</b> = how you arrange values in memory so finding or changing them is fast.</li>
+      <li><b>Index</b> = numbered slot in an array (starts at <code>0</code>, so the 3rd item is <code>A[2]</code>).</li>
+      <li><b>Pointer, <code>next</code>/<code>prev</code> &amp; <code>NULL</code></b> = a pointer is a sticky note holding the memory address of another node. <code>next</code> points forward, <code>prev</code> points backward, and <b><code>NULL</code></b> simply means “dead end — no node after this one.”</li>
+    </ul>
   </div>
 
   <section class="study-start" id="start" aria-labelledby="study-question">
-    <span class="study-kicker">Start here · one small task</span>
-    <h2 id="study-question">Why is a stack useful for Undo?</h2>
-    <p>When you press Undo, the program must reverse the <b>most recent</b> action first. A stack is useful because it gives you the most recently added item first.</p>
-    <div class="study-example"><span class="study-label">See it</span><p>Imagine that you do actions A, B, and C in that order. Compare where the next item comes from:</p><div class="visual-pair"><div><strong>Undo takes the newest action.</strong><div class="stack" aria-label="Stack with C on top, then B, then A"><div class="cell top">C ← top</div><div class="cell">B</div><div class="cell">A</div></div><p class="ds-caption">C is on top, so Undo removes C first.</p></div><div><strong>A queue takes the earliest arrival.</strong><div class="ds" aria-label="Queue with A at the front, then B and C"><span class="lbl">front →</span><div class="cell hl">A</div><div class="cell">B</div><div class="cell">C</div></div><p class="ds-caption">A is at the front, so a waiting line serves A first.</p></div></div></div>
-    <details class="study-try"><summary>Sketch a waiting line for customers A, B, C. Who leaves first, and which structure fits?</summary><div class="body"><p><b>Customer A should be served first.</b> A queue gives you the earliest arrival first. A stack would give you C first, which would make the last arrival jump ahead of the others.</p></div></details>
-    <p class="study-next">Next: use the <a href="#pick">structure picker</a>, then answer the <a href="#quick-check">Quick check</a>.</p>
+    <span class="study-kicker">Start here · one quick visual win</span>
+    <h2 id="study-question">Why does Undo use a Stack, while a Waiting Line uses a Queue?</h2>
+    <p>Both are linear lists, but they open different doors: a <b>stack</b> serves from the <b>top (newest)</b>; a <b>queue</b> serves from the <b>front (oldest)</b>.</p>
+    <div class="study-example"><span class="study-label">See it</span>
+      <div class="visual-pair">
+        <div><strong>🍽️ Stack (LIFO) — Pile of plates</strong><div class="stack" aria-label="Stack with C on top, then B, then A"><div class="cell top">C ← top</div><div class="cell">B</div><div class="cell">A</div></div><p class="ds-caption">Action C happened last → Undo removes <b>C</b> first.</p></div>
+        <div><strong>🎟️ Queue (FIFO) — Coffee-shop line</strong><div class="ds" aria-label="Queue with A at the front, then B and C"><span class="lbl">front →</span><div class="cell hl">A</div><div class="cell">B</div><div class="cell">C</div></div><p class="ds-caption">Customer A arrived first → served <b>A</b> first.</p></div>
+      </div>
+    </div>
+    <details class="study-try"><summary>Quick check: Customers A, B, C join a ticket counter. Who leaves first, and which structure fits?</summary><div class="body"><p><b>Customer A leaves first → Queue (FIFO).</b> A stack would serve C first and let the last arrival cut the entire line!</p></div></details>
+    <p class="study-next">Next: see <a href="#visual-map">all 4 core linear structures on one sheet</a>, then jump to the <a href="#pick">Exam Q1 Structure Picker</a>.</p>
   </section>
 
-  <details class="study-reference"><summary>Full summary and exam rules</summary><div class="body">
-
-  <div class="box tldr"><span class="t">In short</span>
-    <ul>
-      <li>A <b>data structure</b> is a way to <b>store and organise data</b> so you can use it efficiently.</li>
-      <li>An <b>algorithm</b> is a <b>step-by-step recipe</b> that finishes in finite time: input → process → output.</li>
-      <li>In a <b>linear</b> structure, items follow a sequence, as they do in an array or linked list. In a <b>non-linear</b> structure, items can branch or connect in several directions, as they do in a tree or graph.</li>
-      <li>An <b>array</b> lets you read an item quickly when you know its index, but inserting into the middle may move many items. A <b>linked list</b> can change its links quickly once you reach the right position, but finding that position may take time.</li>
-      <li>In exam Q1, you often choose a structure for a situation and explain why it fits. Use the <a href="#pick">picker table</a> to compare your choices.</li>
-    </ul>
-  </div>
-  </div></details>
-
-  <details class="study-optional"><summary>More detail: algorithm terms and data structure families</summary><div class="body">
-  <h2>Algorithm in 30 seconds</h2>
-  <div class="two">
-    <div class="panel"><h4>5 characteristics</h4>
-      <ol style="margin:0">
-        <li><b>Finite</b>: it must end</li>
-        <li><b>Clear</b>: no ambiguous steps</li>
-        <li>Has <b>input</b></li>
-        <li>Has <b>output</b></li>
-        <li><b>Effective</b>: each step is doable</li>
-      </ol></div>
-    <div class="panel"><h4>3 control structures</h4>
-      <ol style="margin:0">
-        <li><b>Sequence</b>: one step after another</li>
-        <li><b>Selection</b>: if / else</li>
-        <li><b>Repetition</b>: loops</li>
-      </ol>
-      <p>A good algorithm is measured by <b>running time</b> and <b>memory usage</b>.</p></div>
-  </div>
-
-  <h3>Why split a program into modules?</h3>
-  <p>Easier to <b>build</b>, <b>debug</b>, <b>read</b> and <b>modify</b>, and you <b>avoid repeated code</b> by calling the module again.</p>
-
-  <h3>6 operations on any data structure</h3>
-  <div class="tbl"><table>
-    <tr><th>Operation</th><th>Meaning</th></tr>
-    <tr><td><b>Traverse</b></td><td>Visit every item at least once</td></tr>
-    <tr><td><b>Search</b></td><td>Find where an item is</td></tr>
-    <tr><td><b>Insert</b></td><td>Add an item</td></tr>
-    <tr><td><b>Delete</b></td><td>Remove an item</td></tr>
-    <tr><td><b>Sort</b></td><td>Put items in order</td></tr>
-    <tr><td><b>Merge</b></td><td>Combine two groups into one</td></tr>
-  </table></div>
-
-  <h2>The family tree of data structures</h2>
-  <div class="tbl"><table>
-    <tr><th>Type</th><th>Examples</th><th>Key idea</th></tr>
-    <tr><td><b>Basic (atomic) types</b></td><td><code>bool</code> <code>char</code> <code>int</code> <code>float</code> <code>double</code> <code>enum</code></td><td>Hold <b>one</b> value</td></tr>
-    <tr><td><b>Structured types</b></td><td>Array (same type), <code>struct</code> (mixed types)</td><td>Hold many values</td></tr>
-    <tr><td><b>Linear, with restriction</b></td><td>Stack, Queue</td><td>You can only add and remove at fixed ends</td></tr>
-    <tr><td><b>Linear, no restriction</b></td><td>Array, sorted and unsorted linked list</td><td>Insert, delete and access anywhere</td></tr>
-    <tr><td><b>Non-linear</b></td><td>Tree, Graph</td><td>Hierarchy or network, not a single line</td></tr>
-  </table></div>
-
-  </div></details>
-  <h3>Stack: LIFO (Last In, First Out)</h3>
-  <div class="two">
-    <div>
-      <div class="stack"><div class="cell top">C ← top</div><div class="cell">B</div><div class="cell">A</div></div>
-      <div class="ds-caption">push(A), push(B), push(C). Then pop() gives <b>C</b>.</div>
+  <details class="study-reference"><summary>Full summary &amp; exam rules</summary><div class="body">
+    <div class="box tldr"><span class="t">In short</span>
+      <ul>
+        <li><b>Linear</b> = items sit in one sequence (Stack, Queue, Array, Linked List). <b>Non-linear</b> = branches or networks (Tree, Graph).</li>
+        <li><b>Array</b> = instant jump by index <code>O(1)</code>, but inserting in the middle shifts everyone <code>O(n)</code>.</li>
+        <li><b>Linked List</b> = splice in the middle by rewiring pointers <code>O(1)</code> <i>once you're there</i>, but walking from head takes <code>O(n)</code>.</li>
+        <li>Exam Q1 asks you to <b>pick a structure for a real-life story</b>, justify it, and compare Array vs Linked List.</li>
+      </ul>
     </div>
-    <div><p><b>Think:</b> a pile of plates.</p><p><b>Used for:</b> undo/redo, the browser back button, function calls, matching brackets, compilers.</p></div>
+  </div></details>
+
+  <!-- VISUAL GUIDE 1: The 4 Linear Structures at a Glance -->
+  <h2 id="visual-map">The 4 linear structures on one visual sheet</h2>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 430" role="img" aria-label="Visual guide comparing Stack LIFO, Queue FIFO, Array contiguous mailboxes, and Linked List pointer chain">
+      <text x="410" y="30" text-anchor="middle" class="vg-title">VISUAL GUIDE: THE 4 LINEAR DATA STRUCTURES</text>
+      <text x="410" y="48" text-anchor="middle" class="vg-sub">Picture how each one sits in memory — every Big-O speed follows directly from its shape!</text>
+
+      <!-- Card 1: STACK -->
+      <rect x="20" y="64" width="380" height="150" rx="12" class="vg-box"/>
+      <rect x="20" y="64" width="380" height="34" rx="12" class="bg-purple"/>
+      <text x="36" y="86" class="vg-sec f-purple">1. STACK — LIFO (Last In, First Out)</text>
+      <!-- Stack visual -->
+      <rect x="46" y="114" width="76" height="26" rx="4" class="bg-amber"/><text x="84" y="132" text-anchor="middle" class="vg-mono">C (top)</text>
+      <rect x="46" y="142" width="76" height="24" rx="4" class="vg-box"/><text x="84" y="158" text-anchor="middle" class="vg-mono">B</text>
+      <rect x="46" y="168" width="76" height="24" rx="4" class="vg-box"/><text x="84" y="184" text-anchor="middle" class="vg-mono">A</text>
+      <!-- Push / Pop curved arrows -->
+      <path d="M 142 108 Q 134 118 124 122" class="vg-arrow s-green"/>
+      <text x="148" y="114" class="vg-sm f-green" font-weight="700">push O(1)</text>
+      <path d="M 124 132 Q 136 138 144 138" class="vg-arrow s-red"/>
+      <text x="148" y="142" class="vg-sm f-red" font-weight="700">pop O(1)</text>
+      <!-- Notes -->
+      <text x="234" y="122" class="vg-lbl">🍽️ Pile of plates</text>
+      <text x="234" y="140" class="vg-sm">Only ONE open end (top).</text>
+      <text x="234" y="162" class="vg-txt" font-weight="700">Exam keywords:</text>
+      <text x="234" y="178" class="vg-sm">Undo/Redo, Browser Back,</text>
+      <text x="234" y="193" class="vg-sm">Function calls, Brackets</text>
+
+      <!-- Card 2: QUEUE -->
+      <rect x="420" y="64" width="380" height="150" rx="12" class="vg-box"/>
+      <rect x="420" y="64" width="380" height="34" rx="12" class="bg-blue"/>
+      <text x="436" y="86" class="vg-sec f-blue">2. QUEUE — FIFO (First In, First Out)</text>
+      <!-- Queue visual -->
+      <text x="456" y="122" text-anchor="middle" class="vg-sm f-red" font-weight="700">← dequeue</text>
+      <rect x="492" y="110" width="48" height="30" rx="4" class="bg-amber"/><text x="516" y="130" text-anchor="middle" class="vg-mono">A</text>
+      <rect x="542" y="110" width="48" height="30" rx="4" class="vg-box"/><text x="566" y="130" text-anchor="middle" class="vg-mono">B</text>
+      <rect x="592" y="110" width="48" height="30" rx="4" class="vg-box"/><text x="616" y="130" text-anchor="middle" class="vg-mono">C</text>
+      <text x="688" y="122" text-anchor="middle" class="vg-sm f-green" font-weight="700">← enqueue</text>
+      <text x="516" y="153" text-anchor="middle" class="vg-sm">front</text>
+      <text x="616" y="153" text-anchor="middle" class="vg-sm">rear</text>
+      <text x="438" y="176" class="vg-lbl">🎟️ Bank / Printer line — O(1) both ends</text>
+      <text x="438" y="195" class="vg-sm">Keywords: Waiting line, Tickets, Printer, CPU, BFS</text>
+
+      <!-- Card 3: ARRAY -->
+      <rect x="20" y="226" width="380" height="150" rx="12" class="vg-box"/>
+      <rect x="20" y="226" width="380" height="34" rx="12" class="bg-green"/>
+      <text x="36" y="248" class="vg-sec f-green">3. ARRAY — Contiguous Mailboxes</text>
+      <!-- Array cells -->
+      <rect x="44" y="278" width="52" height="30" class="vg-box"/><text x="70" y="298" text-anchor="middle" class="vg-mono">10</text>
+      <rect x="96" y="278" width="52" height="30" class="vg-box"/><text x="122" y="298" text-anchor="middle" class="vg-mono">20</text>
+      <rect x="148" y="278" width="52" height="30" class="bg-amber"/><text x="174" y="298" text-anchor="middle" class="vg-mono">30</text>
+      <rect x="200" y="278" width="52" height="30" class="vg-box"/><text x="226" y="298" text-anchor="middle" class="vg-mono">40</text>
+      <g class="vg-sm" text-anchor="middle">
+        <text x="70" y="321">[0]</text><text x="122" y="321">[1]</text>
+        <text x="174" y="321" class="f-amber" font-weight="700">[2]</text><text x="226" y="321">[3]</text>
+      </g>
+      <text x="266" y="288" class="vg-sm f-green" font-weight="700">✔ Jump A[2]: O(1)</text>
+      <text x="266" y="305" class="vg-sm f-red" font-weight="700">✘ Mid insert: O(n)</text>
+      <text x="266" y="322" class="vg-sm">Fixed size block</text>
+      <text x="36" y="346" class="vg-txt">📬 Locked side-by-side in RAM → instant address math,</text>
+      <text x="36" y="362" class="vg-sm">but squeezing a new item in shifts every item after it!</text>
+
+      <!-- Card 4: LINKED LIST -->
+      <rect x="420" y="226" width="380" height="150" rx="12" class="vg-box"/>
+      <rect x="420" y="226" width="380" height="34" rx="12" class="bg-amber"/>
+      <text x="436" y="248" class="vg-sec f-amber">4. LINKED LIST — Treasure-Hunt Clues</text>
+      <!-- Nodes with pointers -->
+      <text x="436" y="298" class="vg-sm" font-weight="700">head→</text>
+      <rect x="476" y="278" width="56" height="28" rx="5" class="vg-box"/><line x1="512" y1="278" x2="512" y2="306" class="s-muted"/><text x="494" y="297" text-anchor="middle" class="vg-mono">10</text><circle cx="522" cy="292" r="3" class="f-amber"/>
+      <path d="M 526 292 L 552 292" class="vg-arrow s-amber"/>
+      <rect x="556" y="278" width="56" height="28" rx="5" class="bg-amber"/><line x1="592" y1="278" x2="592" y2="306" class="s-amber"/><text x="574" y="297" text-anchor="middle" class="vg-mono">20</text><circle cx="602" cy="292" r="3" class="f-amber"/>
+      <path d="M 606 292 L 632 292" class="vg-arrow s-amber"/>
+      <rect x="636" y="278" width="56" height="28" rx="5" class="vg-box"/><line x1="672" y1="278" x2="672" y2="306" class="s-muted"/><text x="654" y="297" text-anchor="middle" class="vg-mono">30</text><circle cx="682" cy="292" r="3" class="f-amber"/>
+      <path d="M 686 292 L 712 292" class="vg-arrow s-amber"/>
+      <text x="734" y="297" class="vg-mono f-muted">NULL</text>
+      <text x="436" y="330" class="vg-sm f-green" font-weight="700">✔ Splice at spot: O(1) (rewire pointers) · Dynamic size</text>
+      <text x="436" y="347" class="vg-sm f-red" font-weight="700">✘ Find item k: O(n) (must walk from head) · Extra pointer RAM</text>
+      <text x="436" y="364" class="vg-sm">Doubly linked list adds a prev ← arrow to walk both ways!</text>
+
+      <!-- Bottom Banner -->
+      <rect x="20" y="388" width="780" height="32" rx="9" class="vg-banner"/>
+      <text x="410" y="409" text-anchor="middle" class="vg-txt" font-weight="700">Quick rule: Index jump → Array  |  Mid insert/delete → Linked List  |  Undo → Stack  |  Line → Queue</text>
+    </svg>
+  </figure>
+
+  <!-- VISUAL GUIDE 2: Array vs Linked List Middle Insertion -->
+  <h2>Array vs Linked List: Wait — why doesn't everyone just use Linked Lists?</h2>
+  <div class="box analogy"><span class="t">📬 Mailboxes vs 🗺️ Treasure Hunt — every superpower has a catch!</span>
+    Imagine inserting <b>25</b> between <b>20</b> and <b>30</b>. In a row of locked apartment mailboxes (<b>Array</b>), you can teleport straight to mailbox <code>#500</code> in 1 step, <i>but</i> squeezing a new box into slot #2 means moving every neighbor down the hall! In a treasure hunt (<b>Linked List</b>), once you're standing at clue #20, you just rewrite one note to point to 25 — <b>wait, what's the catch?</b> To reach clue #500, you have to walk through clues 1, 2, 3… all the way from the start!
   </div>
 
-  <h3>Queue: FIFO (First In, First Out)</h3>
-  <div class="ds"><span class="lbl">front →</span><div class="cell hl">A</div><div class="cell">B</div><div class="cell">C</div><span class="lbl" style="margin-left:8px">← rear</span></div>
-  <div class="ds-caption">enqueue at the <b>rear</b>, dequeue at the <b>front</b>. dequeue() gives <b>A</b>.</div>
-  <p><b>Think:</b> a bank or post-office line. <b>Used for:</b> printer jobs, ticket systems, CPU scheduling, breadth-first search.</p>
+  <figure class="vg">
+    <svg class="vg-svg" viewBox="0 0 820 270" role="img" aria-label="Visual comparison of inserting 25 between 20 and 30 in an Array (shifts elements right, O(n)) versus a Linked List (rewires 2 pointers, O(1) once positioned)">
+      <text x="410" y="28" text-anchor="middle" class="vg-title">INSERTING 25 IN THE MIDDLE: ARRAY vs LINKED LIST</text>
 
-  <h3>Array</h3>
-  <div class="ds"><div class="cell">10</div><div class="cell">20</div><div class="cell hl">30</div><div class="cell">40</div></div>
-  <div class="ds idx"><span>[0]</span><span>[1]</span><span>[2]</span><span>[3]</span></div>
-  <p>One <b>contiguous</b> block, <b>fixed size</b>. <code>A[2]</code> is computed directly from the index, so access is <b>O(1)</b>.</p>
+      <!-- Top row: Array -->
+      <rect x="20" y="44" width="780" height="94" rx="11" class="vg-box"/>
+      <text x="36" y="66" class="vg-sec f-red">ARRAY: Must shift every element right → O(n)</text>
+      <rect x="44" y="80" width="60" height="34" class="vg-box"/><text x="74" y="102" text-anchor="middle" class="vg-mono">10</text>
+      <rect x="104" y="80" width="60" height="34" class="vg-box"/><text x="134" y="102" text-anchor="middle" class="vg-mono">20</text>
+      <rect x="164" y="80" width="60" height="34" class="bg-amber"/><text x="194" y="102" text-anchor="middle" class="vg-mono f-amber">25!</text>
+      <rect x="224" y="80" width="60" height="34" class="bg-red"/><text x="254" y="102" text-anchor="middle" class="vg-mono f-red">30 →</text>
+      <rect x="284" y="80" width="60" height="34" class="bg-red"/><text x="314" y="102" text-anchor="middle" class="vg-mono f-red">40 →</text>
+      <rect x="344" y="80" width="60" height="34" class="bg-red"/><text x="374" y="102" text-anchor="middle" class="vg-mono f-red">50 →</text>
+      <text x="424" y="96" class="vg-txt">With 1,000 items, inserting at [2]</text>
+      <text x="424" y="114" class="vg-lbl f-red">shoves 998 items down the row!</text>
 
-  <h3>Linked list</h3>
-  <div class="ds"><span class="lbl">head</span><div class="lnode"><span>10</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>20</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>30</span><span>•</span></div><span class="arrow">→</span><div class="lnode"><span>40</span><span>NULL</span></div></div>
-  <p>Nodes are <b>scattered</b> in memory and linked by <b>pointers</b>. Each node holds data plus a next pointer (a <b>doubly</b> linked list also has a prev pointer).</p>
-  <ul>
-    <li><b>Sorted linked list:</b> keeps keys in ascending or descending order. It may contain duplicates unless the program explicitly rejects them. A new key is inserted wherever it belongs in that order.</li>
-    <li><b>Unsorted linked list:</b> no order.</li>
-  </ul>
+      <!-- Bottom row: Linked List -->
+      <rect x="20" y="150" width="780" height="106" rx="11" class="vg-box"/>
+      <text x="36" y="172" class="vg-sec f-green">LINKED LIST: Rewire 2 pointers → O(1) (once you reach 20)</text>
+      <rect x="44" y="188" width="68" height="30" rx="5" class="vg-box"/><text x="78" y="208" text-anchor="middle" class="vg-mono">10 | •</text>
+      <path d="M 112 203 L 142 203" class="vg-arrow"/>
+      <rect x="146" y="188" width="68" height="30" rx="5" class="vg-box"/><text x="180" y="208" text-anchor="middle" class="vg-mono">20 | •</text>
+      <!-- Old snipped arrow -->
+      <line x1="214" y1="203" x2="342" y2="203" class="s-red vg-dash" stroke-width="1.8"/>
+      <text x="278" y="196" text-anchor="middle" class="vg-sm f-red" font-weight="800">✘ snip</text>
+      <!-- New node 25 tucked below with green arrows -->
+      <rect x="244" y="216" width="68" height="28" rx="5" class="bg-green"/><text x="278" y="235" text-anchor="middle" class="vg-mono f-green">25 | •</text>
+      <path d="M 206 218 Q 222 230 242 230" class="vg-arrow s-green" stroke-width="2.2"/>
+      <path d="M 312 230 Q 332 230 342 212" class="vg-arrow s-green" stroke-width="2.2"/>
+      <rect x="346" y="188" width="68" height="30" rx="5" class="vg-box"/><text x="380" y="208" text-anchor="middle" class="vg-mono">30 | •</text>
+      <text x="434" y="204" class="vg-txt">No shifting! Only 2 links change.</text>
+      <text x="434" y="222" class="vg-sm f-amber" font-weight="700">⚠️ Catch: walking from head to find 20 still costs O(n)!</text>
+    </svg>
+  </figure>
 
-  <h3>Tree and graph (non-linear)</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>Array</th><th>Linked list</th></tr>
+    <tr><td><b>Memory</b></td><td>One contiguous block, <b>fixed size</b></td><td>Scattered nodes, <b>grows/shrinks dynamically</b></td></tr>
+    <tr><td><b>Access item k</b></td><td class="yes">O(1): instant index math</td><td class="no">O(n): walk from head</td></tr>
+    <tr><td><b>Insert / delete in middle</b></td><td class="no">O(n): shift elements</td><td class="yes">O(1) once at spot: rewire pointers</td></tr>
+    <tr><td><b>Extra memory</b></td><td>None</td><td>Pointer(s) per node</td></tr>
+    <tr><td><b>Best for</b></td><td>Lookup-heavy data, fixed size</td><td>Frequent insert/delete, unknown size</td></tr>
+  </table></div>
+
+  <h3>Plot twist: What when life isn't a straight line? (Tree vs Graph)</h3>
+  <p>Stacks, queues, arrays, and linked lists all line items up in a single row. Wait — how do you store a <b>folder hierarchy</b> or a <b>city road map</b>? That's where <b>non-linear</b> structures enter the story:</p>
   <div class="two">
-    <figure style="margin:0"><div class="tree" data-bin="A(B(D,E),C(-,F))"></div><figcaption><b>Tree</b>: root A, children, siblings, leaves (D, E, F). It shows a <b>hierarchy</b>.</figcaption></figure>
+    <figure style="margin:0"><div class="tree" data-bin="A(B(D,E),C(-,F))"></div><figcaption><b>Tree</b>: <b>hierarchy</b> (root A, parent → children, leaves D, E, F). Exactly <b>one</b> path between any two nodes.</figcaption></figure>
     <figure style="margin:0"><div class="tree" style="padding:14px">
       <svg viewBox="0 0 200 130" class="tree-svg" style="max-width:230px" role="img" aria-label="graph">
         <g class="edge"><line x1="40" y1="30" x2="150" y2="25" class="edge"/><line x1="40" y1="30" x2="60" y2="105" class="edge"/><line x1="150" y1="25" x2="60" y2="105" class="edge"/><line x1="150" y1="25" x2="165" y2="100" class="edge"/><line x1="60" y1="105" x2="165" y2="100" class="edge"/></g>
@@ -127,50 +203,45 @@
         <g class="node"><circle cx="150" cy="25" r="17"/><text x="150" y="30" text-anchor="middle">2</text></g>
         <g class="node"><circle cx="60" cy="105" r="17"/><text x="60" y="110" text-anchor="middle">3</text></g>
         <g class="node"><circle cx="165" cy="100" r="17"/><text x="165" y="105" text-anchor="middle">4</text></g>
-      </svg></div><figcaption><b>Graph</b>: vertices and edges in any pattern. Edges can be directed or undirected. It shows a <b>network</b>.</figcaption></figure>
+      </svg></div><figcaption><b>Graph</b>: <b>network</b> (vertices &amp; edges in any pattern — cycles allowed! Roads, maps, social friends).</figcaption></figure>
   </div>
 
-  <h2>Array vs Linked list</h2>
-  <p class="lead" style="margin-bottom:6px">This comparison is asked almost every time.</p>
+  <h2 id="pick">🎯 Exam Q1 Picker: “Which data structure fits this story?”</h2>
+  <p>Scan the exam case study for these <b>trigger keywords</b>:</p>
   <div class="tbl"><table>
-    <tr><th></th><th>Array</th><th>Linked list</th></tr>
-    <tr><td><b>Memory</b></td><td>One contiguous block, <b>fixed size</b></td><td>Separate nodes anywhere, <b>grows and shrinks</b> at runtime</td></tr>
-    <tr><td><b>Access item k</b></td><td class="yes">O(1): jump straight to the index</td><td class="no">O(n): walk from the head</td></tr>
-    <tr><td><b>Insert or delete in the middle</b></td><td class="no">O(n): shift elements</td><td class="yes">O(1) once you are at the spot: change pointers</td></tr>
-    <tr><td><b>Extra memory</b></td><td>None</td><td>A pointer per node</td></tr>
-    <tr><td><b>Best for</b></td><td>Lookup-heavy data, fixed size</td><td>Frequent insert and delete, unknown size</td></tr>
+    <tr><th>Trigger keyword in the story</th><th>Pick</th><th>One-line justification</th></tr>
+    <tr><td>undo / redo, history, “go back”, newest first</td><td><b>Stack</b> (2 stacks for undo+redo)</td><td>Last action is first undone (LIFO), push/pop O(1)</td></tr>
+    <tr><td>waiting line, first come first served, printer, tickets</td><td><b>Queue</b></td><td>Earliest arrival served first (FIFO), enqueue/dequeue O(1)</td></tr>
+    <tr><td>records <b>added, deleted, reordered often</b>, unknown size, prev/next</td><td><b>(Doubly) linked list</b></td><td>Grows dynamically; pointer rewire is O(1) at position</td></tr>
+    <tr><td>fixed number of items, instant lookup by position/slot</td><td><b>Array</b></td><td>Contiguous block gives O(1) access by index</td></tr>
+    <tr><td>hierarchy: folders, org chart, menus, fast sorted search</td><td><b>Tree / BST</b></td><td>Parent-child hierarchy; O(log n) search when balanced</td></tr>
+    <tr><td>network: roads, flight routes, friends, dependencies</td><td><b>Graph</b></td><td>Any vertex can connect to any other (cycles allowed)</td></tr>
   </table></div>
 
-  <h2 id="pick">🎯 Picker: “Which data structure fits this story?”</h2>
-  <div class="box ok"><span class="t">Why do arrays and linked lists have different costs?</span>An array stores items side by side, so its address can be calculated from its index. To insert in the middle, later items must move. A linked list connects separate nodes: changing links is quick <b>once you have found the spot</b>, but finding it may require walking through the list.</div>
-  <p>Find the <b>keyword</b> in the story and match it to a structure.</p>
-  <div class="tbl"><table>
-    <tr><th>Keyword in the story</th><th>Pick</th><th>Why (one line)</th></tr>
-    <tr><td>undo / redo, history, “go back”, most recent first</td><td><b>Stack</b> (two stacks for undo plus redo)</td><td>The last action is the first one undone (LIFO)</td></tr>
-    <tr><td>waiting line, first come first served, printer jobs, tickets</td><td><b>Queue</b></td><td>The first request is served first (FIFO)</td></tr>
-    <tr><td>records often <b>added, deleted and updated</b>, size changes, move forward and back</td><td><b>(Doubly) linked list</b></td><td>Insert and delete only change pointers, and it grows dynamically</td></tr>
-    <tr><td>fixed number of items, fast lookup by position</td><td><b>Array</b></td><td>O(1) access by index</td></tr>
-    <tr><td>hierarchy: folders, org chart, menus, fast sorted search</td><td><b>Tree / BST</b></td><td>Parent and child relationships, O(log n) search when balanced</td></tr>
-    <tr><td>network: roads, maps, friends, routes</td><td><b>Graph</b></td><td>Any item can connect to any other</td></tr>
-  </table></div>
-
-  <div class="box exam"><span class="t">🎯 How to write a full-mark Q1 answer (5 marks)</span>
+  <div class="box exam"><span class="t">🎯 Full-mark Q1 answer blueprint (5 marks)</span>
     <ol style="margin:0">
-      <li><b>Name</b> the data structure.</li>
-      <li><b>Why</b> it fits: quote the story’s keyword (“undo”, “add and delete often”, and so on).</li>
-      <li><b>How</b> it works in this story: what one node or element stores, and what each operation does.</li>
-      <li><b>Efficiency</b>: give the Big-O of the key operation, for example push and pop are O(1).</li>
-      <li>A tiny <b>drawing</b> helps: boxes and arrows.</li>
+      <li><b>Name</b> the exact data structure (e.g. Doubly Linked List).</li>
+      <li><b>Quote the story's keyword</b> (“frequently add/remove”, “undo”, etc.).</li>
+      <li><b>Describe one node/slot</b> and what each key operation does.</li>
+      <li><b>State the Big-O</b> of the key operation (e.g., push/pop O(1)).</li>
+      <li>Sketch a <b>tiny box-and-arrow drawing</b>!</li>
     </ol>
   </div>
 
+  <details class="study-optional"><summary>More detail: algorithm characteristics, 6 operations &amp; data structure family tree</summary><div class="body">
+    <div class="two">
+      <div class="panel"><h4>5 Algorithm Characteristics</h4><ol style="margin:0"><li><b>Finite</b> (must terminate)</li><li><b>Clear / Definite</b> (unambiguous)</li><li>Has <b>input</b></li><li>Has <b>output</b></li><li><b>Effective</b> (each step doable)</li></ol></div>
+      <div class="panel"><h4>3 Control Structures</h4><ol style="margin:0"><li><b>Sequence</b> (step by step)</li><li><b>Selection</b> (if / else)</li><li><b>Repetition</b> (loops)</li></ol><p>Modular programs are easier to build, debug, read, modify, and reuse.</p></div>
+    </div>
+    <p><b>6 standard operations:</b> Traverse · Search · Insert · Delete · Sort · Merge.</p>
+    <p><b>Family tree:</b> Atomic (<code>bool, char, int, float, double, enum</code>) → Structured (Array, <code>struct</code>) → Linear restricted (Stack, Queue) / unrestricted (Array, Sorted &amp; Unsorted Linked List) → Non-linear (Tree, Graph).</p>
+  </div></details>
+
   <h2 id="quick-check">Quick check</h2>
-  <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You may first need to find the spot.</span> Walking through n nodes costs O(n); changing the links after you reach it costs O(1).</p></div></details>
-  <details><summary>A music app lets users “Play next”, remove songs and reorder while playing. Array or linked list?</summary><div class="body">
-    <p><span class="ans">A doubly linked list fits this use case.</span> Inserting at index 3 of a 1,000-song array shifts 997 items, which takes O(n) time. Once you have found the right song in a linked list, you can insert or remove it by changing a few links in O(1) time. Finding that song may still take O(n) time. Playback can follow the next and previous links.</p></div></details>
-  <details><summary>Browser back and forward buttons. Which structure?</summary><div class="body">
-    <p><span class="ans">Two stacks</span> (back stack and forward stack), or a <b>doubly linked list</b> with a <code>current</code> pointer. Back means <code>current = current.prev</code> and forward means <code>current = current.next</code>, both O(1). Visiting a new page drops the forward part.</p></div></details>
-  <details><summary>What does LIFO stand for, and which structure uses it?</summary><div class="body"><p><span class="ans">Last In, First Out: a stack.</span> A queue is FIFO.</p></div></details>
+  <details><summary>Why can inserting into a linked list still take O(n) overall?</summary><div class="body"><p><span class="ans">You have to walk from head to find the spot first (O(n)).</span> Rewiring the pointers once you arrive is O(1).</p></div></details>
+  <details><summary>A music app supports “Play next”, remove song, and reorder while playing. Array or linked list?</summary><div class="body"><p><span class="ans">Doubly linked list.</span> Inserting near the start of a 1,000-song array shifts ~997 items (O(n)). A doubly linked list rewires links in O(1) at the spot and moves prev/next cleanly.</p></div></details>
+  <details><summary>Browser Back and Forward buttons — which structure?</summary><div class="body"><p><span class="ans">Two stacks</span> (back stack + forward stack), or a <b>doubly linked list</b> with a <code>current</code> pointer (<code>current = current.prev / next</code> in O(1)).</p></div></details>
+  <details><summary>What does LIFO stand for, and which structure uses it?</summary><div class="body"><p><span class="ans">Last In, First Out → Stack.</span> (Queue is FIFO.)</p></div></details>
 
   <div class="pager"><a href="index.html"><small>← Back</small>Course home</a><a class="next" href="complexity.html"><small>Next →</small>2 · Complexity Analysis</a></div>
 </main>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Bank · Advanced Data Structures</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="study.css">
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/trees.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in"><nav class="crumbs"><a href="../../../index.html">Notes</a> / <a href="index.html">Adv. Data Structures</a> / <b>Practice Bank</b></nav><button class="theme-btn" type="button">☾ Dark</button></div>
+  <nav class="topics"><a href="index.html">Home</a><a href="basic-ds.html">1 · Basic DS</a><a href="complexity.html">2 · Complexity</a><a href="np.html">3 · P &amp; NP</a><a href="tree-basics.html">4 · Tree basics</a><a href="bst.html">5 · BST</a><a href="avl.html">6 · AVL</a><a href="splay.html">7 · Splay</a><a href="btree.html">8 · B-Tree</a><a href="past-year.html">📝 Past year</a><a href="practice-bank.html">🎯 Practice</a><a href="cheatsheet.html">⚡ Cheat sheet</a></nav>
+</header>
+
+<main>
+  <h1>🎯 Exam Practice Bank (Expected → Unexpected)</h1>
+  <p class="lead">24 exam-style questions built on the exact MECS1023 4-question blueprint — graded from core look-alikes to sneaky twists and boss curveballs so nothing surprises you in the midsem.</p>
+
+  <div class="box exam"><span class="t">🧭 How to drill smart</span>
+    <ul style="margin:0">
+      <li><span class="diff easy">🟢 Expected</span> — Mirrors the past-year paper closely. Lock these in for guaranteed marks.</li>
+      <li><span class="diff med">🟡 Twist</span> — Same exam format with one sneaky exam-day variation (un-reset counters, BF=0 delete, search-not-found splay, amortized tables).</li>
+      <li><span class="diff hard">🔴 Unexpected</span> — Tough curveballs pulled straight from lecture slides &amp; tutorials (formal <code>c, N</code> proofs, cascading AVL/B-Tree fixes, P/NP reduction traps, <code>multipop</code> amortized, reverse <code>m^(h+1)−1</code>).</li>
+    </ul>
+  </div>
+
+  <div class="filter-bar" role="region" aria-label="Filter questions by difficulty">
+    <span class="f-lbl">Filter:</span>
+    <button class="f-btn on" type="button" data-filter="all">All (24)</button>
+    <button class="f-btn" type="button" data-filter="easy">🟢 Expected (8)</button>
+    <button class="f-btn" type="button" data-filter="med">🟡 Twist (8)</button>
+    <button class="f-btn" type="button" data-filter="hard">🔴 Unexpected (8)</button>
+    <span class="bank-count" id="bank-count">Showing 24 questions</span>
+  </div>
+
+  <!-- ====================================================================== -->
+  <h2 id="q1">Question 1 Pattern · Basic Data Structures</h2>
+  <p class="small">Exam blueprint: case study → pick structure + justify (5 marks each), Array vs Linked List comparison &amp; applications.</p>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q1.1</b> A clinic deploys an e-queue kiosk where patients take a ticket and are called strictly in arrival order. Identify the best data structure and justify.</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">Queue (FIFO — First In, First Out).</span></p>
+    <ul>
+      <li><b>Keyword match:</b> “strictly in arrival order” / waiting line.</li>
+      <li><b>How it works:</b> Each patient ticket (queue number, name, room) is <b>enqueued</b> at the <code>rear</code> when they register and <b>dequeued</b> from the <code>front</code> when the doctor calls the next patient.</li>
+      <li><b>Efficiency:</b> Both <code>enqueue</code> and <code>dequeue</code> take <b>O(1)</b> time (using front &amp; rear pointers).</li>
+      <li><b>Diagram:</b> <code>front → [P101] [P102] [P103] ← rear</code> (dequeue serves P101 first).</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q1.2</b> A code editor highlights mismatched brackets like <code>({[ ]})</code> and tracks nested function calls. Which data structure fits, and how does it work?</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">Stack (LIFO — Last In, First Out).</span></p>
+    <ul>
+      <li><b>Keyword match:</b> most recently opened bracket must be closed first (“nested” / LIFO).</li>
+      <li><b>How it works:</b> Scan left-to-right. <b>Push</b> every opening bracket <code>( { [</code> onto the stack. When a closing bracket arrives, <b>pop</b> the top item and check if they match. At the end, the stack must be empty.</li>
+      <li><b>Efficiency:</b> Each <code>push</code> and <code>pop</code> takes <b>O(1)</b> time → whole scan of n characters is <b>O(n)</b>.</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q1.3</b> Compare two features in an online game: (i) a fixed Top-100 leaderboard looked up directly by rank <code>#k</code>, and (ii) a live tournament waitlist with constant mid-list dropouts and priority insertions. Pick a structure for each and contrast them.</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">(i) Top-100 Leaderboard → Array · (ii) Live Waitlist → Doubly Linked List.</span></p>
+    <ul>
+      <li><b>Leaderboard (Array):</b> Fixed size (100 slots) and lookup-heavy by position → contiguous memory gives <b>O(1) random access</b> via <code>board[k−1]</code> with zero pointer overhead.</li>
+      <li><b>Waitlist (Doubly Linked List):</b> Dynamic size with frequent mid-list removals/insertions → removing a dropout or splicing a priority player at a known node only rewires <code>prev</code>/<code>next</code> pointers in <b>O(1)</b> instead of shifting up to n players in an array (<b>O(n)</b>).</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q1.4</b> A photo gallery lets users swipe next/previous continuously, delete the current photo, and wrap from the last photo straight back to the first. Which data structure fits best?</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">Circular Doubly Linked List</span> (accepts Doubly Linked List with wrap-around explanation).</p>
+    <ul>
+      <li>Each photo is a node storing image metadata + <code>prev</code> and <code>next</code> pointers, plus a <code>current</code> pointer to the photo on screen.</li>
+      <li>Swipe right = <code>current = current.next</code> (<b>O(1)</b>); swipe left = <code>current = current.prev</code> (<b>O(1)</b>).</li>
+      <li>Deleting the current photo connects <code>current.prev.next = current.next</code> and <code>current.next.prev = current.prev</code> in <b>O(1)</b> with zero shifting. Linking the last node's <code>next</code> to the first node gives seamless wrap-around.</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q1.5</b> A logistics startup wants to store (i) its company reporting hierarchy (CEO → Managers → Staff) and (ii) its city delivery road network with multiple alternate routes. Explain why linear lists fail and name the right structure for each.</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">(i) Company hierarchy → Tree · (ii) Road network → Graph (both non-linear).</span></p>
+    <ul>
+      <li><b>Why linear lists fail:</b> Arrays and linked lists force items into a single 1-to-1 chain, so they cannot naturally represent 1-to-many branches or many-to-many intersections.</li>
+      <li><b>Tree (Hierarchy):</b> One root (CEO), parent-child reporting lines, <b>no cycles</b>, and <b>exactly one path</b> between any two employees.</li>
+      <li><b>Graph (Road network):</b> Vertices = intersections/customers, weighted edges = roads/distances; allows <b>cycles and multiple alternate paths</b> between two cities.</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q1.6</b> Trap check: “Inserting an element into a linked list is ALWAYS faster than inserting into an array.” Evaluate this statement with Big-O justification.</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><span class="ans">FALSE — it depends on WHERE you insert and whether you already hold a pointer to that position!</span></p>
+    <ul>
+      <li><b>Inserting at the end of an array (with free space):</b> <code>A[size++] = x</code> takes <b>O(1)</b>! In a singly linked list without a tail pointer, walking to the end takes <b>O(n)</b>.</li>
+      <li><b>Inserting at index <code>k</code> (middle):</b> An array shifts elements → <b>O(n)</b>. A linked list rewires pointers in <b>O(1)</b> <i>only after reaching position k</i> — walking from <code>head</code> to find slot <code>k</code> still takes <b>O(n)</b>!</li>
+      <li><b>When linked list truly wins:</b> Inserting/deleting at the <b>head</b> (O(1) vs O(n) shift), or right beside a <b>known pointer</b> (like <code>current</code> in a playlist/editor).</li>
+    </ul>
+  </div></details>
+
+  <!-- ====================================================================== -->
+  <h2 id="q2">Question 2 Pattern · Complexity, Proofs, Amortized &amp; P/NP</h2>
+  <p class="small">Exam blueprint: Big-O ordering, line-by-line step tables, best/average/worst, Ω &amp; Θ proofs, Amortized analysis, and possible P/NP questions.</p>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q2.1</b> Find the Big-O of each expression and order from <b>smallest to largest</b>: (i) <code>20 + 8n + 3 log₂n</code> · (ii) <code>4n² − 4n² + 6n log n + 15</code> · (iii) <code>9 + 5 log₃n + 2 log₂n</code> · (iv) <code>3n³ + 100n² + 2ⁿ</code></span> <span class="marks">3 marks</span></summary><div class="body">
+    <div class="tbl"><table>
+      <tr><th>Expr</th><th>Simplified</th><th>Big-O</th></tr>
+      <tr><td>i</td><td>8n dominates log₂n and 20</td><td><b>O(n)</b></td></tr>
+      <tr><td>ii</td><td><code>4n² − 4n² = 0</code> cancels! 6n log n survives</td><td><b>O(n log n)</b></td></tr>
+      <tr><td>iii</td><td>log₃n and log₂n differ only by a constant factor</td><td><b>O(log n)</b></td></tr>
+      <tr><td>iv</td><td>Exponential 2ⁿ beats every polynomial</td><td><b>O(2ⁿ)</b></td></tr>
+    </table></div>
+    <p>Smallest → Largest: <span class="ans">iii &lt; i &lt; ii &lt; iv</span> (always double-check whether the exam asks smallest→largest or largest→smallest!).</p>
+  </div></details>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q2.2</b> Count steps line-by-line and find Big-O for the inclusive triangular loop (<code>j &lt;= i</code>).</span> <span class="marks">5 + 1 marks</span></summary><div class="body">
+<pre><code>1  int sum = 0;
+2  for (i = 1; i &lt;= n; i++) {
+3    for (j = 1; j &lt;= i; j++) {
+4      sum = sum + j;
+5    }
+6  }</code></pre>
+    <div class="tbl"><table>
+      <tr><th>Line</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr>
+      <tr><td>Steps</td><td class="c">1</td><td class="c">n</td><td class="c">n(n+1)/2</td><td class="c">n(n+1)/2</td><td class="c">0</td><td class="c">0</td></tr>
+    </table></div>
+    <p>Inner loop runs <code>1 + 2 + … + n = n(n+1)/2</code> times. Total = <code>1 + n + n(n+1) = n² + 2n + 1</code> → <span class="ans">O(n²)</span>.</p>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q2.3</b> Count steps line-by-line and find Big-O for this sneaky loop (watch <code>j</code> carefully!).</span> <span class="marks">5 + 1 marks</span></summary><div class="body">
+<pre><code>1  int i = 1, j = 1, c = 0;
+2  for (i = 1; i &lt;= n; i = i * 2) {
+3    while (j &lt;= n) {
+4      c++;
+5      j++;
+6    }
+7  }</code></pre>
+    <div class="tbl"><table>
+      <tr><th>Line</th><th>Steps</th><th>Why</th></tr>
+      <tr><td>1</td><td>1</td><td>declaration</td></tr>
+      <tr><td>2</td><td>⌊log₂n⌋ + 1</td><td>i = 1, 2, 4, …, ≤ n</td></tr>
+      <tr><td>3, 4, 5</td><td>n each</td><td><b>Trap!</b> <code>j = 1</code> is NOT reset inside the for-loop! On i = 1, j runs 1..n (n times). On every later pass, j is already n+1 so the while body runs <b>0 times</b>!</td></tr>
+      <tr><td>6, 7</td><td>0</td><td>braces</td></tr>
+      <tr class="total"><td>Total</td><td colspan="2"><code>3n + ⌊log₂n⌋ + 2</code> → <span class="ans">O(n)</span> (NOT O(n log n)!)</td></tr>
+    </table></div>
+    <p class="small">If line <code>j = 1;</code> were moved <i>inside</i> the <code>for</code> loop, then it would become <b>O(n log n)</b>.</p>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q2.4</b> Amortized Analysis: A cloud server costs <b>$40</b> most months, <b>$100</b> in Mar/Jun/Sep, and <b>$220</b> in Dec. Find the worst-case bound vs amortized bound for n months using Aggregate, Accounting, and Potential methods (Sahni Eq. 1.10 &amp; 1.11). Would charging $65/month be valid?</span> <span class="marks">6 marks</span></summary><div class="body">
+    <ul>
+      <li><b>Worst-case naive bound:</b> max month is $220 → <b>$220n</b> (too loose!).</li>
+      <li><b>Aggregate method:</b> 1 year = <code>8×40 + 3×100 + 220 = $840</code> → <code>$840 ÷ 12 = $70/month</code> → <span class="ans">$70n</span>.</li>
+      <li><b>Accounting method:</b> Charge <b>$70/month</b>. Savings <code>P(n)</code> across months 1..12: <code>30, 60, 30, 60, 90, 60, 90, 120, 90, 120, 150, 0</code>. Never drops below 0 ✔.</li>
+      <li><b>Potential method (Eq. 1.10 &amp; 1.11):</b> Using <code>P(0) = 0</code>, e.g. Month 12: <code>amort(12) = actual(12) + P(12) − P(11) = 220 + (0 − 150) = 70</code>, and <code>P(n) − P(0) ≥ 0</code> for all n ✔.</li>
+      <li><b>Is $65/month valid?</b> <span class="ans">No!</span> By month 12 you paid <code>12 × 65 = $780 &lt; $840</code> (<code>P(12) = −60 &lt; 0</code>, breaks Eq. 1.11!).</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q2.5</b> Formal Asymptotic Proof: (i) Prove <code>f(n) = 5n² + 3n + 4</code> is <code>Θ(n²)</code> by giving explicit constants <code>c₁, c₂, N</code>. (ii) Prove <code>n² / lg n</code> is <code>O(n²)</code> but NOT <code>Θ(n²)</code>.</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p><b>(i) Prove Θ(n²):</b></p>
+    <ul>
+      <li><b>Ceiling O(n²):</b> For all <code>n ≥ 1</code>, <code>3n ≤ 3n²</code> and <code>4 ≤ 4n²</code>, so <code>5n² + 3n + 4 ≤ 5n² + 3n² + 4n² = 12n²</code>. Pick <b>c₂ = 12, N = 1</b> ✔.</li>
+      <li><b>Floor Ω(n²):</b> For all <code>n ≥ 1</code>, <code>5n² + 3n + 4 ≥ 5n²</code>. Pick <b>c₁ = 5, N = 1</b> ✔.</li>
+      <li>Combining: <code>5n² ≤ 5n² + 3n + 4 ≤ 12n²</code> for all <code>n ≥ 1</code> → <span class="ans">Θ(n²)</span>. ∎</li>
+    </ul>
+    <p><b>(ii) n² / lg n:</b></p>
+    <ul>
+      <li><b>O(n²):</b> For <code>n ≥ 2</code>, <code>lg n ≥ 1</code> ⇒ <code>n² / lg n ≤ 1·n²</code> (<b>c = 1, N = 2</b>) ✔.</li>
+      <li><b>Not Ω(n²) (hence not Θ(n²)):</b> Assume <code>n² / lg n ≥ c·n²</code> for some <code>c &gt; 0</code> and all <code>n ≥ N</code>. Divide by <code>n²</code>: <code>1 / lg n ≥ c</code> ⇒ <code>lg n ≤ 1/c</code> ⇒ <code>n ≤ 2^(1/c)</code> — an expiration date! Fails for every <code>n &gt; 2^(1/c)</code>. Contradiction! ∎</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q2.6</b> Amortized Curveball: A stack supports <code>PUSH(x)</code> (cost 1), <code>POP()</code> (cost 1), and <code>MULTIPOP(k)</code> (pops up to k items, cost ≤ k). A single <code>MULTIPOP</code> costs O(n). Prove that any sequence of n operations costs <b>O(1) amortized</b> per op!</span> <span class="marks">5 marks</span></summary><div class="body">
+    <p><b>Aggregate method:</b> Every item popped (by <code>POP</code> or <code>MULTIPOP</code>) must have been pushed earlier. Across n operations there are at most n pushes, so at most n pops total! Total cost ≤ <code>n + n = 2n</code> → <code>2n / n = 2</code> → <span class="ans">O(1) amortized</span>.</p>
+    <p><b>Accounting method:</b> Charge <b>2 coins</b> for <code>PUSH</code> (1 pays for pushing, 1 coin stays saved on the item) and <b>0 coins</b> for <code>POP</code>/<code>MULTIPOP</code> (each popped item pays for itself with its saved coin). Credit bank = stack size ≥ 0 always ✔.</p>
+    <p><b>Potential method:</b> Set <code>Φ(S) = number of items on stack</code> (<code>Φ(0) = 0, Φ(n) ≥ 0</code>). PUSH: <code>1 + (+1) = 2</code> · POP: <code>1 + (−1) = 0</code> · MULTIPOP(k): <code>k + (−k) = 0</code> → every op is O(1) amortized ✔.</p>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q2.7</b> P, NP &amp; Reducibility: (i) Differentiate P, NP, NP-hard, and NP-complete with one example each. (ii) To prove problem X is NP-complete, a student reduces <code>X ≤ₚ SAT</code>. Did they prove X is NP-complete? Explain.</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p><b>(i) Classes:</b> <b>P</b> = solvable in polynomial time (sorting/search). <b>NP</b> = YES-certificate verifiable in polynomial time (Sudoku, TSP-decision). <b>NP-hard</b> = every NP problem reduces to it in poly time (TSP-optimisation, Halting Problem). <b>NP-complete</b> = both in NP AND NP-hard (SAT, Hamiltonian Cycle, TSP-decision).</p>
+    <p><b>(ii) Did <code>X ≤ₚ SAT</code> work?</b> <span class="ans">NO — the reduction arrow is backwards!</span></p>
+    <ul>
+      <li>Reducing <code>X ≤ₚ SAT</code> only shows SAT is at least as hard as X — which tells us nothing about how hard X is (even a trivial O(1) problem can be translated into SAT!).</li>
+      <li><b>Correct 2 steps to prove X is NP-complete:</b> (1) show <b>X ∈ NP</b> (fast verifier), and (2) reduce a <b>known NP-complete problem TO X</b> (<code>SAT ≤ₚ X</code>).</li>
+    </ul>
+  </div></details>
+
+  <!-- ====================================================================== -->
+  <h2 id="q3">Question 3 Pattern · Tree Basics, BST &amp; AVL</h2>
+  <p class="small">Exam blueprint: BST imbalance, traversals/reconstruction, AVL vs Splay, AVL insert/delete with rotations (leaf height = 1, successor rule).</p>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q3.1</b> Insert <code>40, 20, 60, 10, 30, 50, 70, 55</code> into an empty BST. Write its Inorder and Postorder traversals, then delete <b>40</b> using the inorder successor.</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p><b>Inorder (sorted):</b> <code>10 20 30 40 50 55 60 70</code> · <b>Postorder:</b> <code>10 30 20 55 50 70 60 40</code>.</p>
+    <p><b>Delete 40:</b> 40 has two children. Go right once (60), then leftmost → successor is <b>50</b>! Copy 50 into 40's seat, and 50's right child <b>55</b> moves up under 60:</p>
+    <div data-player data-type="bst" data-pre="insert 40 20 60 10 30 50 70 55" data-ops="delete 40"></div>
+  </div></details>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q3.2</b> Insert <code>50, 20, 70, 10, 30, 25</code> into an empty AVL tree. Show the balance factors before and after any rotation, and name the case.</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p>Inserting <code>50, 20, 70, 10, 30</code> stays balanced. Inserting <b>25</b> makes root <code>50</code> have <code>BF = 3 − 1 = +2</code> along the bent path <code>50 → 20 (L) → 30 (R)</code> → <span class="ans">LR double rotation</span> (left-rotate at 20, then right-rotate at 50 → <b>30</b> becomes the new root!).</p>
+    <div data-player data-type="avl" data-ops="insert 50 20 70 10 30 25"></div>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q3.3</b> A binary tree has Preorder <code>M K D P R T W</code> and Inorder <code>D K P M T R W</code>. Reconstruct and draw the exact tree, then give its Postorder traversal.</span> <span class="marks">6 marks</span></summary><div class="body">
+    <ol>
+      <li>First item of Preorder is <b>M</b> → root!</li>
+      <li>In Inorder, <code>D K P</code> sits left of M, and <code>T R W</code> sits right of M.</li>
+      <li>Left subtree: Pre <code>K D P</code>, In <code>D K P</code> → root <b>K</b>, left <b>D</b>, right <b>P</b>.</li>
+      <li>Right subtree: Pre <code>R T W</code>, In <code>T R W</code> → root <b>R</b>, left <b>T</b>, right <b>W</b>.</li>
+    </ol>
+    <div class="tree" data-bin="M(K(D,P),R(T,W))"></div>
+    <p><b>Postorder (L, R, N):</b> <span class="ans">D P K T W R M</span>.</p>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q3.4</b> Delete-only AVL Twist (BF = 0 heavy child): Starting from the AVL tree <code>40(20(10, 30), 60)</code>, delete <b>60</b> and rebalance. Notice where key 30 moves!</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p>Removing 60 leaves root <code>40</code> with <code>BF = 2 − 0 = +2</code>, and its heavy left child <code>20</code> has <b>BF = 0</b>! Rule: use a <span class="ans">single right rotation at 40</span>. Key <b>20</b> becomes root, 40 drops right, and <b>30 hops from 20's right to 40's left</b>!</p>
+    <div data-player data-type="avl" data-init="40(20(10,30),60)" data-ops="delete 60"></div>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q3.5</b> AVL Boss (Cascading Multi-Rotation Delete + Fibonacci Bound): (i) Starting from the 12-node AVL tree <code>50(20(10, 30(25, -)), 80(60(55, -), 90(85, 95(92, -))))</code>, delete <b>10</b> and show EVERY rotation on the way up to the root! (ii) Using <code>S_H = F_{H+3} − 1</code> (height H in edges), verify the minimum nodes for H = 4.</span> <span class="marks">7 marks</span></summary><div class="body">
+    <p><b>(i) Cascading deletion:</b> Deleting 10 triggers <b>TWO separate repairs</b>! First, node <code>20</code> hits BF = −2 → <b>RL double rotation</b> (<code>25</code> rises, height shrinks from 3 → 2). Climbing up to root <code>50</code>, its BF now hits <code>2 − 4 = −2</code> → <b>RR single left rotation at 50</b> (<code>80</code> becomes the new root and <code>60(55,-)</code> hops across to 50's right!):</p>
+    <div data-player data-type="avl" data-init="50(20(10,30(25,-)),80(60(55,-),90(85,95(92,-))))" data-ops="delete 10"></div>
+    <p><b>(ii) Fibonacci minimum nodes:</b> With <code>F₁=1, F₂=1, F₃=2, F₄=3, F₅=5, F₆=8, F₇=13</code>: <code>S₄ = F₇ − 1 = 13 − 1 =</code> <span class="ans">12 nodes</span> — literally the exact 12-node starting tree above!</p>
+  </div></details>
+
+  <!-- ====================================================================== -->
+  <h2 id="q4">Question 4 Pattern · Splay Tree &amp; B-Tree</h2>
+  <p class="small">Exam blueprint: Splay insert/search/delete (zig, zig-zig, zig-zag), B-Tree build/delete (Order 3, 5, 7), and <code>m^(h+1) − 1</code> calculations.</p>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q4.1</b> Starting from Splay tree <code>F(D(B, E), H(G, J(I, -)))</code>, answer each independently from the starting tree: (i) Insert <b>C</b>, (ii) Search <b>B</b>, (iii) Delete <b>H</b>.</span> <span class="marks">9 marks</span></summary><div class="body">
+    <div class="tree" data-bin="F(D(B,E),H(G,J(I,-)))"></div>
+    <p class="player-title">(i) Insert C (right child of B) → Zig-Zag (D, B, C) then Zig (F, C):</p>
+    <div data-player data-type="splay" data-init="F(D(B,E),H(G,J(I,-)))" data-ops="insert C"></div>
+    <p class="player-title">(ii) Search B → straight path F → D → B → Zig-Zig (rotate F FIRST, then D!):</p>
+    <div data-player data-type="splay" data-init="F(D(B,E),H(G,J(I,-)))" data-ops="search B"></div>
+    <p class="player-title">(iii) Delete H (2 children → successor I replaces H, then splay I's old parent J up to root):</p>
+    <div data-player data-type="splay" data-init="F(D(B,E),H(G,J(I,-)))" data-ops="delete H"></div>
+  </div></details>
+
+  <details class="q" data-diff="easy"><summary><span class="diff easy">Expected</span> <span><b>Q4.2</b> Insert <code>10, 20, 30, 40, 50, 60, 70, 80, 90, 100</code> into an empty (i) <b>Order-3</b> B-tree and (ii) <b>Order-5</b> B-tree. Compare their final heights.</span> <span class="marks">8 marks</span></summary><div class="body">
+    <p class="player-title">(i) Order-3 B-tree (split at 3 keys → final height = 2 edges / 3 levels):</p>
+    <div data-player data-type="btree" data-order="3" data-ops="insert 10 20 30 40 50 60 70 80 90 100"></div>
+    <p class="player-title">(ii) Order-5 B-tree (split at 5 keys → final height = 1 edge / 2 levels!):</p>
+    <div data-player data-type="btree" data-order="5" data-ops="insert 10 20 30 40 50 60 70 80 90 100"></div>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q4.3</b> Splay Twist — Search NOT Found! Starting from <code>50(30(10, 40), 70(60, 80))</code>, search for <b>35</b> (which is NOT in the tree!). What gets splayed, and what is the final tree?</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p>Path: <code>35 &lt; 50 (left) → 35 &gt; 30 (right) → 35 &lt; 40 (left = NULL)</code>. Rule: <b>when not found, splay the LAST node visited (<code>40</code>)!</b> Path <code>50 → 30 → 40</code> bends → <span class="ans">Zig-Zag</span> (rotate 30, then 50) → <b>40 becomes the root</b>!</p>
+    <div data-player data-type="splay" data-init="50(30(10,40),70(60,80))" data-ops="search 35"></div>
+  </div></details>
+
+  <details class="q" data-diff="med"><summary><span class="diff med">Twist</span> <span><b>Q4.4</b> B-Tree Order-5 Deletion Mix: Starting from <code>[30 60]([10 20 25], [35 45], [70 80 90])</code>, sequentially delete <b>30</b> and then <b>35</b>. Show the swap and borrow!</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p><b>Delete 30 (internal):</b> Replace with leaf predecessor <code>25</code> (its leaf <code>[10 20 25]</code> has a spare key → stays <code>[10 20]</code> ✔). <b>Delete 35:</b> <code>[45]</code> has only 1 key (&lt; min 2 → underflow!). Right sibling <code>[70 80 90]</code> has a spare → <b>Borrow through parent</b>: <code>60</code> slides down into <code>[45 60]</code>, and <code>70</code> climbs up into parent <code>[25 70]</code>!</p>
+    <div data-player data-type="btree" data-order="5" data-init="[30 60]([10 20 25],[35 45],[70 80 90])" data-ops="delete 30 35"></div>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q4.5</b> B-Tree Reverse Formula &amp; Order-7 Twist: (i) For an <b>Order-7</b> B-tree, give max keys, min non-root keys, and max keys at height h = 2 (edges). (ii) <b>Reverse:</b> What is the <b>minimum height h</b> (in edges) of an <b>Order-5</b> B-tree that can store <b>1,000 keys</b>?</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p><b>(i) Order 7 (m = 7):</b> Max keys = <code>7 − 1 = 6</code> · Min non-root keys = <code>⌈7/2⌉ − 1 = 4 − 1 = 3</code> · Max keys at h = 2: <code>7^(2+1) − 1 = 7³ − 1 =</code> <span class="ans">342 keys</span>.</p>
+    <p><b>(ii) Minimum height for 1,000 keys in Order 5:</b> Need <code>5^(h+1) − 1 ≥ 1,000</code>:</p>
+    <ul>
+      <li><code>h = 2</code>: <code>5³ − 1 = 124 &lt; 1,000</code> ✘</li>
+      <li><code>h = 3</code>: <code>5⁴ − 1 = 624 &lt; 1,000</code> ✘</li>
+      <li><code>h = 4</code>: <code>5⁵ − 1 = 3,124 ≥ 1,000</code> ✔ → Minimum height is <span class="ans">h = 4 edges</span> (5 levels)!</li>
+    </ul>
+  </div></details>
+
+  <details class="q" data-diff="hard"><summary><span class="diff hard">Unexpected</span> <span><b>Q4.6</b> B-Tree Boss — Cascading Merge That Shrinks the Root! Build an Order-3 B-tree from <code>10, 20, 30, 40, 50, 60, 70</code>, then delete <b>70</b> and <b>60</b>. Watch the tree shrink by a full level!</span> <span class="marks">6 marks</span></summary><div class="body">
+    <p>After inserting 10..70, the Order-3 tree has 3 levels with root <code>[40]</code>. Deleting 70 and 60 empties the right branch with no spare siblings, triggering a <b>cascading merge</b> that pulls root <code>[40]</code> down and <b>reduces the tree from 3 levels to 2 levels</b>!</p>
+    <div data-player data-type="btree" data-order="3" data-pre="insert 10 20 30 40 50 60 70" data-ops="delete 70 60"></div>
+  </div></details>
+
+  <div class="pager"><a href="past-year.html"><small>← Previous</small>📝 Past-year paper</a><a class="next" href="cheatsheet.html"><small>Next →</small>⚡ Cheat sheet</a></div>
+</main>
+<footer>Personal study notes · MECS1023</footer>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.f-btn');
+  var qs = document.querySelectorAll('details.q[data-diff]');
+  var out = document.getElementById('bank-count');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      var shown = 0;
+      qs.forEach(function (q) {
+        var ok = f === 'all' || q.getAttribute('data-diff') === f;
+        q.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+      if (out) out.textContent = 'Showing ' + shown + ' question' + (shown === 1 ? '' : 's');
+    });
+  });
+})();
+</script>
+</body>
+</html>

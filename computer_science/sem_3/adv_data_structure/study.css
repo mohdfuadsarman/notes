@@ -157,3 +157,235 @@
 .ratio-trail > div.below i { background: var(--bad); }
 /* course map: the bracket only makes sense with 4 columns in one row */
 @media (max-width: 600px) { .map-branches::before { display: none; } }
+
+/* ============ Graph-paper Annotated Visual Guides (inline SVG) ============ */
+:root {
+  --vg-bg: #faf7f0;
+  --vg-grid: rgba(130, 120, 100, 0.14);
+  --vg-panel: #ffffff;
+  --vg-ink: #1e232a;
+  --vg-muted: #58606d;
+  --vg-border: #d5cfc1;
+  --vg-blue: #2260c4;
+  --vg-blue-bg: #e7f0ff;
+  --vg-purple: #6c41bf;
+  --vg-purple-bg: #f2ebff;
+  --vg-green: #1c7e45;
+  --vg-green-bg: #e5f6ec;
+  --vg-amber: #ad5900;
+  --vg-amber-bg: #fff4da;
+  --vg-sand: rgba(255, 212, 82, 0.34);
+  --vg-red: #c63228;
+  --vg-red-bg: #fdeaea;
+  --vg-ignore: rgba(110, 118, 130, 0.10);
+}
+:root[data-theme="dark"] {
+  --vg-bg: #181c23;
+  --vg-grid: rgba(175, 190, 215, 0.08);
+  --vg-panel: #212630;
+  --vg-ink: #eceff4;
+  --vg-muted: #9da6b5;
+  --vg-border: #3a4252;
+  --vg-blue: #70a5ff;
+  --vg-blue-bg: #1c2c47;
+  --vg-purple: #b896ff;
+  --vg-purple-bg: #2b2244;
+  --vg-green: #50d186;
+  --vg-green-bg: #173425;
+  --vg-amber: #f4a847;
+  --vg-amber-bg: #392913;
+  --vg-sand: rgba(244, 188, 60, 0.18);
+  --vg-red: #ff7c72;
+  --vg-red-bg: #3e1f1d;
+  --vg-ignore: rgba(180, 190, 208, 0.09);
+}
+
+.vg {
+  margin: 20px 0;
+  padding: 12px;
+  border: 1.5px solid var(--vg-border);
+  border-radius: 16px;
+  background-color: var(--vg-bg);
+  background-image:
+    linear-gradient(to right, var(--vg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vg-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.vg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font);
+  overflow: visible;
+}
+.vg-cap {
+  margin: 8px 4px 2px;
+  font-size: 13.5px;
+  color: var(--vg-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* SVG text & shape classes */
+.vg-svg text { fill: var(--vg-ink); }
+.vg-svg .vg-title { font-size: 20px; font-weight: 800; letter-spacing: -.01em; fill: var(--vg-ink); }
+.vg-svg .vg-sub { font-size: 13px; font-weight: 500; fill: var(--vg-muted); }
+.vg-svg .vg-sec { font-size: 14.5px; font-weight: 800; fill: var(--vg-ink); }
+.vg-svg .vg-lbl { font-size: 13px; font-weight: 700; fill: var(--vg-ink); }
+.vg-svg .vg-txt { font-size: 12px; font-weight: 500; fill: var(--vg-ink); }
+.vg-svg .vg-sm { font-size: 11px; font-weight: 500; fill: var(--vg-muted); }
+.vg-svg .vg-mono { font-family: var(--mono); font-size: 12px; font-weight: 700; }
+
+.vg-svg .vg-box { fill: var(--vg-panel); stroke: var(--vg-border); stroke-width: 1.6; }
+.vg-svg .vg-banner { fill: var(--vg-amber-bg); stroke: var(--vg-amber); stroke-width: 1.6; }
+.vg-svg .vg-axis { stroke: var(--vg-ink); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+.vg-svg .vg-arrow { stroke: var(--vg-ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vg-svg .vg-dash { stroke-dasharray: 6 5; }
+.vg-svg .vg-sand { fill: var(--vg-sand); stroke: none; }
+.vg-svg .vg-ignore { fill: var(--vg-ignore); stroke: none; }
+
+.vg-svg .f-blue { fill: var(--vg-blue); }
+.vg-svg .f-purple { fill: var(--vg-purple); }
+.vg-svg .f-green { fill: var(--vg-green); }
+.vg-svg .f-amber { fill: var(--vg-amber); }
+.vg-svg .f-red { fill: var(--vg-red); }
+.vg-svg .f-muted { fill: var(--vg-muted); }
+.vg-svg .f-ink { fill: var(--vg-ink); }
+
+.vg-svg .s-blue { stroke: var(--vg-blue); }
+.vg-svg .s-purple { stroke: var(--vg-purple); }
+.vg-svg .s-green { stroke: var(--vg-green); }
+.vg-svg .s-amber { stroke: var(--vg-amber); }
+.vg-svg .s-red { stroke: var(--vg-red); }
+.vg-svg .s-muted { stroke: var(--vg-muted); }
+.vg-svg .s-ink { stroke: var(--vg-ink); }
+
+.vg-svg .bg-blue { fill: var(--vg-blue-bg); stroke: var(--vg-blue); stroke-width: 1.8; }
+.vg-svg .bg-purple { fill: var(--vg-purple-bg); stroke: var(--vg-purple); stroke-width: 1.8; }
+.vg-svg .bg-green { fill: var(--vg-green-bg); stroke: var(--vg-green); stroke-width: 1.8; }
+.vg-svg .bg-amber { fill: var(--vg-amber-bg); stroke: var(--vg-amber); stroke-width: 1.8; }
+.vg-svg .bg-red { fill: var(--vg-red-bg); stroke: var(--vg-red); stroke-width: 1.8; }
+
+.vg-svg .hl-pill { fill: var(--vg-sand); stroke: none; }
+.vg-svg .node-c { fill: var(--vg-panel); stroke: var(--vg-ink); stroke-width: 2; }
+.vg-svg .node-hl { fill: var(--vg-amber-bg); stroke: var(--vg-amber); stroke-width: 2.5; }
+.vg-svg .node-bad { fill: var(--vg-red-bg); stroke: var(--vg-red); stroke-width: 2.5; }
+.vg-svg .node-ok { fill: var(--vg-green-bg); stroke: var(--vg-green); stroke-width: 2.5; }
+.vg-svg .node-blue { fill: var(--vg-blue-bg); stroke: var(--vg-blue); stroke-width: 2.5; }
+.vg-svg .node-purple { fill: var(--vg-purple-bg); stroke: var(--vg-purple); stroke-width: 2.5; }
+
+/* Intuitive everyday analogy callout */
+.box.analogy {
+  background: var(--vg-amber-bg);
+  border: 1.5px solid color-mix(in srgb, var(--vg-amber) 35%, transparent);
+}
+.box.analogy .t { color: var(--vg-amber); }
+
+/* Curiosity hook & plot-twist narrative blocks (Up & Atom storytelling style) */
+.story-hook {
+  background: linear-gradient(135deg, var(--vg-purple-bg), var(--vg-blue-bg));
+  border-left: 4px solid var(--vg-purple);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 18px 0 22px;
+}
+.story-hook .hook-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--vg-purple);
+  margin-bottom: 6px;
+}
+.story-hook p { margin: 8px 0; }
+.story-hook p:last-child { margin-bottom: 0; }
+
+.box.twist {
+  background: var(--vg-blue-bg);
+  border: 1.5px solid color-mix(in srgb, var(--vg-blue) 35%, transparent);
+}
+.box.twist .t { color: var(--vg-blue); }
+
+/* ============ Practice Bank difficulty badges & filter bar ============ */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0 22px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+.filter-bar .f-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.f-btn {
+  font: 600 13.5px var(--font);
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+}
+.f-btn:hover { border-color: var(--accent); }
+.f-btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.diff {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
+}
+.diff.easy { background: var(--vg-green-bg); color: var(--vg-green); }
+.diff.med  { background: var(--vg-amber-bg); color: var(--vg-amber); }
+.diff.hard { background: var(--vg-red-bg); color: var(--vg-red); }
+details.q.hidden { display: none; }
+.bank-count { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* Pass / Red-flag cheat rule box */
+.cheat-rule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.cheat-rule > div {
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.cheat-rule .pass {
+  background: var(--vg-green-bg);
+  border: 1.5px solid var(--vg-green);
+}
+.cheat-rule .pass strong { color: var(--vg-green); display: block; margin-bottom: 4px; }
+.cheat-rule .fail {
+  background: var(--vg-red-bg);
+  border: 1.5px solid var(--vg-red);
+}
+.cheat-rule .fail strong { color: var(--vg-red); display: block; margin-bottom: 4px; }
+
+@media (max-width: 600px) {
+  .vg { padding: 8px; }
+  .vg-svg { min-width: 560px; }
+  .vg-svg.vg-compact { min-width: 0; }
+  .cheat-rule { grid-template-columns: 1fr; }
+}
+@media print {
+  .vg { box-shadow: none; break-inside: avoid; }
+  .vg-svg { min-width: 0 !important; }
+}
